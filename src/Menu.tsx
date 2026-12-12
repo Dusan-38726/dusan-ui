@@ -5,12 +5,14 @@ import { Icon } from './Icon';
 import { useTheme } from './theme';
 
 // A drop-down menu card: 20pt corners, a hairline edge and a soft shadow. Rows highlight as pills inset
-// 6pt from its edges, and lines between groups are inset 18pt. Where it goes on screen is the caller's.
+// 6pt from its edges, and lines between groups are inset 18pt. Where it goes on screen is the caller's
+// (`style`: position, width, maxHeight). The shadow sits on the outer view and the rows on an inner one that
+// clips them, because a view that clips cannot also draw a shadow; put long lists in a ScrollView inside.
 export function MenuPanel({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const theme = useTheme();
   return (
     <View style={[styles.panel, { backgroundColor: theme.menu, borderColor: theme.menuEdge, shadowOpacity: theme.menuShadowOpacity }, style]}>
-      {children}
+      <View style={styles.clip}>{children}</View>
     </View>
   );
 }
@@ -68,13 +70,13 @@ const styles = StyleSheet.create({
     minWidth: 200,
     borderRadius: 20,
     borderCurve: 'continuous',
-    paddingVertical: 6,
     borderWidth: StyleSheet.hairlineWidth,
     shadowColor: '#000',
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 6 },
     elevation: 8,
   },
+  clip: { flexShrink: 1, borderRadius: 20, borderCurve: 'continuous', overflow: 'hidden', paddingVertical: 6 },
   item: {
     flexDirection: 'row',
     alignItems: 'center',

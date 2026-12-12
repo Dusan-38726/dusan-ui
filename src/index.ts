@@ -3,7 +3,7 @@ export { Icon, iconStroke, iconInk } from './Icon';
 export { Glass, GLASS_CIRCLE } from './Glass';
 export { GlassButton } from './GlassButton';
 export { ThemeProvider, useTheme, defaultTheme, type Theme } from './theme';
-export { FilterPill } from './Pill';
+export { FilterPill, FilterPillText, FilterPillLabel } from './Pill';
 export { ActionButton } from './ActionButton';
 export { GlassPill } from './GlassPill';
 export { MenuPanel, MenuItem, MenuDivider } from './Menu';
