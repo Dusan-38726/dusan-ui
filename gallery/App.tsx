@@ -46,19 +46,18 @@ const ICON = size.controlIcon;
 
 export default function App() {
   const [f1, setF1] = useState('Gigs');
-  const [f2, setF2] = useState('Gigs');
   const [f3, setF3] = useState('Gigs');
   const [f4, setF4] = useState('Rehearsals');
-  const filters = (get: string, set: (v: string) => void, sz: 'compact' | 'control') => (
+  const filters = (get: string, set: (v: string) => void) => (
     <View style={{ gap: 14, alignItems: 'flex-start' }}>
       <View style={s.row}>
         {['All', 'Gigs', 'Rehearsals'].map((l) => (
-          <FilterPill key={l} size={sz} active={get === l} onPress={() => set(l)}>{l}</FilterPill>
+          <FilterPill key={l} active={get === l} onPress={() => set(l)}>{l}</FilterPill>
         ))}
       </View>
       <View style={s.row}>
-        <FilterPill size={sz} name="Sort: ">Newest</FilterPill>
-        <FilterPill size={sz} disabled>Disabled</FilterPill>
+        <FilterPill name="Sort: ">Newest</FilterPill>
+        <FilterPill disabled>Disabled</FilterPill>
       </View>
     </View>
   );
@@ -138,12 +137,11 @@ export default function App() {
 
       <Section
         title="Filter pill"
-        note="Pills that choose or filter: All, Gigs, Rehearsals, a dropdown showing Sort: Newest, a disabled one. Setlist today is the 31pt pill. The Mixer has no filter pills; its column shows its pill style (40pt, black on a card) used as a filter. Proposed is on a black screen, then on a drawer (#1d1d1d) to check the contrast."
+        note="Pills that choose or filter: All, Gigs, Rehearsals, a dropdown showing Sort: Newest, a disabled one. Setlist today is the 31pt pill. The Mixer has no filter pills, so it has no column here. Proposed is on a black screen, then on a drawer (#1d1d1d) to check the contrast."
         columns={[
-          { label: 'Setlist today', theme: setlistToday, render: () => filters(f1, setF1, 'compact') },
-          { label: "Mixer's style as a filter", theme: mixerToday, surface: '#1B1B1B', render: () => filters(f2, setF2, 'control') },
-          { label: 'Proposed, on the screen', theme: proposed, render: () => filters(f3, setF3, 'compact') },
-          { label: 'Proposed, on a drawer', theme: proposed, surface: '#1d1d1d', render: () => filters(f4, setF4, 'compact') },
+          { label: 'Setlist today', theme: setlistToday, render: () => filters(f1, setF1) },
+          { label: 'Proposed, on the screen', theme: proposed, render: () => filters(f3, setF3) },
+          { label: 'Proposed, on a drawer', theme: proposed, surface: '#1d1d1d', render: () => filters(f4, setF4) },
         ]}
       />
 

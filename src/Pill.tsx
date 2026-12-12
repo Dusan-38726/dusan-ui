@@ -8,15 +8,13 @@ import { useTheme } from './theme';
 // `children`: a string is the pill's text (with `name`, a regular-weight word before it: "Singer: " then
 // "Kaca" in semibold). Anything else (a text plus a chevron) is drawn as given, with FilterPillText for
 // the text so it takes the right color.
-// `size`: 'compact' is a 31pt pill with 14pt text; 'control' is a 40pt pill with 16pt text.
+// It is one size: a 31pt pill with 14pt text. (The Mixer's 40pt rows are a different object, not a bigger pill.)
 // `full` stretches its content across its row, text left and anything after it (a chevron) at the right.
-type PillState = { active: boolean; control: boolean };
-const PillContext = createContext<PillState>({ active: false, control: false });
+const PillContext = createContext({ active: false });
 
 export function FilterPill({
   children,
   name,
-  size = 'compact',
   active = false,
   disabled,
   full,
@@ -26,7 +24,6 @@ export function FilterPill({
 }: {
   children: ReactNode;
   name?: string;
-  size?: 'compact' | 'control';
   active?: boolean;
   disabled?: boolean;
   full?: boolean;
@@ -35,9 +32,8 @@ export function FilterPill({
   ref?: Ref<ComponentRef<typeof Pressable>>;
 }) {
   const theme = useTheme();
-  const control = size === 'control';
   return (
-    <PillContext.Provider value={{ active, control }}>
+    <PillContext.Provider value={{ active }}>
       <Pressable
         ref={ref}
         onPress={onPress}
@@ -46,7 +42,7 @@ export function FilterPill({
         accessibilityState={{ disabled }}
         style={({ pressed }) => [
           styles.pill,
-          control ? styles.control : styles.compact,
+          styles.compact,
           { backgroundColor: active ? theme.pillActive : theme.pill },
           full && styles.full,
           disabled && styles.disabled,
@@ -70,11 +66,11 @@ export function FilterPill({
 // The pill's text.
 export function FilterPillText({ style, ...props }: TextProps) {
   const theme = useTheme();
-  const { active, control } = useContext(PillContext);
+  const { active } = useContext(PillContext);
   return (
     <Text
       {...props}
-      style={[control ? styles.textControl : styles.textCompact, { color: active ? theme.pillActiveText : theme.pillText }, style]}
+      style={[styles.text, { color: active ? theme.pillActiveText : theme.pillText }, style]}
     />
   );
 }
@@ -87,11 +83,9 @@ export function FilterPillLabel({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderCurve: 'continuous' },
   compact: { minHeight: 31, gap: 6, paddingVertical: 7, paddingHorizontal: 14 },
-  control: { height: 40, gap: 6, paddingHorizontal: 16 },
   full: { justifyContent: 'space-between' },
   disabled: { opacity: 0.5 },
   pressed: { opacity: 0.7 },
-  textCompact: { fontSize: 14, fontWeight: '600' },
-  textControl: { fontSize: 16, fontWeight: '600' },
+  text: { fontSize: 14, fontWeight: '600' },
   name: { fontWeight: '400' },
 });
