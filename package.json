@@ -5,12 +5,31 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "license": "UNLICENSED",
-  "repository": { "type": "git", "url": "git+https://github.com/Dusan-38726/dusan-ui.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dusan-38726/dusan-ui.git"
+  },
   "peerDependencies": {
     "expo-blur": "*",
     "lucide-react-native": "*",
     "react": "*",
     "react-native": "*",
     "react-native-svg": "*"
+  },
+  "devDependencies": {
+    "@types/react": "19.2",
+    "esbuild": "^0.28.2",
+    "expo-blur": "^57.0.2",
+    "lucide-react-native": "1.90",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-native": "^0.86.3",
+    "react-native-svg": "^15.15.4",
+    "react-native-web": "^0.21.4",
+    "typescript": "5.9"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "gallery": "node gallery/build.mjs"
   }
 }

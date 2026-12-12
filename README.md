@@ -22,8 +22,22 @@ import { Plus } from 'lucide-react-native';
 <GlassButton label="Add" onPress={add}><Icon as={Plus} size={16} color="#fff" /></GlassButton>
 ```
 
-## Contents (0.1.0)
+## Contents
 
 - `tokens`: glass recipe, sizes, icon line weight
 - `Icon`: a Lucide icon drawn at the shared line weight (`iconStroke`, `iconInk`)
 - `Glass`, `GLASS_CIRCLE`, `GlassButton`: frosted glass and the round glass button
+- `ThemeProvider`, `useTheme`, `Theme`: the colors components read; each app gives its own
+- `Pill`: filter / chip / action pill, in a `compact` (31pt) and a `control` (40pt) size
+- `MenuPanel`, `MenuItem`, `MenuDivider`: the drop-down menu card and its rows
+- `NamePill`: the glass name pill with a chevron
+
+## Gallery
+
+Every component, drawn by the real component with the values Setlist uses today and the Mixer's:
+
+```bash
+npm install
+npm run gallery      # writes gallery/dist/index.html: open it in a browser
+npm run typecheck
+```
