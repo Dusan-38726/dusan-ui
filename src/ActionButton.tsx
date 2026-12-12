@@ -5,7 +5,7 @@ import { useTheme } from './theme';
 // A button that does something: Save, Cancel, Add an instrument. (Pills that choose or filter are
 // FilterPill.) `kind`: 'plain' is a raised pill; 'primary' is the one main action on a screen (filled
 // with the theme's primary color); 'secondary' is the same shape outlined.
-// `size`: 'control' (the default) is 44pt with 16pt text, for every action including the one at the foot of a
+// `size`: 'control' (the default) is 48pt with 16pt text, for every action including the one at the foot of a
 // drawer; 'compact' is 31pt with 14pt text. `full` stretches it across its row.
 export function ActionButton({
   label,

@@ -149,7 +149,7 @@ export default function App() {
 
       <Section
         title="Action button"
-        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer (about 48pt today, 44pt here), the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill (44pt here) on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
+        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer (about 48pt today, 48pt here), the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill (48pt here) on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
         columns={[
           {
             label: 'Setlist today',
