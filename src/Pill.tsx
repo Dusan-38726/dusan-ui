@@ -1,5 +1,5 @@
-import { createContext, useContext, type ReactNode, type Ref } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type ViewStyle } from 'react-native';
+import { createContext, useContext, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { Pressable, StyleSheet, Text, type StyleProp, type TextProps, type ViewStyle } from 'react-native';
 import { useTheme } from './theme';
 
 // A filter pill: a filter, a chip, or a dropdown showing its choice. (Buttons that do something are
@@ -32,7 +32,7 @@ export function FilterPill({
   full?: boolean;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof Pressable>>;
 }) {
   const theme = useTheme();
   const control = size === 'control';
