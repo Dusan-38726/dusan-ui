@@ -149,15 +149,15 @@ export default function App() {
 
       <Section
         title="Action button"
-        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer, the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
+        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer (about 48pt today, 40pt here), the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
         columns={[
           {
             label: 'Setlist today',
             theme: setlistToday,
             render: () => (
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
-                <ActionButton label="Add fan" kind="primary" size="large" full />
-                <ActionButton label="Cancel" kind="secondary" size="large" full />
+                <ActionButton label="Add fan" kind="primary" full />
+                <ActionButton label="Cancel" kind="secondary" full />
                 <ActionButton label="Export CSV" size="compact" />
               </View>
             ),
@@ -186,7 +186,7 @@ export default function App() {
             surface: '#1d1d1d',
             render: () => (
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
-                <ActionButton label="Add fan" kind="primary" size="large" full />
+                <ActionButton label="Add fan" kind="primary" full />
                 <View style={s.row}>
                   <ActionButton label="Cancel" style={{ flex: 1 }} />
                   <ActionButton label="Save" kind="primary" style={{ flex: 1 }} />
