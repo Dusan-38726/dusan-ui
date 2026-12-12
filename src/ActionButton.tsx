@@ -1,10 +1,11 @@
 import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { size as sizes } from './tokens';
 import { useTheme } from './theme';
 
 // A button that does something: Save, Cancel, Add an instrument. (Pills that choose or filter are
 // FilterPill.) `kind`: 'plain' is a raised pill; 'primary' is the one main action on a screen (filled
 // with the theme's primary color); 'secondary' is the same shape outlined.
-// `size`: 'control' (the default) is 40pt with 16pt text, for every action including the one at the foot of a
+// `size`: 'control' (the default) is 44pt with 16pt text, for every action including the one at the foot of a
 // drawer; 'compact' is 31pt with 14pt text. `full` stretches it across its row.
 export function ActionButton({
   label,
@@ -50,7 +51,7 @@ export function ActionButton({
 
 const styles = StyleSheet.create({
   button: { alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderCurve: 'continuous' },
-  control: { height: 40, paddingHorizontal: 16 },
+  control: { height: sizes.action, paddingHorizontal: 16 },
   compact: { minHeight: 31, paddingVertical: 7, paddingHorizontal: 14 },
   full: { alignSelf: 'stretch' },
   disabled: { opacity: 0.5 },

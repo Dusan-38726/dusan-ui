@@ -17,6 +17,8 @@ export const size = {
   control: 40,
   // the icon inside a round glass button
   controlIcon: 18,
+  // an action button (Save, Cancel, Add): taller than a round glass button, so it reads as a button to press
+  action: 44,
 } as const;
 
 // Icons are thin-line Lucide icons. The line is drawn about `lineWidth` points thick at any size: a
