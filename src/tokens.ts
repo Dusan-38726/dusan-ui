@@ -16,7 +16,7 @@ export const size = {
   // a round glass button, and the height of a glass name pill
   control: 40,
   // the icon inside a round glass button
-  controlIcon: 16,
+  controlIcon: 18,
 } as const;
 
 // Icons are thin-line Lucide icons. The line is drawn about `lineWidth` points thick at any size: a

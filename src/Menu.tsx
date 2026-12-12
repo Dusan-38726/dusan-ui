@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { Check } from 'lucide-react-native';
+import { Check, type LucideProps } from 'lucide-react-native';
 import { Icon } from './Icon';
 import { useTheme } from './theme';
 
@@ -15,44 +15,45 @@ export function MenuPanel({ children, style }: { children: ReactNode; style?: St
   );
 }
 
-// One row: the label, and at the right a check when it is the chosen one, with a short grey `detail`
-// before the check ("2 saved") or an `icon`. `lit` highlights it as if pressed.
+// One row, made of up to four parts, left to right: an `icon`, the `label`, a short grey `detail`, and a
+// check when it is the chosen one (`checked`). `danger` makes the row red (Sign out, Remove). `lit`
+// highlights it as if pressed. The check's space is kept when there is a detail or a check, so details line
+// up whether a row is checked or not.
 export function MenuItem({
   label,
-  checked,
-  detail,
   icon,
+  detail,
+  checked,
   danger,
   lit,
   onPress,
 }: {
   label: string;
-  checked?: boolean;
+  icon?: ComponentType<LucideProps>;
   detail?: string;
-  icon?: ReactNode;
+  checked?: boolean;
   danger?: boolean;
   lit?: boolean;
   onPress?: () => void;
 }) {
   const theme = useTheme();
+  const color = danger ? theme.danger : theme.text;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="menuitem"
       style={({ pressed }) => [styles.item, (pressed || lit) && { backgroundColor: theme.menuLit }]}
     >
-      <Text style={[styles.text, { color: danger ? theme.danger : theme.text }]} numberOfLines={1}>
+      {icon ? <Icon as={icon} size={18} color={color} /> : null}
+      <Text style={[styles.text, { color }]} numberOfLines={1}>
         {label}
       </Text>
       {detail || checked ? (
         <View style={styles.right}>
           {detail ? <Text style={[styles.detail, { color: theme.textSecondary }]}>{detail}</Text> : null}
-          {/* the check's space is kept, so details line up whether a row is checked or not */}
           <View style={{ width: 18 }}>{checked ? <Icon as={Check} size={18} color={theme.text} /> : null}</View>
         </View>
-      ) : (
-        icon
-      )}
+      ) : null}
     </Pressable>
   );
 }
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderCurve: 'continuous',
   },
-  text: { flexShrink: 1, fontSize: 16, fontWeight: '400' },
+  text: { flex: 1, fontSize: 16, fontWeight: '400' },
   right: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   detail: { fontSize: 14 },
   line: { height: StyleSheet.hairlineWidth, marginVertical: 4, marginHorizontal: 18 },

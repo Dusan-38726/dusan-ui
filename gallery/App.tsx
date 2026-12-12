@@ -1,25 +1,38 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Plus, Undo2, ChevronLeft, Lock } from 'lucide-react-native';
-import { GlassButton, Icon, MenuDivider, MenuItem, MenuPanel, NamePill, Pill, ThemeProvider, type Theme } from '../src';
-import { mixerToday, setlistToday } from './themes';
+import { ChevronLeft, Lock, LogOut, Plus, Settings, Undo2, Users, Moon } from 'lucide-react-native';
+import {
+  ActionButton,
+  FilterPill,
+  GlassButton,
+  GlassPill,
+  Icon,
+  MenuDivider,
+  MenuItem,
+  MenuPanel,
+  NamePill,
+  ThemeProvider,
+  size,
+  type Theme,
+} from '../src';
+import { mixerToday, proposed, setlistToday, why } from './themes';
 
-// The gallery: every component in the package, drawn by the real components, once with the values
-// Setlist uses today and once with the Mixer's. Open gallery/dist/index.html in a browser.
+// The gallery: every component in the package, drawn by the real components with the values Setlist uses
+// today, the Mixer's, and the ones I would pick. Open gallery/dist/index.html in a browser.
 
-const bg = '#000';
+type Column = { label: string; theme: Theme; surface?: string; render: () => ReactNode };
 
-function Pair({ title, note, render, mixerSurface }: { title: string; note?: string; render: (app: 'setlist' | 'mixer') => ReactNode; mixerSurface?: string }) {
+function Section({ title, note, columns }: { title: string; note?: string; columns: Column[] }) {
   return (
     <View style={s.section}>
       <Text style={s.h2}>{title}</Text>
       {note ? <Text style={s.note}>{note}</Text> : null}
       <View style={s.pair}>
-        {(['setlist', 'mixer'] as const).map((app) => (
-          <View key={app} style={s.col}>
-            <Text style={s.lab}>{app === 'setlist' ? 'Setlist today' : 'Mixer today'}</Text>
-            <ThemeProvider theme={app === 'setlist' ? setlistToday : mixerToday}>
-              <View style={[s.stage, app === 'mixer' && mixerSurface ? { backgroundColor: mixerSurface } : null]}>{render(app)}</View>
+        {columns.map((c) => (
+          <View key={c.label} style={s.col}>
+            <Text style={s.lab}>{c.label}</Text>
+            <ThemeProvider theme={c.theme}>
+              <View style={[s.stage, c.surface ? { backgroundColor: c.surface } : null]}>{c.render()}</View>
             </ThemeProvider>
           </View>
         ))}
@@ -28,124 +41,204 @@ function Pair({ title, note, render, mixerSurface }: { title: string; note?: str
   );
 }
 
-const rows = Object.keys(setlistToday) as (keyof Theme)[];
+const roles = Object.keys(setlistToday) as (keyof Theme)[];
+const ICON = size.controlIcon;
 
 export default function App() {
-  const [active, setActive] = useState('Gigs');
-  const [mixerActive, setMixerActive] = useState('Save');
+  const [f1, setF1] = useState('Gigs');
+  const [f2, setF2] = useState('Gigs');
+  const [f3, setF3] = useState('Gigs');
+  const [f4, setF4] = useState('Rehearsals');
+  const filters = (get: string, set: (v: string) => void, sz: 'compact' | 'control') => (
+    <View style={{ gap: 14, alignItems: 'flex-start' }}>
+      <View style={s.row}>
+        {['All', 'Gigs', 'Rehearsals'].map((l) => (
+          <FilterPill key={l} size={sz} active={get === l} onPress={() => set(l)}>{l}</FilterPill>
+        ))}
+      </View>
+      <View style={s.row}>
+        <FilterPill size={sz} name="Sort: ">Newest</FilterPill>
+        <FilterPill size={sz} disabled>Disabled</FilterPill>
+      </View>
+    </View>
+  );
+
+  const glassButtons = (t: Theme) => (
+    <View style={s.row}>
+      <GlassButton label="Add" onPress={() => {}} scheme="dark"><Icon as={Plus} size={ICON} color={t.text} /></GlassButton>
+      <GlassButton label="Undo" onPress={() => {}} scheme="dark"><Icon as={Undo2} size={ICON} color={t.textSecondary} strokeWidth={1.75} /></GlassButton>
+      <GlassButton label="Back" onPress={() => {}} scheme="dark"><Icon as={ChevronLeft} size={ICON} color={t.text} strokeWidth={1.75} /></GlassButton>
+      <GlassButton label="Lock" onPress={() => {}} scheme="dark" tint="rgba(255,69,58,0.55)"><Icon as={Lock} size={ICON} color={t.text} strokeWidth={1.75} /></GlassButton>
+    </View>
+  );
+
+  const menu = () => (
+    <View style={{ gap: 16 }}>
+      <MenuPanel>
+        <MenuItem label="Musician" icon={Users} checked />
+        <MenuItem label="Engineer" icon={Settings} detail="2 saved" lit />
+        <MenuItem label="Dark mode" icon={Moon} />
+        <MenuDivider />
+        <MenuItem label="Sign out" icon={LogOut} danger />
+      </MenuPanel>
+      <MenuPanel>
+        <MenuItem label="Change band" />
+        <MenuItem label="Light mode" checked />
+        <MenuItem label="Songs" detail="33" />
+        <MenuDivider />
+        <MenuItem label="Remove" danger />
+      </MenuPanel>
+    </View>
+  );
+
   return (
     <View style={s.page}>
       <Text style={s.h1}>dusan-ui gallery</Text>
       <Text style={s.lead}>
-        Every component here is the real component from the package, drawn twice: with the values Setlist uses today and with
-        the Mixer&rsquo;s. Dark mode. Where they look different, the difference is in the theme values or the size you
-        pass in, listed at the end.
+        Every component here is the real component from the package. Setlist today and Mixer today use the values each app has now
+        (dark mode); Proposed uses the values I would pick, with the reason for each at the end. Where two columns look the same,
+        it is one component.
       </Text>
 
-      <Pair
+      <Section
         title="Round glass button"
-        note="Same component. The icon is the caller's: Setlist uses a 16pt plus; the Mixer uses 18pt Undo, Back and Lock."
-        render={(app) =>
-          app === 'setlist' ? (
-            <View style={s.row}>
-              <GlassButton label="Add" onPress={() => {}} scheme="dark"><Icon as={Plus} size={16} color={setlistToday.text} /></GlassButton>
-            </View>
-          ) : (
-            <View style={s.row}>
-              <GlassButton label="Undo" onPress={() => {}} scheme="dark"><Icon as={Undo2} size={18} color={mixerToday.textSecondary} strokeWidth={1.75} /></GlassButton>
-              <GlassButton label="Back" onPress={() => {}} scheme="dark"><Icon as={ChevronLeft} size={20} color={mixerToday.text} strokeWidth={1.75} /></GlassButton>
-              <GlassButton label="Lock" onPress={() => {}} scheme="dark" tint="rgba(255,69,58,0.55)"><Icon as={Lock} size={18} color={mixerToday.text} strokeWidth={1.75} /></GlassButton>
-            </View>
-          )
-        }
+        note="One component, icons at 18pt. Each icon is the caller's: plus, undo, back, and the Mixer's lock in red glass."
+        columns={[
+          { label: 'Setlist today (was 16pt)', theme: setlistToday, render: () => glassButtons(setlistToday) },
+          { label: 'Mixer today (18 and 20pt)', theme: mixerToday, render: () => glassButtons(mixerToday) },
+        ]}
       />
 
-      <Pair
+      <Section
         title="Name pill"
-        note="Same glass, size and padding. Differences: the Mixer adds a grey second word, and draws the chevron at a lighter line (1.75 on the 24 grid, about 1.2pt, against Setlist's 1.4pt)."
-        render={(app) =>
-          app === 'setlist' ? (
-            <View style={{ gap: 14, alignItems: 'flex-start' }}>
-              <NamePill name="MMC test copy" />
-              <NamePill name="Rehearsal for Hideout" />
-            </View>
-          ) : (
-            <View style={{ gap: 14, alignItems: 'flex-start' }}>
-              <NamePill name="Dusan" secondary="Musician" chevronStroke={1.75} />
-              <NamePill name="Dusan" secondary="Engineer" chevronStroke={1.75} />
-            </View>
-          )
-        }
+        note="The Mixer's pill: a primary name, an optional secondary word in grey, and a chevron. Setlist's is the same without the secondary text."
+        columns={[
+          {
+            label: 'Setlist: no secondary text',
+            theme: setlistToday,
+            render: () => (
+              <View style={{ gap: 14, alignItems: 'flex-start' }}>
+                <NamePill name="MMC test copy" />
+                <NamePill name="Rehearsal for Hideout" />
+              </View>
+            ),
+          },
+          {
+            label: 'Mixer: with secondary text',
+            theme: mixerToday,
+            render: () => (
+              <View style={{ gap: 14, alignItems: 'flex-start' }}>
+                <NamePill name="Dusan" secondary="Musician" />
+                <NamePill name="Dusan" secondary="Engineer" />
+              </View>
+            ),
+          },
+        ]}
       />
 
-      <Pair
-        title="Pill"
-        mixerSurface="#1B1B1B"
-        note="One component, two sizes. Setlist uses the 31pt compact pill for filters on the black screen (white when chosen); the Mixer uses a 40pt control pill with a black fill on a card (a lighter grey when chosen), so its stage is a card here."
-        render={(app) =>
-          app === 'setlist' ? (
-            <View style={{ gap: 14 }}>
-              <View style={s.row}>
-                {['All', 'Gigs', 'Rehearsals'].map((l) => (
-                  <Pill key={l} active={active === l} onPress={() => setActive(l)}>{l}</Pill>
-                ))}
-              </View>
-              <View style={s.row}><Pill name="Sort: ">Newest</Pill><Pill disabled>Disabled</Pill></View>
-              <Pill full>Save</Pill>
-            </View>
-          ) : (
-            <View style={{ gap: 14 }}>
-              <View style={s.row}>
-                {['Cancel', 'Save'].map((l) => (
-                  <Pill key={l} size="control" active={mixerActive === l} onPress={() => setMixerActive(l)} style={{ flex: 1 }}>{l}</Pill>
-                ))}
-              </View>
-              <View style={s.row}><Pill size="control" name="Sort: ">Newest</Pill><Pill size="control" disabled>Disabled</Pill></View>
-              <Pill size="control" full>+ Add an instrument</Pill>
-            </View>
-          )
-        }
+      <Section
+        title="Filter pill"
+        note="Pills that choose or filter: All, Gigs, Rehearsals, a dropdown showing Sort: Newest, a disabled one. Setlist today is the 31pt pill. The Mixer has no filter pills; its column shows its pill style (40pt, black on a card) used as a filter. Proposed is on a black screen, then on a drawer (#1d1d1d) to check the contrast."
+        columns={[
+          { label: 'Setlist today', theme: setlistToday, render: () => filters(f1, setF1, 'compact') },
+          { label: "Mixer's style as a filter", theme: mixerToday, surface: '#1B1B1B', render: () => filters(f2, setF2, 'control') },
+          { label: 'Proposed, on the screen', theme: proposed, render: () => filters(f3, setF3, 'compact') },
+          { label: 'Proposed, on a drawer', theme: proposed, surface: '#1d1d1d', render: () => filters(f4, setF4, 'compact') },
+        ]}
       />
 
-      <Pair
+      <Section
+        title="Action button"
+        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer, the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
+        columns={[
+          {
+            label: 'Setlist today',
+            theme: setlistToday,
+            render: () => (
+              <View style={{ gap: 12, alignItems: 'flex-start' }}>
+                <ActionButton label="Add fan" kind="primary" size="large" full />
+                <ActionButton label="Cancel" kind="secondary" size="large" full />
+                <ActionButton label="Export CSV" size="compact" />
+              </View>
+            ),
+          },
+          {
+            label: 'Mixer today',
+            theme: mixerToday,
+            surface: '#1B1B1B',
+            render: () => (
+              <View style={{ gap: 12, alignItems: 'flex-start' }}>
+                <View style={s.row}>
+                  <ActionButton label="Cancel" style={{ flex: 1 }} />
+                  <ActionButton label="Save" kind="primary" style={{ flex: 1 }} />
+                </View>
+                <ActionButton label="+ Add an instrument" full />
+                <View style={s.row}>
+                  <GlassPill label="Save" />
+                  <GlassPill label="Cancel" disabled />
+                </View>
+              </View>
+            ),
+          },
+          {
+            label: 'Proposed',
+            theme: proposed,
+            surface: '#1d1d1d',
+            render: () => (
+              <View style={{ gap: 12, alignItems: 'flex-start' }}>
+                <ActionButton label="Add fan" kind="primary" size="large" full />
+                <View style={s.row}>
+                  <ActionButton label="Cancel" style={{ flex: 1 }} />
+                  <ActionButton label="Save" kind="primary" style={{ flex: 1 }} />
+                </View>
+                <ActionButton label="+ Add an instrument" full />
+                <View style={s.row}>
+                  <GlassPill label="Save" />
+                  <GlassPill label="Cancel" disabled />
+                </View>
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
         title="Menu card"
-        note="Same shape, rows, lines and press color already. Differences: the Mixer's rows can show a grey detail before the check, Setlist's menus show a check or an icon."
-        render={(app) =>
-          app === 'setlist' ? (
-            <MenuPanel>
-              <MenuItem label="Change band" />
-              <MenuDivider />
-              <MenuItem label="Light mode" lit />
-              <MenuItem label="My account" />
-              <MenuDivider />
-              <MenuItem label="Sign out" danger />
-            </MenuPanel>
-          ) : (
-            <MenuPanel>
-              <MenuItem label="Musician" checked />
-              <MenuItem label="Engineer" lit detail="2 saved" />
-              <MenuDivider />
-              <MenuItem label="Switch user" />
-            </MenuPanel>
-          )
-        }
+        note="A mix of both. A row is up to four parts, left to right: icon, name, detail, check. A row can be a special action in red (Sign out, Remove). Colors and shape were already the same in both apps."
+        columns={[
+          { label: 'Setlist theme', theme: setlistToday, render: menu },
+          { label: 'Mixer theme', theme: mixerToday, render: menu },
+        ]}
       />
 
       <View style={s.section}>
-        <Text style={s.h2}>Theme values</Text>
-        <Text style={s.note}>The colors each app gives the components. Rows that differ are marked.</Text>
+        <Text style={s.h2}>Theme values: what I would pick, and why</Text>
+        <Text style={s.note}>The colors each app gives the components today, my pick, and the reason. Rows that already match need no decision.</Text>
         <View style={s.table}>
-          {rows.map((k) => {
+          <View style={s.tr}>
+            <Text style={[s.td0, s.th]}>Role</Text>
+            <Text style={[s.tdv, s.th]}>Setlist</Text>
+            <Text style={[s.tdv, s.th]}>Mixer</Text>
+            <Text style={[s.tdv, s.th]}>My pick</Text>
+            <Text style={[s.why, s.th]}>Why</Text>
+          </View>
+          {roles.map((k) => {
             const a = String(setlistToday[k]);
             const b = String(mixerToday[k]);
-            const same = a === b;
-            const isColor = a.startsWith('#');
+            const c = String(proposed[k]);
+            const val = (v: string) => (
+              <View style={s.tdv}>
+                {v.startsWith('#') ? <View style={[s.sw, { backgroundColor: v }]} /> : null}
+                <Text style={s.td}>{v}</Text>
+              </View>
+            );
             return (
-              <View key={k} style={s.tr}>
+              <View key={k} style={[s.tr, a !== b || a !== c ? s.trDiff : null]}>
                 <Text style={s.td0}>{k}</Text>
-                <View style={s.tdv}>{isColor ? <View style={[s.sw, { backgroundColor: a }]} /> : null}<Text style={s.td}>{a}</Text></View>
-                <View style={s.tdv}>{isColor ? <View style={[s.sw, { backgroundColor: b }]} /> : null}<Text style={s.td}>{b}</Text></View>
-                <Text style={[s.flag, same ? s.same : s.diff]}>{same ? 'same' : 'differs'}</Text>
+                {val(a)}
+                {val(b)}
+                {val(c)}
+                <Text style={s.why}>{why[k]}</Text>
               </View>
             );
           })}
@@ -156,24 +249,24 @@ export default function App() {
 }
 
 const s = StyleSheet.create({
-  page: { backgroundColor: '#0b0b0b', padding: 24, maxWidth: 1000, alignSelf: 'center', width: '100%' },
+  page: { backgroundColor: '#0b0b0b', padding: 24, maxWidth: 1100, alignSelf: 'center', width: '100%' },
   h1: { color: '#fff', fontSize: 28, fontWeight: '700', marginBottom: 6 },
-  lead: { color: '#9a9a9a', fontSize: 14, maxWidth: 720, marginBottom: 20, lineHeight: 20 },
+  lead: { color: '#9a9a9a', fontSize: 14, maxWidth: 760, marginBottom: 20, lineHeight: 20 },
   section: { marginTop: 40, paddingTop: 20, borderTopWidth: 1, borderTopColor: '#222' },
   h2: { color: '#fff', fontSize: 21, fontWeight: '600', marginBottom: 4 },
-  note: { color: '#8a8a8a', fontSize: 13, marginBottom: 12, maxWidth: 760, lineHeight: 18 },
+  note: { color: '#8a8a8a', fontSize: 13, marginBottom: 12, maxWidth: 820, lineHeight: 18 },
   pair: { flexDirection: 'row', gap: 20, flexWrap: 'wrap' },
-  col: { flex: 1, minWidth: 320 },
+  col: { flex: 1, minWidth: 300 },
   lab: { color: '#8a8a8a', fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.8, marginVertical: 8 },
-  stage: { backgroundColor: bg, borderWidth: 1, borderColor: '#242424', borderRadius: 18, padding: 18, minHeight: 90, overflow: 'hidden' },
+  stage: { backgroundColor: '#000', borderWidth: 1, borderColor: '#242424', borderRadius: 18, padding: 18, minHeight: 90, overflow: 'hidden' },
   row: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   table: { borderTopWidth: 1, borderTopColor: '#222' },
-  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: '#1c1c1c', gap: 10 },
-  td0: { color: '#bbb', fontSize: 13, fontWeight: '600', width: 150 },
-  tdv: { flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 },
-  sw: { width: 18, height: 18, borderRadius: 9, borderWidth: 1, borderColor: '#444' },
+  tr: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#1c1c1c', gap: 10 },
+  trDiff: { backgroundColor: '#12100a' },
+  th: { color: '#777', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.6 },
+  td0: { color: '#bbb', fontSize: 13, fontWeight: '600', width: 130 },
+  tdv: { flexDirection: 'row', alignItems: 'center', gap: 8, width: 120 },
+  sw: { width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderColor: '#444' },
   td: { color: '#ddd', fontSize: 13 },
-  flag: { fontSize: 11, fontWeight: '700', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2, overflow: 'hidden' },
-  same: { backgroundColor: '#12301c', color: '#6ee08f' },
-  diff: { backgroundColor: '#3b1414', color: '#ff7a72' },
+  why: { color: '#aaa', fontSize: 13, flex: 1, lineHeight: 18 },
 });

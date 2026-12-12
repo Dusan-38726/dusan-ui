@@ -9,11 +9,16 @@ export type Theme = {
   text: string;
   textSecondary: string;
   danger: string;
-  // a pill (filter, chip, small action button)
+  // a filter pill (a filter, a chip, a dropdown showing its choice)
   pill: string;
   pillText: string;
   pillActive: string;
   pillActiveText: string;
+  // an action button (Save, Cancel, Add): plain, and primary for the one main action on a screen
+  action: string;
+  actionText: string;
+  actionPrimary: string;
+  actionPrimaryText: string;
   // a menu card, and the rows and lines inside it
   menu: string;
   menuEdge: string;
@@ -32,6 +37,10 @@ export const defaultTheme: Theme = {
   pillText: '#f2f2f2',
   pillActive: '#ffffff',
   pillActiveText: '#000000',
+  action: '#2d2d2d',
+  actionText: '#f2f2f2',
+  actionPrimary: '#ffffff',
+  actionPrimaryText: '#000000',
   menu: '#262626',
   menuEdge: '#313131',
   menuLit: '#313131',
