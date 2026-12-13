@@ -157,7 +157,9 @@ export default function App() {
                 <ActionButton label="Add fan" kind="primary" full />
                 <ActionButton label="Cancel" kind="secondary" full />
                 <ActionButton label="Use this address" kind="primary" size="compact" />
-                <ActionButton label="Delete my account" kind="danger" />
+                <ActionButton label="Delete my account" kind="destructive" />
+                <ActionButton label="Start from $0" kind="ghost" />
+                <ActionButton label="Delete Event" kind="ghost" danger />
               </View>
             ),
           },

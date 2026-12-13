@@ -28,7 +28,8 @@ import { Plus } from 'lucide-react-native';
 - `Icon`: a Lucide icon drawn at the shared line weight (`iconStroke`, `iconInk`)
 - `Glass`, `GLASS_CIRCLE`, `GlassButton`: frosted glass and the round glass button
 - `ThemeProvider`, `useTheme`, `Theme`: the colors components read; each app gives its own
-- `FilterPill`: a filter, chip or dropdown pill, one size (31pt). Action buttons (`ActionButton`) are a separate component, 48pt
+- `FilterPill`: a filter, chip or dropdown pill, one size (31pt)
+- `ActionButton`: a button that does something (kinds primary, plain, secondary, ghost, destructive; 48pt, or compact 31pt)
 - `MenuPanel`, `MenuItem`, `MenuDivider`: the drop-down menu card and its rows
 - `NamePill`: the glass name pill with a chevron
 

@@ -17,6 +17,22 @@ Claude, who works on them.
    the same afterwards. A visual change is its own commit with its own version.
 8. **Peer dependencies.** New native libraries need a new app build, so adding one is a deliberate choice.
 
+## Naming and grouping: shadcn/ui is the reference
+
+When naming or grouping a component, prop or color role, look at https://ui.shadcn.com first and follow it
+where the meaning matches, so the next person (or Claude) finds what they expect.
+
+- **Components** are named as shadcn names them, grouped by what the thing is: Button, Input, Select,
+  Dropdown Menu, Dialog, Sheet (our drawer), Tabs, Badge, Toast. What differs gets a name of its own, not a
+  prefix on a shared one (a filter pill is not a Button).
+- **Button kinds** follow shadcn's variants: primary (its "default"), `plain` (its "secondary"), `secondary`
+  (its "outline"), `ghost`, `destructive`. Today `plain` and `secondary` read the other way round from
+  shadcn's "secondary" and "outline": rename them together in one change, in the package and every app.
+- **Sizes:** `control` and `compact`. Mobile thumb size, not shadcn's mouse size: an action is 48pt.
+- **Colors** are roles, named by what they are for, with the text drawn on a fill named after the fill
+  (`pill` and `pillText`, like shadcn's `primary` and `primary-foreground`).
+- **Examples** for every component sit in the gallery, with each state: default, pressed, disabled, active.
+
 ## Versions
 
 Tag every release (`v0.2.0`). Apps pin a tag or commit. 0.x: any release may change a component.
