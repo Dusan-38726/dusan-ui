@@ -147,7 +147,7 @@ export default function App() {
 
       <Section
         title="Action button"
-        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer (about 48pt today, 48pt here), the outlined one, and the small pill button (Export CSV). The Mixer: a 40pt pill (48pt here) on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
+        note="Buttons that do something. Setlist today: the white full-width button at the foot of a drawer (about 48pt today, 48pt here), the outlined one, and the small pill button (Use this address). The Mixer: a 40pt pill (48pt here) on a card, its dimmer 'chosen' state, and the glass text button at the top of a drawer."
         columns={[
           {
             label: 'Setlist today',
@@ -156,7 +156,8 @@ export default function App() {
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
                 <ActionButton label="Add fan" kind="primary" full />
                 <ActionButton label="Cancel" kind="secondary" full />
-                <ActionButton label="Export CSV" size="compact" />
+                <ActionButton label="Use this address" kind="primary" size="compact" />
+                <ActionButton label="Delete my account" kind="danger" />
               </View>
             ),
           },

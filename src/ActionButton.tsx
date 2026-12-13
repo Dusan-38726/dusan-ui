@@ -4,7 +4,8 @@ import { useTheme } from './theme';
 
 // A button that does something: Save, Cancel, Add an instrument. (Pills that choose or filter are
 // FilterPill.) `kind`: 'plain' is a raised pill; 'primary' is the one main action on a screen (filled
-// with the theme's primary color); 'secondary' is the same shape outlined.
+// with the theme's primary color); 'secondary' is the same shape outlined; 'danger' is filled red with white
+// text, for the action that deletes something (Delete my account).
 // `size`: 'control' (the default) is 48pt with 16pt text, for every action including the one at the foot of a
 // drawer; 'compact' is 31pt with 14pt text. `full` stretches it across its row.
 export function ActionButton({
@@ -17,7 +18,7 @@ export function ActionButton({
   style,
 }: {
   label: string;
-  kind?: 'plain' | 'primary' | 'secondary';
+  kind?: 'plain' | 'primary' | 'secondary' | 'danger';
   size?: 'control' | 'compact';
   disabled?: boolean;
   full?: boolean;
@@ -25,8 +26,8 @@ export function ActionButton({
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
-  const fill = kind === 'primary' ? theme.actionPrimary : kind === 'plain' ? theme.action : 'transparent';
-  const color = kind === 'primary' ? theme.actionPrimaryText : kind === 'plain' ? theme.actionText : theme.text;
+  const fill = kind === 'primary' ? theme.actionPrimary : kind === 'plain' ? theme.action : kind === 'danger' ? theme.danger : 'transparent';
+  const color = kind === 'primary' ? theme.actionPrimaryText : kind === 'plain' ? theme.actionText : kind === 'danger' ? '#FFFFFF' : theme.text;
   return (
     <Pressable
       onPress={onPress}
