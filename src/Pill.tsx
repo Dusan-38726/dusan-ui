@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, type StyleProp, type TextProps, type ViewS
 import { useTheme } from './theme';
 
 // A filter pill: a filter, a chip, or a dropdown showing its choice. (Buttons that do something are
-// ActionButton.) What tapping it does is up to the caller. `active` (the chosen filter) fills it with the
+// Button.) What tapping it does is up to the caller. `active` (the chosen filter) fills it with the
 // theme's active color.
 // `children`: a string is the pill's text (with `name`, a regular-weight word before it: "Singer: " then
 // "Kaca" in semibold). Anything else (a text plus a chevron) is drawn as given, with FilterPillText for
@@ -43,7 +43,7 @@ export function FilterPill({
         style={({ pressed }) => [
           styles.pill,
           styles.compact,
-          { backgroundColor: active ? theme.pillActive : theme.pill },
+          { backgroundColor: active ? theme.primary : theme.secondary },
           full && styles.full,
           disabled && styles.disabled,
           pressed && styles.pressed,
@@ -70,7 +70,7 @@ export function FilterPillText({ style, ...props }: TextProps) {
   return (
     <Text
       {...props}
-      style={[styles.text, { color: active ? theme.pillActiveText : theme.pillText }, style]}
+      style={[styles.text, { color: active ? theme.primaryForeground : theme.secondaryForeground }, style]}
     />
   );
 }

@@ -29,8 +29,8 @@ import { Plus } from 'lucide-react-native';
 - `Glass`, `GLASS_CIRCLE`, `GlassButton`: frosted glass and the round glass button
 - `ThemeProvider`, `useTheme`, `Theme`: the colors components read; each app gives its own
 - `FilterPill`: a filter, chip or dropdown pill, one size (31pt)
-- `ActionButton`: a button that does something (kinds primary, plain, secondary, ghost, destructive; 48pt, or compact 31pt)
-- `MenuPanel`, `MenuItem`, `MenuDivider`: the drop-down menu card and its rows
+- `Button`: a button that does something (variants default, secondary, outline, ghost, destructive; 48pt, or `sm` 31pt)
+- `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`: the drop-down menu card and its rows
 - `NamePill`: the glass name pill with a chevron
 
 ## Gallery

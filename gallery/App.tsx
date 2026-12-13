@@ -2,14 +2,14 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ChevronLeft, Lock, LogOut, Plus, Settings, Undo2, Users, Moon } from 'lucide-react-native';
 import {
-  ActionButton,
+  Button,
   FilterPill,
   GlassButton,
   GlassPill,
   Icon,
-  MenuDivider,
-  MenuItem,
-  MenuPanel,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
   NamePill,
   ThemeProvider,
   size,
@@ -64,29 +64,29 @@ export default function App() {
 
   const glassButtons = (t: Theme) => (
     <View style={s.row}>
-      <GlassButton label="Add" onPress={() => {}} scheme="dark"><Icon as={Plus} size={ICON} color={t.text} /></GlassButton>
-      <GlassButton label="Undo" onPress={() => {}} scheme="dark"><Icon as={Undo2} size={ICON} color={t.textSecondary} strokeWidth={1.75} /></GlassButton>
-      <GlassButton label="Back" onPress={() => {}} scheme="dark"><Icon as={ChevronLeft} size={ICON} color={t.text} strokeWidth={1.75} /></GlassButton>
-      <GlassButton label="Lock" onPress={() => {}} scheme="dark" tint="rgba(255,69,58,0.55)"><Icon as={Lock} size={ICON} color={t.text} strokeWidth={1.75} /></GlassButton>
+      <GlassButton label="Add" onPress={() => {}} scheme="dark"><Icon as={Plus} size={ICON} color={t.foreground} /></GlassButton>
+      <GlassButton label="Undo" onPress={() => {}} scheme="dark"><Icon as={Undo2} size={ICON} color={t.mutedForeground} strokeWidth={1.75} /></GlassButton>
+      <GlassButton label="Back" onPress={() => {}} scheme="dark"><Icon as={ChevronLeft} size={ICON} color={t.foreground} strokeWidth={1.75} /></GlassButton>
+      <GlassButton label="Lock" onPress={() => {}} scheme="dark" tint="rgba(255,69,58,0.55)"><Icon as={Lock} size={ICON} color={t.foreground} strokeWidth={1.75} /></GlassButton>
     </View>
   );
 
   const menu = () => (
     <View style={{ gap: 16 }}>
-      <MenuPanel>
-        <MenuItem label="Musician" icon={Users} checked />
-        <MenuItem label="Engineer" icon={Settings} detail="2 saved" lit />
-        <MenuItem label="Dark mode" icon={Moon} />
-        <MenuDivider />
-        <MenuItem label="Sign out" icon={LogOut} danger />
-      </MenuPanel>
-      <MenuPanel>
-        <MenuItem label="Change band" />
-        <MenuItem label="Light mode" checked />
-        <MenuItem label="Songs" detail="33" />
-        <MenuDivider />
-        <MenuItem label="Remove" danger />
-      </MenuPanel>
+      <DropdownMenuContent>
+        <DropdownMenuItem label="Musician" icon={Users} checked />
+        <DropdownMenuItem label="Engineer" icon={Settings} detail="2 saved" lit />
+        <DropdownMenuItem label="Dark mode" icon={Moon} />
+        <DropdownMenuSeparator />
+        <DropdownMenuItem label="Sign out" icon={LogOut} variant="destructive" />
+      </DropdownMenuContent>
+      <DropdownMenuContent>
+        <DropdownMenuItem label="Change band" />
+        <DropdownMenuItem label="Light mode" checked />
+        <DropdownMenuItem label="Songs" detail="33" />
+        <DropdownMenuSeparator />
+        <DropdownMenuItem label="Remove" variant="destructive" />
+      </DropdownMenuContent>
     </View>
   );
 
@@ -154,12 +154,12 @@ export default function App() {
             theme: setlistToday,
             render: () => (
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
-                <ActionButton label="Add fan" kind="primary" full />
-                <ActionButton label="Cancel" kind="secondary" full />
-                <ActionButton label="Use this address" kind="primary" size="compact" />
-                <ActionButton label="Delete my account" kind="destructive" />
-                <ActionButton label="Start from $0" kind="ghost" />
-                <ActionButton label="Delete Event" kind="ghost" danger />
+                <Button label="Add fan" variant="default" full />
+                <Button label="Cancel" variant="outline" full />
+                <Button label="Use this address" variant="default" size="sm" />
+                <Button label="Delete my account" variant="destructive" />
+                <Button label="Start from $0" variant="ghost" />
+                <Button label="Delete Event" variant="ghost" danger />
               </View>
             ),
           },
@@ -170,10 +170,10 @@ export default function App() {
             render: () => (
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
                 <View style={s.row}>
-                  <ActionButton label="Cancel" style={{ flex: 1 }} />
-                  <ActionButton label="Save" kind="primary" style={{ flex: 1 }} />
+                  <Button variant="secondary" label="Cancel" style={{ flex: 1 }} />
+                  <Button label="Save" variant="default" style={{ flex: 1 }} />
                 </View>
-                <ActionButton label="+ Add an instrument" full />
+                <Button variant="secondary" label="+ Add an instrument" full />
                 <View style={s.row}>
                   <GlassPill label="Save" />
                   <GlassPill label="Cancel" disabled />
@@ -187,12 +187,12 @@ export default function App() {
             surface: '#1d1d1d',
             render: () => (
               <View style={{ gap: 12, alignItems: 'flex-start' }}>
-                <ActionButton label="Add fan" kind="primary" full />
+                <Button label="Add fan" variant="default" full />
                 <View style={s.row}>
-                  <ActionButton label="Cancel" style={{ flex: 1 }} />
-                  <ActionButton label="Save" kind="primary" style={{ flex: 1 }} />
+                  <Button variant="secondary" label="Cancel" style={{ flex: 1 }} />
+                  <Button label="Save" variant="default" style={{ flex: 1 }} />
                 </View>
-                <ActionButton label="+ Add an instrument" full />
+                <Button variant="secondary" label="+ Add an instrument" full />
                 <View style={s.row}>
                   <GlassPill label="Save" />
                   <GlassPill label="Cancel" disabled />

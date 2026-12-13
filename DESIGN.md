@@ -20,17 +20,22 @@ Claude, who works on them.
 ## Naming and grouping: shadcn/ui is the reference
 
 When naming or grouping a component, prop or color role, look at https://ui.shadcn.com first and follow it
-where the meaning matches, so the next person (or Claude) finds what they expect.
+where the meaning matches, so the next person (or Claude) finds what they expect. What has no counterpart
+there gets a name of its own, and is listed below so it is clear why.
 
-- **Components** are named as shadcn names them, grouped by what the thing is: Button, Input, Select,
-  Dropdown Menu, Dialog, Sheet (our drawer), Tabs, Badge, Toast. What differs gets a name of its own, not a
-  prefix on a shared one (a filter pill is not a Button).
-- **Button kinds** follow shadcn's variants: primary (its "default"), `plain` (its "secondary"), `secondary`
-  (its "outline"), `ghost`, `destructive`. Today `plain` and `secondary` read the other way round from
-  shadcn's "secondary" and "outline": rename them together in one change, in the package and every app.
-- **Sizes:** `control` and `compact`. Mobile thumb size, not shadcn's mouse size: an action is 48pt.
-- **Colors** are roles, named by what they are for, with the text drawn on a fill named after the fill
-  (`pill` and `pillText`, like shadcn's `primary` and `primary-foreground`).
+| Here | shadcn/ui |
+|---|---|
+| `Button` | Button. `variant`: `default`, `secondary`, `outline`, `ghost`, `destructive` (`link` when we need it). `size`: `default` (48pt, thumb size, not shadcn's mouse size) and `sm` (31pt) |
+| `DropdownMenuContent`, `DropdownMenuItem` (`variant="destructive"`), `DropdownMenuSeparator` | Dropdown Menu |
+| `Theme` roles: `foreground`, `mutedForeground`, `primary` / `primaryForeground`, `secondary` / `secondaryForeground`, `destructive`, `popover`, `border`, `accent`, `separator` | the same names. A fill, and the text on it named after the fill (`...Foreground`) |
+| `FilterPill` | none. A filter, a chip or a dropdown's trigger; the closest are Toggle and Select |
+| `NamePill`, `Glass`, `GlassButton`, `GlassPill` | none. Frosted glass is ours; `GlassButton` is a round Button |
+
+Rules:
+- **Group by what a thing is,** as shadcn does: one Button with variants, not a different component for each
+  look. A new look is a new `variant` or `size`.
+- **A new component** gets shadcn's name if it has a counterpart (Input, Select, Dialog, Sheet for our drawer,
+  Tabs, Badge, Toast, Switch, Slider). Check the site first.
 - **Examples** for every component sit in the gallery, with each state: default, pressed, disabled, active.
 
 ## Versions

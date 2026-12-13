@@ -16,7 +16,7 @@ export function GlassPill({ label, onPress, disabled }: { label: string; onPress
       style={({ pressed }) => pressed && { opacity: 0.7 }}
     >
       <Glass style={styles.pill} scheme={theme.scheme}>
-        <Text style={[styles.text, { color: disabled ? theme.textSecondary : theme.text }]}>{label}</Text>
+        <Text style={[styles.text, { color: disabled ? theme.mutedForeground : theme.foreground }]}>{label}</Text>
       </Glass>
     </Pressable>
   );

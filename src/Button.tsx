@@ -1,0 +1,77 @@
+import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { useTheme } from './theme';
+import { size as sizes } from './tokens';
+
+// A button that does something: Save, Cancel, Add an instrument. (Pills that choose or filter are
+// FilterPill.) Named after shadcn/ui's Button: `variant` is
+//   'default'      the one main action on a screen (filled with the theme's primary color)
+//   'secondary'    a raised pill
+//   'outline'      the same shape outlined
+//   'ghost'        text only, no pill: "Start from $0"
+//   'destructive'  filled red with white text, for the action that deletes something (Delete my account)
+// `danger` makes a 'ghost' or 'outline' button red (the red text link "Delete Event", an outlined Delete).
+// `size`: 'default' is 48pt with 16pt text, for every action including the one at the foot of a drawer;
+// 'sm' is 31pt with 14pt text. `full` stretches it across its row.
+export function Button({
+  label,
+  variant = 'default',
+  size = 'default',
+  danger,
+  disabled,
+  full,
+  onPress,
+  style,
+}: {
+  label: string;
+  variant?: 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+  size?: 'default' | 'sm';
+  danger?: boolean;
+  disabled?: boolean;
+  full?: boolean;
+  onPress?: () => void;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const theme = useTheme();
+  const fill =
+    variant === 'default' ? theme.primary : variant === 'secondary' ? theme.secondary : variant === 'destructive' ? theme.destructive : 'transparent';
+  const text =
+    variant === 'default'
+      ? theme.primaryForeground
+      : variant === 'secondary'
+        ? theme.secondaryForeground
+        : variant === 'destructive'
+          ? '#FFFFFF'
+          : theme.foreground;
+  const color = danger && (variant === 'ghost' || variant === 'outline') ? theme.destructive : text;
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => [
+        styles.button,
+        size === 'sm' ? styles.sm : styles.regular,
+        { backgroundColor: fill },
+        variant === 'outline' && { borderWidth: 1, borderColor: danger ? theme.destructive : theme.primary },
+        full && styles.full,
+        disabled && styles.disabled,
+        pressed && styles.pressed,
+        style,
+      ]}
+    >
+      <Text style={[size === 'sm' ? styles.textSmall : styles.text, { color }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: { alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderCurve: 'continuous' },
+  regular: { height: sizes.action, paddingHorizontal: 16 },
+  sm: { minHeight: 31, paddingVertical: 7, paddingHorizontal: 14 },
+  full: { alignSelf: 'stretch' },
+  disabled: { opacity: 0.5 },
+  pressed: { opacity: 0.7 },
+  text: { fontSize: 16, fontWeight: '600' },
+  textSmall: { fontSize: 14, fontWeight: '600' },
+});

@@ -5,47 +5,41 @@ import { createContext, useContext, type ReactNode } from 'react';
 // never contain a color of their own.
 export type Theme = {
   scheme: 'dark' | 'light';
+  // Named as shadcn/ui names its colors: a fill, and the color of what is drawn on it ("...Foreground").
   // text and icons
-  text: string;
-  textSecondary: string;
-  danger: string;
-  // a filter pill (a filter, a chip, a dropdown showing its choice)
-  pill: string;
-  pillText: string;
-  pillActive: string;
-  pillActiveText: string;
-  // an action button (Save, Cancel, Add): plain, and primary for the one main action on a screen
-  action: string;
-  actionText: string;
-  actionPrimary: string;
-  actionPrimaryText: string;
-  // a menu card, and the rows and lines inside it
-  menu: string;
-  menuEdge: string;
-  menuLit: string;
-  menuDivider: string;
-  menuShadowOpacity: number;
+  foreground: string;
+  mutedForeground: string;
+  // the color of what deletes something
+  destructive: string;
+  // the one main action, and the chosen filter: a fill, and the text on it
+  primary: string;
+  primaryForeground: string;
+  // a raised pill: a button, a filter pill, a chip, a dropdown showing its choice
+  secondary: string;
+  secondaryForeground: string;
+  // a menu card, its edge, a pressed or highlighted row, and the lines between groups
+  popover: string;
+  border: string;
+  accent: string;
+  separator: string;
+  shadowOpacity: number;
 };
 
 // Used when an app has not given one: a neutral dark set.
 export const defaultTheme: Theme = {
   scheme: 'dark',
-  text: '#f2f2f2',
-  textSecondary: '#a3a3a3',
-  danger: '#ff5a52',
-  pill: '#2d2d2d',
-  pillText: '#f2f2f2',
-  pillActive: '#ffffff',
-  pillActiveText: '#000000',
-  action: '#2d2d2d',
-  actionText: '#f2f2f2',
-  actionPrimary: '#ffffff',
-  actionPrimaryText: '#000000',
-  menu: '#262626',
-  menuEdge: '#313131',
-  menuLit: '#313131',
-  menuDivider: '#474747',
-  menuShadowOpacity: 0.4,
+  foreground: '#f2f2f2',
+  mutedForeground: '#a3a3a3',
+  destructive: '#ff5a52',
+  primary: '#ffffff',
+  primaryForeground: '#000000',
+  secondary: '#2d2d2d',
+  secondaryForeground: '#f2f2f2',
+  popover: '#262626',
+  border: '#313131',
+  accent: '#313131',
+  separator: '#474747',
+  shadowOpacity: 0.4,
 };
 
 const ThemeContext = createContext<Theme>(defaultTheme);

@@ -11,11 +11,11 @@ export function NamePill({ name, secondary }: { name: string; secondary?: string
   const theme = useTheme();
   return (
     <Glass style={styles.pill} scheme={theme.scheme}>
-      <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
+      <Text style={[styles.name, { color: theme.foreground }]} numberOfLines={1}>
         {name}
-        {secondary ? <Text style={[styles.secondary, { color: theme.textSecondary }]}>{'  ' + secondary}</Text> : null}
+        {secondary ? <Text style={[styles.secondary, { color: theme.mutedForeground }]}>{'  ' + secondary}</Text> : null}
       </Text>
-      <Icon as={ChevronDown} size={16} color={theme.textSecondary} strokeWidth={1.75} />
+      <Icon as={ChevronDown} size={16} color={theme.mutedForeground} strokeWidth={1.75} />
     </Glass>
   );
 }
