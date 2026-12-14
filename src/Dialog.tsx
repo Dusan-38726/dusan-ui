@@ -18,6 +18,7 @@ export function Dialog({
   onClose,
   dismissible = true,
   presentation = 'modal',
+  bottomInset = 0,
   children,
   style,
 }: {
@@ -25,6 +26,8 @@ export function Dialog({
   onClose?: () => void;
   dismissible?: boolean;
   presentation?: 'modal' | 'inline';
+  // inline only: room kept clear along the bottom, such as for an on-screen keyboard
+  bottomInset?: number;
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
@@ -35,15 +38,20 @@ export function Dialog({
     Animated.timing(fade, { toValue: visible ? 1 : 0, duration: tokens.fadeMs, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   }, [visible, presentation, fade]);
 
+  const Avoiding = presentation === 'modal' ? KeyboardAvoidingView : View;
   const body = (
-    <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined} pointerEvents="box-none">
+    <Avoiding
+      style={[styles.overlay, presentation === 'inline' && { paddingBottom: bottomInset }]}
+      {...(presentation === 'modal' ? { behavior: Platform.OS === 'ios' ? ('padding' as const) : undefined } : {})}
+      pointerEvents="box-none"
+    >
       <Pressable
         style={[StyleSheet.absoluteFill, { backgroundColor: `rgba(0,0,0,${scrim})` }]}
         onPress={dismissible ? onClose : undefined}
         accessibilityLabel={dismissible ? 'Close' : undefined}
       />
       <View style={[styles.surface, { backgroundColor: theme.card }, style]}>{children}</View>
-    </KeyboardAvoidingView>
+    </Avoiding>
   );
   if (presentation === 'inline') {
     if (!visible) return null;
@@ -84,9 +92,11 @@ export function AlertDialog({
   onClose,
   dismissible,
   presentation,
+  icon,
   children,
 }: {
   visible?: boolean;
+  icon?: ReactNode;
   title: string;
   description?: string;
   choices: AlertChoice[];
@@ -99,6 +109,7 @@ export function AlertDialog({
   const stacked = choices.length > 2 || choices.reduce((n, c) => n + c.label.length, 0) > 20;
   return (
     <Dialog visible={visible} onClose={onClose} dismissible={dismissible} presentation={presentation}>
+      {icon ? <View style={styles.icon}>{icon}</View> : null}
       <DialogTitle>{title}</DialogTitle>
       {description ? <DialogDescription>{description}</DialogDescription> : null}
       {children}
@@ -114,6 +125,7 @@ export function AlertDialog({
 const styles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: tokens.margin },
   surface: { width: '100%', maxWidth: tokens.maxWidth, borderRadius: tokens.radius, borderCurve: 'continuous', padding: tokens.padding },
+  icon: { marginBottom: 12 },
   title: { fontSize: 18, fontWeight: '600' },
   description: { fontSize: 14, lineHeight: 20, marginTop: 8 },
   footer: { marginTop: 20, gap: 12 },

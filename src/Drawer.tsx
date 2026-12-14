@@ -14,13 +14,16 @@ import { Icon } from './Icon';
 //   DrawerFooter  holds the drawer's main button at its foot (give the content `drawer.footerRoom` below)
 // The sheet's color is `theme.surface`, its top corners `drawer.radius`, and what dims behind it `scrim`.
 
+// `grabber={false}` leaves the handle off a drawer that cannot be dragged.
 // `wrap` lets the app put the bar inside something, such as a gesture that drags the sheet.
 export function DrawerHeader({
   title,
   titleSlot,
   onClose,
+  grabber = true,
   wrap,
 }: {
+  grabber?: boolean;
   title?: string;
   titleSlot?: ReactNode;
   onClose: () => void;
@@ -39,9 +42,11 @@ export function DrawerHeader({
           },
         ]}
       />
-      <View style={styles.handle}>
-        <View style={[styles.grabber, { backgroundColor: tokens.grabber.color }]} />
-      </View>
+      {grabber ? (
+        <View style={styles.handle}>
+          <View style={[styles.grabber, { backgroundColor: tokens.grabber.color }]} />
+        </View>
+      ) : null}
       <View style={styles.title} pointerEvents="none">
         {titleSlot ?? (
           <Text style={[styles.titleText, { color: theme.foreground }]} numberOfLines={1}>
