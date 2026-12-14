@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Animated, Platform, StyleSheet, Text, View, type LayoutChangeEvent, type ViewProps } from 'react-native';
 import { useTheme } from './theme';
 import { slider as t, toast } from './tokens';
@@ -64,7 +64,7 @@ export function Slider({
   right?: ReactNode;
   dimWords?: boolean;
   barProps?: ViewProps;
-  barRef?: Ref<View>;
+  barRef?: ComponentProps<typeof View>['ref'];
 }) {
   const theme = useTheme();
   const dark = theme.scheme === 'dark';
