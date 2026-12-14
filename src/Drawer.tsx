@@ -47,7 +47,7 @@ export function DrawerHeader({
           <View style={[styles.grabber, { backgroundColor: tokens.grabber.color }]} />
         </View>
       ) : null}
-      <View style={styles.title} pointerEvents="none">
+      <View style={styles.title} pointerEvents={titleSlot ? 'box-none' : 'none'}>
         {titleSlot ?? (
           <Text style={[styles.titleText, { color: theme.foreground }]} numberOfLines={1}>
             {title}
