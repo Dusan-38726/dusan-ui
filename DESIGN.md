@@ -81,7 +81,14 @@ component, so changing one changes every app.
   phone, drawn the same on the web; the on/off colours are the theme's `switchOn` / `switchOff`), `Stepper` (a number
   with round minus and plus), `Item` (a 40pt full-pill list row: media or a short lead, title, description, actions).
 - **Outlined card:** its line is the theme's `outline` (the card's own grey in the dark, so it reads as a quiet edge).
-- **Not decided yet:** the slider (the Mixer's is tied to its mixer state, so only its look can move into the package),
-  and whether any other card size is needed.
+- **Slider (the look only):** `Slider` draws the fill box and never reacts to a touch: a 40pt pill, the name inside on
+  the left (an icon or a short lead, then the name and a gray description), a tag on the right, a fill that is lighter
+  toward the end that moves (`centered` grows it out of the middle, `flat` is then a circle), faint ticks only on the empty
+  part (`usual` adds a long mark that also shows over the fill), `ends` words shown while dragging, `muted` (orange),
+  `unavailable` (darker bar) and `dragging` (a faint outline). The live level is a lighter layer 4pt in from the bar's
+  ends (`level.value`, inside the fill or across the whole bar as the app decides) with `level.hot` (amber) and
+  `level.clip` (red) fading in; numbers or Animated values. The Mixer still draws its own slider and does its own
+  dragging; moving it onto this one is the next step, and the drag stays the Mixer's.
+- **Not decided yet:** whether any other card size is needed.
 - **Card size:** `default` pads 16pt (a card that holds content); `sm` pads 12pt (one tight item in a list: a song, an
   event, a picker choice, a fan).

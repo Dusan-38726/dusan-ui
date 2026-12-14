@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, Wallet, Moon } from 'lucide-react-native';
+import { Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Button,
@@ -18,6 +18,7 @@ import {
   DropdownMenuSeparator,
   Item,
   NamePill,
+  Slider,
   Stepper,
   Switch,
   Tabs,
@@ -359,6 +360,33 @@ export default function App() {
                   <Item lead="3" title="Friday gig" description="12 songs" onPress={() => {}} />
                   <Item media={<Icon as={Plus} size={16} color="#f2f2f2" />} title="Add an instrument" onPress={() => {}} />
                 </View>
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Slider (the look only)"
+        note="A fill box. The bar is a 40pt pill with its name inside on the left and a tag on the right. The fill is lighter toward the end that moves, and a tone control grows out of the middle. Faint ticks show only on the empty part. The live level is a lighter layer 4pt in from the bar's ends, inside the fill or across the whole bar, with amber and red near the top. The app does the dragging; the package only draws."
+        columns={[
+          {
+            label: 'Proposed theme',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View>
+                <Slider value={0.62} label="Kick" description="Drum kit" words="-6 dB" media={<Icon as={Speaker} size={16} color="#f2f2f2" />} fill="#5a6f8c" />
+                <Slider value={0.35} label="Vocals" words="-14 dB" media={<Icon as={Music} size={16} color="#f2f2f2" />} fill="#5a6f8c" level={{ value: 0.28 }} />
+                <Slider value={0.5} label="Guitar gain" words="usual" media={<Icon as={Guitar} size={16} color="#f2f2f2" />} fill="#5a6f8c" usual={0.5} level={{ value: 0.55 }} />
+                <Slider value={0.7} label="Bass" words="Hot" media={<Icon as={Guitar} size={16} color="#f2f2f2" />} fill="#5a6f8c" level={{ value: 0.82, hot: 1 }} />
+                <Slider value={0.8} label="Snare" words="Clipping" media={<Icon as={Music} size={16} color="#f2f2f2" />} fill="#5a6f8c" level={{ value: 0.95, clip: 1 }} />
+                <Slider value={0.25} label="Warmth" words="cut" centered fill="#7a6a4a" media={<Icon as={Sparkles} size={16} color="#f2f2f2" />} />
+                <Slider value={0.5} label="Presence" words="flat" centered flat fill="#7a6a4a" media={<Icon as={Sparkles} size={16} color="#f2f2f2" />} />
+                <Slider value={0.78} label="Brightness" words="+3" centered fill="#7a6a4a" dragging ends={{ low: 'thinner', high: 'warmer' }} media={<Icon as={Sparkles} size={16} color="#f2f2f2" />} />
+                <Slider value={0.4} label="Room" description="Audience" words="muted" muted media={<Icon as={VolumeX} size={16} color="#F07B1E" />} fill="#5a6f8c" />
+                <Slider value={0} label="LINE 17" words="n/a" unavailable media={<Icon as={Speaker} size={16} color="#a3a3a3" />} />
+                <Slider value={0.45} label="Reverb" lead="3" words="45%" fill="#5a6f8c" />
               </View>
             ),
           },

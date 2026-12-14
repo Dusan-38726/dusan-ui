@@ -1,4 +1,4 @@
-export { glass, size, icon, tabBar, card as cardTokens, dialog as dialogTokens, drawer, scrim, toast as toastTokens } from './tokens';
+export { glass, size, icon, tabBar, card as cardTokens, dialog as dialogTokens, drawer, scrim, slider as sliderTokens, toast as toastTokens } from './tokens';
 export { Icon, iconStroke, iconInk } from './Icon';
 export { Glass, GLASS_CIRCLE } from './Glass';
 export { GlassButton } from './GlassButton';
@@ -19,3 +19,4 @@ export { ToggleGroup, type ToggleOption } from './ToggleGroup';
 export { Switch } from './Switch';
 export { Stepper } from './Stepper';
 export { Item } from './Item';
+export { Slider, type SliderLevel } from './Slider';

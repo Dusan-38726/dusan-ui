@@ -95,3 +95,21 @@ export const toast = {
     light: { bg: '#FDE7CF', fill: '#F8D3AC', icon: '#C2570C' },
   },
 } as const;
+
+// A slider (the look only; an app does the dragging): a 40pt pill that fills as far as the level goes.
+// `inset`: how far the live level meter sits in from the bar's edges. The tints are see-through so what is
+// under them still shows: ticks and the meter are a faint white in the dark and a faint black in the light;
+// `hot` (amber) and `clip` (red) are the meter near the top. `unavailable` is the bar of a control that is
+// not there (a darker grey, between a card and a slider).
+export const slider = {
+  height: 40,
+  inset: 4,
+  ticks: [10, 20, 30, 40, 50, 60, 70, 80, 90],
+  tick: { dark: 'rgba(245,245,245,0.1)', light: 'rgba(0,0,0,0.12)' },
+  tickMid: { dark: 'rgba(245,245,245,0.2)', light: 'rgba(0,0,0,0.24)' },
+  level: { dark: 'rgba(245,245,245,0.08)', light: 'rgba(0,0,0,0.07)' },
+  hot: 'rgba(184,90,20,0.6)',
+  clip: 'rgba(255,69,58,0.6)',
+  unavailable: '#1E1E1E',
+  outline: { dark: 'rgba(245,245,245,0.1)', light: 'rgba(0,0,0,0.1)' },
+} as const;
