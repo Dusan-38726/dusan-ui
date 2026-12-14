@@ -82,4 +82,6 @@ component, so changing one changes every app.
   with round minus and plus), `Item` (a 40pt full-pill list row: media or a short lead, title, description, actions).
 - **Outlined card:** its line is the theme's `outline` (the card's own grey in the dark, so it reads as a quiet edge).
 - **Not decided yet:** the slider (the Mixer's is tied to its mixer state, so only its look can move into the package),
-  and the card padding of the dense list cards (song card, pickers: 12pt, against the card's 16pt).
+  and whether any other card size is needed.
+- **Card size:** `default` pads 16pt (a card that holds content); `sm` pads 12pt (one tight item in a list: a song, an
+  event, a picker choice, a fan).

@@ -8,16 +8,19 @@ import { card as tokens } from './tokens';
 //   'default'  the card color, for cards on a screen or in a drawer
 //   'muted'    one step lighter, for a card inside a dialog (which is itself card-colored)
 //   'outline'  no fill, a 1pt line (the theme's `outline`): a card that is finished with, such as a past event
+// `size`: 'default' pads 16pt; 'sm' pads 12pt, for a card that is one tight item in a list (a song, an event, a fan).
 // Give `onPress` to make the whole card a button.
 export function Card({
   children,
   variant = 'default',
+  size = 'default',
   onPress,
   selected,
   style,
 }: {
   children: ReactNode;
   variant?: 'default' | 'muted' | 'outline';
+  size?: 'default' | 'sm';
   onPress?: () => void;
   // the card in a group that is chosen: a 2pt outline in the text color
   selected?: boolean;
@@ -26,6 +29,7 @@ export function Card({
   const theme = useTheme();
   const surface = [
     styles.card,
+    size === 'sm' && styles.small,
     variant === 'default' && { backgroundColor: theme.card },
     variant === 'muted' && { backgroundColor: theme.secondary },
     variant === 'outline' && { borderWidth: 1, borderColor: theme.outline },
@@ -52,6 +56,7 @@ export function CardDescription({ children, style }: { children: ReactNode; styl
 
 const styles = StyleSheet.create({
   card: { borderRadius: tokens.radius, borderCurve: 'continuous', padding: tokens.padding },
+  small: { padding: tokens.paddingSm },
   pressed: { opacity: 0.7 },
   title: { fontSize: 16, fontWeight: '600' },
   description: { fontSize: 14, marginTop: 4 },

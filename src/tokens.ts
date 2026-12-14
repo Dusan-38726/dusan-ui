@@ -46,6 +46,8 @@ export const icon = {
 export const card = {
   radius: 20,
   padding: 16,
+  // the small size: a card that is one tight item in a list (a song, an event)
+  paddingSm: 12,
   gap: 12,
 } as const;
 
