@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Platform, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Animated, Platform, StyleSheet, Text, View, type LayoutChangeEvent, type ViewProps } from 'react-native';
 import { useTheme } from './theme';
 import { slider as t, toast } from './tokens';
 
@@ -18,6 +18,8 @@ import { slider as t, toast } from './tokens';
 //     decides); `level.hot` and `level.clip` (0 to 1) fade in amber and red near the top. Give numbers, or
 //     Animated values to move it without redrawing the slider.
 //   States: `muted` (orange icon and tag), `unavailable` (a darker bar, grayed), `dragging` (a faint outline).
+//   `dimWords` grays the tag ("flat", "off": nothing applied). `barProps` and `barRef` go on the bar itself, so an
+//   app can attach its drag handlers and measure where the bar is on the screen; `right` sits beside the bar.
 type Animatable = number | Animated.Value;
 export type SliderLevel = { value: Animatable; hot?: Animatable; clip?: Animatable };
 
@@ -39,6 +41,9 @@ export function Slider({
   ends,
   level,
   right,
+  dimWords,
+  barProps,
+  barRef,
 }: {
   value: number;
   label: string;
@@ -57,6 +62,9 @@ export function Slider({
   ends?: { low: string; high: string };
   level?: SliderLevel;
   right?: ReactNode;
+  dimWords?: boolean;
+  barProps?: ViewProps;
+  barRef?: Ref<View>;
 }) {
   const theme = useTheme();
   const dark = theme.scheme === 'dark';
@@ -64,7 +72,10 @@ export function Slider({
   const END = t.height / 2; // the radius of the fill's round ends
   const [boxW, setBoxW] = useState(0);
   const travel = Math.max(0, boxW - END * 2);
-  const onLayout = (e: LayoutChangeEvent) => setBoxW(e.nativeEvent.layout.width);
+  const onLayout = (e: LayoutChangeEvent) => {
+    setBoxW(e.nativeEvent.layout.width);
+    barProps?.onLayout?.(e);
+  };
 
   const norm = Math.min(1, Math.max(0, value));
   const off = !!unavailable || (!centered && (norm <= 0 || !!muted));
@@ -85,7 +96,7 @@ export function Slider({
   const warm = toast.warning[mode].icon;
   const ink = unavailable ? theme.mutedForeground : theme.foreground;
   const dim = theme.mutedForeground;
-  const tagColor = muted ? warm : unavailable ? dim : theme.foreground;
+  const tagColor = muted ? warm : unavailable || dimWords ? dim : theme.foreground;
 
   // the live level: its width and fades are Animated values, so an app can move them without a redraw
   const lv = useAnimated(level?.value ?? 0);
@@ -96,6 +107,8 @@ export function Slider({
   return (
     <View style={styles.row}>
       <View
+        {...barProps}
+        ref={barRef}
         style={[styles.box, { backgroundColor: bar }, Platform.OS === 'web' && ({ userSelect: 'none' } as object)]}
         onLayout={onLayout}
         accessibilityRole="adjustable"
@@ -134,7 +147,7 @@ export function Slider({
               {ends.low}
             </Text>
             {words ? (
-              <Text style={[styles.endValue, { color: theme.foreground }]} numberOfLines={1}>
+              <Text style={[styles.endValue, { color: dimWords ? dim : theme.foreground }]} numberOfLines={1}>
                 {words}
               </Text>
             ) : null}
