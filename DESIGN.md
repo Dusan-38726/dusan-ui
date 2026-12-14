@@ -70,4 +70,10 @@ component, so changing one changes every app.
 - **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
   padding and 12 above and below, 16 text, no fill. An optional `suffix` for a count. (Setlist and the Mixer's
   pill-shaped fields were compared; the outlined one was chosen.)
-- **Not decided yet:** list rows, sliders, the toast.
+- **Toast (one component for both apps):** `Toast`, with `toast()` and `<Toaster />` to call it from anywhere
+  (shadcn/ui's Sonner). A 40pt pill, 52pt with a second line; solid, not glass, because it is a message and not a
+  control. Tones: default (the menu's grey), success (dark green, a check), warning (dark orange, an exclamation
+  mark); the action is a small default Button. One at a time, 5 seconds, tap to put it away, a darker fill shrinking
+  to the left shows the time. The app picks `position` and `offset`: the Mixer's slides in at the top over its top
+  bar, Setlist's at the bottom above its tab bar. Light tints are guesses, not yet seen on a phone.
+- **Not decided yet:** list rows, sliders.

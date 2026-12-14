@@ -18,6 +18,7 @@ import {
   DropdownMenuSeparator,
   NamePill,
   Tabs,
+  Toast,
   ThemeProvider,
   size,
   type Theme,
@@ -300,6 +301,27 @@ export default function App() {
                     { label: 'Delete my account', variant: 'destructive', onPress: () => {} },
                   ]}
                 />
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Toast"
+        note="One component for a short message that puts itself away: a 40pt pill (52pt with a second line), solid, an optional icon, an optional action. The darker fill is the time left, shrinking to the left. Drawn here with a long timer so it stays put; in an app it slides in from its edge and goes after 5 seconds."
+        columns={[
+          {
+            label: 'Proposed: neutral, success, warning, with a second line',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 330 }}>
+                <Toast title="Connected" duration={600000} offset={0} />
+                <Toast title="Friday gig loaded" tone="success" action={{ label: 'Undo', onPress: () => {} }} duration={600000} offset={56} />
+                <Toast title="Can’t undo - changed by someone else" tone="warning" duration={600000} offset={112} />
+                <Toast title="Song added" description="Sweet Child O Mine" action={{ label: 'View', onPress: () => {} }} duration={600000} offset={168} />
+                <Toast title="Saved" description="Anyone on the band can see it" tone="success" duration={600000} offset={236} />
               </View>
             ),
           },

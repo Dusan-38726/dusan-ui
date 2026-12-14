@@ -74,3 +74,22 @@ export const drawer = {
   openMs: 280,
   closeMs: 220,
 } as const;
+
+// A toast: a short message over the app that puts itself away. Neutral is the menu's grey (from the theme);
+// success and warning are dark tints with a stronger icon, and `fill` is the same tint a step darker, the
+// time left shrinking toward the left. The light tints are guesses, not yet seen on a phone.
+export const toast = {
+  height: 40,
+  tallHeight: 52,
+  showMs: 5000,
+  inMs: 220,
+  outMs: 200,
+  success: {
+    dark: { bg: '#0F2A18', fill: '#08200F', icon: '#34C759' },
+    light: { bg: '#DDF3E4', fill: '#C5E8D0', icon: '#1F9D45' },
+  },
+  warning: {
+    dark: { bg: '#3D1A02', fill: '#2A1101', icon: '#F07B1E' },
+    light: { bg: '#FDE7CF', fill: '#F8D3AC', icon: '#C2570C' },
+  },
+} as const;
