@@ -29,6 +29,9 @@ export type Theme = {
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;
+  // a switch: the track when it is on, and when it is off (drawn only on the web; a phone draws Apple's own)
+  switchOn: string;
+  switchOff: string;
   shadowOpacity: number;
 };
 
@@ -50,6 +53,8 @@ export const defaultTheme: Theme = {
   separator: '#474747',
   input: '#494949',
   outline: '#1d1d1d',
+  switchOn: '#909090',
+  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 

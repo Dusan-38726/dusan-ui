@@ -16,9 +16,13 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  Item,
   NamePill,
+  Stepper,
+  Switch,
   Tabs,
   Toast,
+  ToggleGroup,
   ThemeProvider,
   size,
   type Theme,
@@ -322,6 +326,39 @@ export default function App() {
                 <Toast title="Can’t undo - changed by someone else" tone="warning" duration={600000} offset={112} />
                 <Toast title="Song added" description="Sweet Child O Mine" action={{ label: 'View', onPress: () => {} }} duration={600000} offset={168} />
                 <Toast title="Saved" description="Anyone on the band can see it" tone="success" duration={600000} offset={236} />
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Toggle group, switch, stepper and list row"
+        note="Small controls. ToggleGroup is one choice out of a few (the Mixer's Mono | Stereo, Setlist's Gig | Rehearsal | Other); Switch is on/off; Stepper is a number with minus and plus; Item is one line in a list."
+        columns={[
+          {
+            label: 'Proposed theme',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ gap: 14 }}>
+                <ToggleGroup options={[{ value: 'Mono' }, { value: 'Stereo' }]} value="Stereo" onValueChange={() => {}} />
+                <ToggleGroup
+                  full
+                  options={[{ value: 'gig', label: 'Gig' }, { value: 'rehearsal', label: 'Rehearsal' }, { value: 'other', label: 'Other', disabled: true }]}
+                  value="gig"
+                  onValueChange={() => {}}
+                />
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                  <Switch checked onCheckedChange={() => {}} />
+                  <Switch checked={false} onCheckedChange={() => {}} />
+                  <Stepper value={2} min={1} max={5} onChange={() => {}} />
+                </View>
+                <View>
+                  <Item media={<Icon as={Music} size={16} color="#f2f2f2" />} title="Sweet Child O Mine" description="Guns N Roses" actions={<Icon as={ChevronLeft} size={16} color="#a3a3a3" />} onPress={() => {}} />
+                  <Item lead="3" title="Friday gig" description="12 songs" onPress={() => {}} />
+                  <Item media={<Icon as={Plus} size={16} color="#000" />} title="Add an instrument" variant="action" onPress={() => {}} />
+                </View>
               </View>
             ),
           },

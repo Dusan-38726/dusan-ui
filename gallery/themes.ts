@@ -19,6 +19,8 @@ export const setlistToday: Theme = {
   separator: '#474747',
   input: '#494949',
   outline: '#1d1d1d',
+  switchOn: '#909090',
+  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -39,6 +41,8 @@ export const mixerToday: Theme = {
   separator: '#474747',
   input: '#494949',
   outline: '#1d1d1d',
+  switchOn: '#909090',
+  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -59,6 +63,8 @@ export const proposed: Theme = {
   separator: '#474747',
   input: '#494949',
   outline: '#1d1d1d',
+  switchOn: '#909090',
+  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -80,5 +86,7 @@ export const why: Record<keyof Theme, string> = {
   separator: 'Already the same. Keep.',
   input: "Setlist's outline around a text field.",
   outline: 'The line around an outlined card (a card that is finished with); the same grey as a filled card in the dark.',
+  switchOn: 'The track of a switch that is on.',
+  switchOff: 'The track of a switch that is off (drawn only on the web).',
   shadowOpacity: 'Already the same. Keep.',
 };
