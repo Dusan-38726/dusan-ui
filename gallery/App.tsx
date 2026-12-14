@@ -197,6 +197,7 @@ export default function App() {
                 <Button label="Delete my account" variant="destructive" />
                 <Button label="Start from $0" variant="ghost" />
                 <Button label="Delete Event" variant="ghost" danger />
+                <Button label="Search instead" variant="link" />
               </View>
             ),
           },
