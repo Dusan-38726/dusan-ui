@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { LucideProps } from 'lucide-react-native';
 import { Glass } from './Glass';
 import { Icon } from './Icon';
@@ -8,7 +9,8 @@ import { size, tabBar } from './tokens';
 
 // The bottom tab bar (shadcn/ui's Tabs, as a floating glass pill): five or so choices, each a thin icon
 // with its name under it, fixed along the bottom of the screen, 16pt from the sides and the bottom edge.
-// A lighter pill sits behind the current choice and slides to the next over 220ms. Tap a choice to pick
+// A lighter pill sits behind the current choice and slides to the next over 220ms; the slide runs on the
+// phone's UI thread (Reanimated), so a screen being built can't make it stutter. Tap a choice to pick
 // it; there is no dragging. Each choice is as wide as its name plus an equal share of the room left over.
 // `items`: the choices, in order, each with a `value`, a `label` and a Lucide `icon`.
 // `value`: the current choice. `onValueChange`: called with the choice that was tapped.
@@ -35,8 +37,8 @@ export function Tabs({
   useEffect(() => () => clearTimeout(timer.current), []);
   const current = items.findIndex((i) => i.value === (picked ?? value));
   const [segs, setSegs] = useState<({ x: number; w: number } | undefined)[]>([]);
-  const left = useRef(new Animated.Value(0)).current;
-  const width = useRef(new Animated.Value(0)).current;
+  const left = useSharedValue(0);
+  const width = useSharedValue(0);
   const placed = useRef(false);
 
   // The highlight hugs the current choice: it jumps there the first time, then slides.
@@ -45,20 +47,22 @@ export function Tabs({
     if (!seg) return;
     if (!placed.current) {
       placed.current = true;
-      left.setValue(seg.x);
-      width.setValue(seg.w);
+      left.value = seg.x;
+      width.value = seg.w;
       return;
     }
-    const to = { duration: tabBar.slideMs, useNativeDriver: false };
-    Animated.parallel([Animated.timing(left, { toValue: seg.x, ...to }), Animated.timing(width, { toValue: seg.w, ...to })]).start();
+    const to = { duration: tabBar.slideMs, easing: Easing.inOut(Easing.ease) };
+    left.value = withTiming(seg.x, to);
+    width.value = withTiming(seg.w, to);
   }, [seg?.x, seg?.w]); // eslint-disable-line react-hooks/exhaustive-deps
+  const slide = useAnimatedStyle(() => ({ left: left.value, width: width.value }));
 
   return (
     <View style={styles.at} pointerEvents="box-none">
       <Glass style={styles.bar} scheme={theme.scheme}>
         {seg ? (
           <Animated.View
-            style={[styles.highlight, { left, width, backgroundColor: dark ? tabBar.highlight.dark : tabBar.highlight.light }]}
+            style={[styles.highlight, slide, { backgroundColor: dark ? tabBar.highlight.dark : tabBar.highlight.light }]}
             pointerEvents="none"
           />
         ) : null}

@@ -29,6 +29,7 @@ const result = await build({
   alias: {
     'react-native': 'react-native-web',
     'expo-blur': path.join(here, 'shims/expo-blur.ts'),
+    'react-native-reanimated': path.join(here, 'shims/reanimated.tsx'),
   },
   resolveExtensions: ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.tsx', '.ts', '.jsx', '.js', '.json'],
   loader: { '.js': 'jsx' },
