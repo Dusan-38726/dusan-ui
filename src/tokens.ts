@@ -45,7 +45,7 @@ export const icon = {
 // A card: one thing in a list (a song, an event, an entry), or a block inside a dialog.
 export const card = {
   radius: 20,
-  padding: 14,
+  padding: 16,
   gap: 12,
 } as const;
 

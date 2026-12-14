@@ -64,7 +64,10 @@ component, so changing one changes every app.
   scrolls under a see-through fade, 24pt side space. The main action is a 48pt button at the foot, never at
   the top. The sheet opens over 280ms and closes over 220ms. The app supplies the sliding sheet itself.
 - **Backdrop.** One dimming, `scrim`, 60%, behind both dialogs and drawers.
-- **Card** (`Card`, `CardTitle`, `CardDescription`): `card` fill, corner 20, padding 14, title 16 semibold,
+- **Card** (`Card`, `CardTitle`, `CardDescription`): `card` fill, corner 20, padding 16, title 16 semibold,
   description 14 muted. `variant="muted"` is the one-step-lighter card inside a dialog; `variant="outline"`
   is a finished one. A card with `onPress` is a button.
-- **Not decided yet:** text fields (Setlist outlined 8pt, Mixer pill), list rows, sliders, the toast.
+- **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
+  padding and 12 above and below, 16 text, no fill. An optional `suffix` for a count. (Setlist and the Mixer's
+  pill-shaped fields were compared; the outlined one was chosen.)
+- **Not decided yet:** list rows, sliders, the toast.

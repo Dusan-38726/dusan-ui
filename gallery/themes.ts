@@ -17,6 +17,7 @@ export const setlistToday: Theme = {
   border: '#313131',
   accent: '#313131',
   separator: '#474747',
+  input: '#494949',
   shadowOpacity: 0.4,
 };
 
@@ -35,6 +36,7 @@ export const mixerToday: Theme = {
   border: '#313131',
   accent: '#313131',
   separator: '#474747',
+  input: '#494949',
   shadowOpacity: 0.4,
 };
 
@@ -53,6 +55,7 @@ export const proposed: Theme = {
   border: '#313131',
   accent: '#313131',
   separator: '#474747',
+  input: '#494949',
   shadowOpacity: 0.4,
 };
 
@@ -72,5 +75,6 @@ export const why: Record<keyof Theme, string> = {
   border: 'Already the same. Keep.',
   accent: 'Already the same. Keep.',
   separator: 'Already the same. Keep.',
+  input: "Setlist's outline around a text field.",
   shadowOpacity: 'Already the same. Keep.',
 };

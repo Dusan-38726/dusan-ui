@@ -26,6 +26,8 @@ export type Theme = {
   border: string;
   accent: string;
   separator: string;
+  // the line around a text field
+  input: string;
   shadowOpacity: number;
 };
 
@@ -45,6 +47,7 @@ export const defaultTheme: Theme = {
   border: '#313131',
   accent: '#313131',
   separator: '#474747',
+  input: '#494949',
   shadowOpacity: 0.4,
 };
 

@@ -12,3 +12,4 @@ export { Tabs, type TabsItem } from './Tabs';
 export { Card, CardTitle, CardDescription } from './Card';
 export { Dialog, DialogTitle, DialogDescription, DialogFooter, AlertDialog, type AlertChoice } from './Dialog';
 export { DrawerHeader, DrawerFooter } from './Drawer';
+export { Input } from './Input';
