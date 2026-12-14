@@ -1,4 +1,4 @@
-export { glass, size, icon, tabBar } from './tokens';
+export { glass, size, icon, tabBar, card as cardTokens, dialog as dialogTokens, drawer, scrim } from './tokens';
 export { Icon, iconStroke, iconInk } from './Icon';
 export { Glass, GLASS_CIRCLE } from './Glass';
 export { GlassButton } from './GlassButton';
@@ -9,3 +9,6 @@ export { GlassPill } from './GlassPill';
 export { DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from './DropdownMenu';
 export { NamePill } from './NamePill';
 export { Tabs, type TabsItem } from './Tabs';
+export { Card, CardTitle, CardDescription } from './Card';
+export { Dialog, DialogTitle, DialogDescription, DialogFooter, AlertDialog, type AlertChoice } from './Dialog';
+export { DrawerHeader, DrawerFooter } from './Drawer';

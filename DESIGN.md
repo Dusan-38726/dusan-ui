@@ -42,3 +42,29 @@ Rules:
 ## Versions
 
 Tag every release (`v0.2.0`). Apps pin a tag or commit. 0.x: any release may change a component.
+
+## Decisions (dark mode)
+
+Made for the design-system pass of December 2026. Each is a number or a rule in `src/tokens.ts` or the
+component, so changing one changes every app.
+
+- **Greys, darkest first.** Screen `#000`; drawer `surface` `#121212`; card and dialog `card` `#1d1d1d`;
+  raised control, menu and a card inside a dialog `secondary` / `popover` `#262626`. Each thing inside
+  another is one step lighter, so a card is the same color on a screen and in a drawer. The Mixer's old
+  `#1B1B1B` is gone. (shadcn has no `surface`; it uses `background` for drawers.)
+- **Glass is for controls, solid is for surfaces.** Things that float over content as controls (round
+  buttons, name pill, tab bar) are glass. Things that hold content (dialog, drawer, card, menu) are solid.
+- **Dialog** (`Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`): `card` fill,
+  corner 24, padding 20, up to 420 wide and 20 in from the screen edges, title 18 semibold, description
+  14 muted with line height 20, buttons 48pt and 12 apart with 20 above them. Two short choices sit in a
+  row; three or more, or long labels, stack. The destructive choice is last. A tap on the dimmed part runs
+  Cancel unless `dismissible={false}` (a typed confirmation, or busy). It fades in over 180ms.
+- **Drawer** (`DrawerHeader`, `DrawerFooter`, tokens `drawer`): `surface` fill, top corners 24, a 64pt top
+  bar (grab handle, centered 17 semibold title, a 40pt round glass X on the right 16 in) over content that
+  scrolls under a see-through fade, 24pt side space. The main action is a 48pt button at the foot, never at
+  the top. The sheet opens over 280ms and closes over 220ms. The app supplies the sliding sheet itself.
+- **Backdrop.** One dimming, `scrim`, 60%, behind both dialogs and drawers.
+- **Card** (`Card`, `CardTitle`, `CardDescription`): `card` fill, corner 20, padding 14, title 16 semibold,
+  description 14 muted. `variant="muted"` is the one-step-lighter card inside a dialog; `variant="outline"`
+  is a finished one. A card with `onPress` is a button.
+- **Not decided yet:** text fields (Setlist outlined 8pt, Mixer pill), list rows, sliders, the toast.

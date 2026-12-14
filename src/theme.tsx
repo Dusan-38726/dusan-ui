@@ -17,6 +17,10 @@ export type Theme = {
   // a raised pill: a button, a filter pill, a chip, a dropdown showing its choice
   secondary: string;
   secondaryForeground: string;
+  // the steps of grey a layer sits on, darkest first: the screen, a drawer (`surface`), then a card or a
+  // dialog (`card`), then a raised control, a menu or a card inside a dialog (`secondary` / `popover`)
+  surface: string;
+  card: string;
   // a menu card, its edge, a pressed or highlighted row, and the lines between groups
   popover: string;
   border: string;
@@ -35,6 +39,8 @@ export const defaultTheme: Theme = {
   primaryForeground: '#000000',
   secondary: '#2d2d2d',
   secondaryForeground: '#f2f2f2',
+  surface: '#121212',
+  card: '#1d1d1d',
   popover: '#262626',
   border: '#313131',
   accent: '#313131',

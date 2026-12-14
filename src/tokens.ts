@@ -41,3 +41,36 @@ export const icon = {
   minStroke: 0.3,
   maxStroke: 3,
 } as const;
+
+// A card: one thing in a list (a song, an event, an entry), or a block inside a dialog.
+export const card = {
+  radius: 20,
+  padding: 14,
+  gap: 12,
+} as const;
+
+// Dialogs and drawers share one dimming behind them, so they feel like one family.
+export const scrim = 0.6;
+
+// A dialog: a card-colored surface that floats in the middle of the screen over the dimmed one.
+export const dialog = {
+  radius: 24,
+  padding: 20,
+  maxWidth: 420,
+  // the space it keeps from the screen's side edges
+  margin: 20,
+  fadeMs: 180,
+} as const;
+
+// A drawer: slides up from the bottom. Its top bar (a grab handle, a centered title and a round
+// close button on the right) lies over the content, which scrolls under a see-through fade of the
+// drawer's own grey. The drawer's main action is a button held at its foot.
+export const drawer = {
+  radius: 24,
+  barHeight: 64,
+  edge: 24,
+  footerRoom: 100,
+  grabber: { width: 36, height: 4, color: '#5b5b5b' },
+  openMs: 280,
+  closeMs: 220,
+} as const;

@@ -2,7 +2,13 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, Wallet, Moon } from 'lucide-react-native';
 import {
+  AlertDialog,
   Button,
+  Card,
+  CardDescription,
+  CardTitle,
+  DrawerFooter,
+  DrawerHeader,
   FilterPill,
   GlassButton,
   GlassPill,
@@ -243,6 +249,60 @@ export default function App() {
         columns={[
           { label: 'Setlist theme', theme: setlistToday, render: () => <TabsDemo items={SETLIST_TABS} start="songs" /> },
           { label: 'Mixer theme', theme: mixerToday, render: () => <TabsDemo items={MIXER_TABS} start="speakers" /> },
+        ]}
+      />
+
+      <Section
+        title="Card, dialog and drawer"
+        note="The four greys: the screen, a drawer, a card (and a dialog), and a card inside a dialog. A card is the same color on the screen and in a drawer. Drawn as a static picture (not over a dimmed screen)."
+        columns={[
+          {
+            label: 'Proposed theme',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ gap: 14 }}>
+                <Card>
+                  <CardTitle>Sweet Child O Mine</CardTitle>
+                  <CardDescription>Guns N Roses</CardDescription>
+                </Card>
+                <Card variant="outline">
+                  <CardTitle>Black Dog</CardTitle>
+                  <CardDescription>A card that is finished with</CardDescription>
+                </Card>
+                <View style={{ height: 250, backgroundColor: '#121212', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' }}>
+                  <DrawerHeader title="Add Song" onClose={() => {}} />
+                  <View style={{ paddingTop: 76, paddingHorizontal: 24, gap: 12 }}>
+                    <Card>
+                      <CardTitle>Sweet Child O Mine</CardTitle>
+                      <CardDescription>Guns N Roses</CardDescription>
+                    </Card>
+                  </View>
+                  <DrawerFooter>
+                    <Button label="Add song" full />
+                  </DrawerFooter>
+                </View>
+              </View>
+            ),
+          },
+          {
+            label: 'A dialog (inline)',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 420, position: 'relative' }}>
+                <AlertDialog
+                  presentation="inline"
+                  title="Delete your account?"
+                  description="This permanently erases your login, your name and your email address."
+                  choices={[
+                    { label: 'Cancel', onPress: () => {} },
+                    { label: 'Delete my account', variant: 'destructive', onPress: () => {} },
+                  ]}
+                />
+              </View>
+            ),
+          },
         ]}
       />
 
