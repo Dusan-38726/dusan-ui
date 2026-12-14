@@ -11,6 +11,19 @@ export const glass = {
   shadow: { color: '#000', radius: 10, offsetY: 3, opacity: { dark: 0.5, light: 0.2 } },
 } as const;
 
+// The bottom tab bar: a glass pill fixed along the bottom of the screen. The lighter pill behind the
+// current tab is 4pt inside it.
+export const tabBar = {
+  height: 62,
+  pad: 4,
+  side: 16,
+  bottom: 16,
+  // what scrolls above the bar keeps this much clear: the bar, its gap below and room above it
+  clearance: 16 + 62 + 26,
+  slideMs: 220,
+  highlight: { dark: 'rgba(245,245,245,0.14)', light: 'rgba(0,0,0,0.08)' },
+} as const;
+
 // Sizes, in points.
 export const size = {
   // a round glass button, and the height of a glass name pill

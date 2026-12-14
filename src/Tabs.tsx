@@ -1,0 +1,101 @@
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { LucideProps } from 'lucide-react-native';
+import { Glass } from './Glass';
+import { Icon } from './Icon';
+import { useTheme } from './theme';
+import { size, tabBar } from './tokens';
+
+// The bottom tab bar (shadcn/ui's Tabs, as a floating glass pill): five or so choices, each a thin icon
+// with its name under it, fixed along the bottom of the screen, 16pt from the sides and the bottom edge.
+// A lighter pill sits behind the current choice and slides to the next over 220ms. Tap a choice to pick
+// it; there is no dragging. Each choice is as wide as its name plus an equal share of the room left over.
+// `items`: the choices, in order, each with a `value`, a `label` and a Lucide `icon`.
+// `value`: the current choice. `onValueChange`: called with the choice that was tapped.
+export type TabsItem = { value: string; label: string; icon: ComponentType<LucideProps> };
+
+export function Tabs({
+  items,
+  value,
+  onValueChange,
+}: {
+  items: TabsItem[];
+  value: string;
+  onValueChange: (value: string) => void;
+}) {
+  const theme = useTheme();
+  const dark = theme.scheme === 'dark';
+  const current = items.findIndex((i) => i.value === value);
+  const [segs, setSegs] = useState<({ x: number; w: number } | undefined)[]>([]);
+  const left = useRef(new Animated.Value(0)).current;
+  const width = useRef(new Animated.Value(0)).current;
+  const placed = useRef(false);
+
+  // The highlight hugs the current choice: it jumps there the first time, then slides.
+  const seg = segs[current];
+  useEffect(() => {
+    if (!seg) return;
+    if (!placed.current) {
+      placed.current = true;
+      left.setValue(seg.x);
+      width.setValue(seg.w);
+      return;
+    }
+    const to = { duration: tabBar.slideMs, useNativeDriver: false };
+    Animated.parallel([Animated.timing(left, { toValue: seg.x, ...to }), Animated.timing(width, { toValue: seg.w, ...to })]).start();
+  }, [seg?.x, seg?.w]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <View style={styles.at} pointerEvents="box-none">
+      <Glass style={styles.bar} scheme={theme.scheme}>
+        {seg ? (
+          <Animated.View
+            style={[styles.highlight, { left, width, backgroundColor: dark ? tabBar.highlight.dark : tabBar.highlight.light }]}
+            pointerEvents="none"
+          />
+        ) : null}
+        {items.map((item, i) => {
+          const color = i === current ? theme.foreground : theme.mutedForeground;
+          return (
+            <Pressable
+              key={item.value}
+              onPress={() => onValueChange(item.value)}
+              onLayout={(e) => {
+                const { x, width: w } = e.nativeEvent.layout;
+                setSegs((old) => {
+                  const next = [...old];
+                  next[i] = { x, w };
+                  return next;
+                });
+              }}
+              accessibilityRole="tab"
+              accessibilityLabel={item.label}
+              accessibilityState={{ selected: i === current }}
+              style={styles.seg}
+            >
+              <Icon as={item.icon} size={size.controlIcon} color={color} />
+              <Text style={[styles.label, { color }]} numberOfLines={1}>
+                {item.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </Glass>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  at: { position: 'absolute', left: tabBar.side, right: tabBar.side, bottom: tabBar.bottom, userSelect: 'none' },
+  bar: { flexDirection: 'row', height: tabBar.height, borderRadius: tabBar.height / 2, borderCurve: 'continuous', padding: tabBar.pad },
+  highlight: {
+    position: 'absolute',
+    top: tabBar.pad,
+    height: tabBar.height - tabBar.pad * 2,
+    borderRadius: (tabBar.height - tabBar.pad * 2) / 2,
+    borderCurve: 'continuous',
+  },
+  // each choice is as wide as its name, plus the same share of the room left over
+  seg: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', paddingHorizontal: 2, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  label: { fontSize: 11, fontWeight: '500' },
+});

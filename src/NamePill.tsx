@@ -15,7 +15,7 @@ export function NamePill({ name, secondary }: { name: string; secondary?: string
         {name}
         {secondary ? <Text style={[styles.secondary, { color: theme.mutedForeground }]}>{'  ' + secondary}</Text> : null}
       </Text>
-      <Icon as={ChevronDown} size={16} color={theme.mutedForeground} strokeWidth={1.75} />
+      <Icon as={ChevronDown} size={16} color={theme.mutedForeground} />
     </Glass>
   );
 }

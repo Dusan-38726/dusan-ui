@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { ChevronLeft, Lock, LogOut, Plus, Settings, Undo2, Users, Moon } from 'lucide-react-native';
+import { Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, Wallet, Moon } from 'lucide-react-native';
 import {
   Button,
   FilterPill,
@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   NamePill,
+  Tabs,
   ThemeProvider,
   size,
   type Theme,
@@ -37,6 +38,30 @@ function Section({ title, note, columns }: { title: string; note?: string; colum
           </View>
         ))}
       </View>
+    </View>
+  );
+}
+
+const SETLIST_TABS = [
+  { value: 'songs', label: 'Songs', icon: Music },
+  { value: 'calendar', label: 'Calendar', icon: Calendar },
+  { value: 'money', label: 'Money', icon: Wallet },
+  { value: 'fans', label: 'Fans', icon: Heart },
+  { value: 'band', label: 'Band', icon: Users },
+];
+const MIXER_TABS = [
+  { value: 'band', label: 'Band', icon: UsersRound },
+  { value: 'speakers', label: 'Speakers', icon: Speaker },
+  { value: 'instruments', label: 'Instruments', icon: Guitar },
+  { value: 'effects', label: 'Effects', icon: Sparkles },
+  { value: 'scenes', label: 'Scenes', icon: Layers },
+];
+// the bar is fixed to the bottom of its parent, so the demo gives it a stage of its own
+function TabsDemo({ items, start }: { items: typeof SETLIST_TABS; start: string }) {
+  const [value, setValue] = useState(start);
+  return (
+    <View style={{ height: 110, width: '100%', position: 'relative' }}>
+      <Tabs items={items} value={value} onValueChange={setValue} />
     </View>
   );
 }
@@ -209,6 +234,15 @@ export default function App() {
         columns={[
           { label: 'Setlist theme', theme: setlistToday, render: menu },
           { label: 'Mixer theme', theme: mixerToday, render: menu },
+        ]}
+      />
+
+      <Section
+        title="Bottom bar (Tabs)"
+        note="Now one component for both apps. Tap a tab: the lighter pill slides to it over 220ms. There is no dragging. Only the tabs and the colors differ: Setlist's five on the left, the Mixer's five on the right."
+        columns={[
+          { label: 'Setlist theme', theme: setlistToday, render: () => <TabsDemo items={SETLIST_TABS} start="songs" /> },
+          { label: 'Mixer theme', theme: mixerToday, render: () => <TabsDemo items={MIXER_TABS} start="speakers" /> },
         ]}
       />
 
