@@ -24,7 +24,7 @@ export const size = {
 // Icons are thin-line Lucide icons. The line is drawn about `lineWidth` points thick at any size: a
 // small icon gets a heavier stroke (in Lucide's 24-point grid) and a big one a lighter stroke.
 export const icon = {
-  lineWidth: 1.4,
-  minStroke: 1.25,
-  maxStroke: 2.5,
+  lineWidth: 1,
+  minStroke: 0.3,
+  maxStroke: 3,
 } as const;
