@@ -12,7 +12,7 @@ import { slider as t, toast } from './tokens';
 //   The ticks: faint marks every 10%, only on the empty part. `usual` adds a long mark at that level that
 //     shows over the fill too (the usual gain for this instrument).
 //   The ends: while it is dragged, `ends` swaps the name and tag for a word at each end ("thinner", "warmer")
-//     with the number in the middle.
+//     with the number in the middle; they fade in over 150ms.
 //   The live level: a lighter layer 4pt in from the bar's ends, that an app moves like a meter. `level.value`
 //     is how far it reaches (0 to 1 of the bar's width: inside the fill, or across the whole bar, as the app
 //     decides); `level.hot` and `level.clip` (0 to 1) fade in amber and red near the top. Give numbers, or
@@ -93,6 +93,13 @@ export function Slider({
   const fillTo = off ? 0 : (centered ? Math.max(norm, 0.5) : norm) * travel + END * 2;
   const underFill = (pct: number) => !off && boxW > 0 && (pct / 100) * boxW >= fillFrom && (pct / 100) * boxW <= fillTo;
 
+  // the ends fade in while it is dragged
+  const showEnds = !!ends && !!dragging;
+  const [endsIn] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    Animated.timing(endsIn, { toValue: showEnds ? 1 : 0, duration: 150, useNativeDriver: true }).start();
+  }, [showEnds, endsIn]);
+
   const warm = toast.warning[mode].icon;
   const ink = unavailable ? theme.mutedForeground : theme.foreground;
   const dim = theme.mutedForeground;
@@ -141,8 +148,8 @@ export function Slider({
             ) : null}
           </View>
         ) : null}
-        {ends && dragging ? (
-          <View style={styles.ends} pointerEvents="none">
+        {ends ? (
+          <Animated.View style={[styles.ends, { opacity: endsIn }]} pointerEvents="none">
             <Text style={[styles.endWord, { color: dim }]} numberOfLines={1}>
               {ends.low}
             </Text>
@@ -154,9 +161,9 @@ export function Slider({
             <Text style={[styles.endWord, styles.endRight, { color: dim }]} numberOfLines={1}>
               {ends.high}
             </Text>
-          </View>
+          </Animated.View>
         ) : null}
-        <View style={[styles.content, ends && dragging && styles.hidden]} pointerEvents="none">
+        <View style={[styles.content, showEnds && styles.hidden]} pointerEvents="none">
           {media ? (
             <View style={styles.icon}>{media}</View>
           ) : lead ? (
