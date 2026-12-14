@@ -26,8 +26,9 @@ export type Theme = {
   border: string;
   accent: string;
   separator: string;
-  // the line around a text field
+  // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
+  outline: string;
   shadowOpacity: number;
 };
 
@@ -48,6 +49,7 @@ export const defaultTheme: Theme = {
   accent: '#313131',
   separator: '#474747',
   input: '#494949',
+  outline: '#1d1d1d',
   shadowOpacity: 0.4,
 };
 

@@ -18,6 +18,7 @@ export const setlistToday: Theme = {
   accent: '#313131',
   separator: '#474747',
   input: '#494949',
+  outline: '#1d1d1d',
   shadowOpacity: 0.4,
 };
 
@@ -37,6 +38,7 @@ export const mixerToday: Theme = {
   accent: '#313131',
   separator: '#474747',
   input: '#494949',
+  outline: '#1d1d1d',
   shadowOpacity: 0.4,
 };
 
@@ -56,6 +58,7 @@ export const proposed: Theme = {
   accent: '#313131',
   separator: '#474747',
   input: '#494949',
+  outline: '#1d1d1d',
   shadowOpacity: 0.4,
 };
 
@@ -76,5 +79,6 @@ export const why: Record<keyof Theme, string> = {
   accent: 'Already the same. Keep.',
   separator: 'Already the same. Keep.',
   input: "Setlist's outline around a text field.",
+  outline: 'The line around an outlined card (a card that is finished with); the same grey as a filled card in the dark.',
   shadowOpacity: 'Already the same. Keep.',
 };

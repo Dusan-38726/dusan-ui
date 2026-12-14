@@ -7,7 +7,7 @@ import { card as tokens } from './tokens';
 // Card, with its CardTitle and CardDescription. `variant`:
 //   'default'  the card color, for cards on a screen or in a drawer
 //   'muted'    one step lighter, for a card inside a dialog (which is itself card-colored)
-//   'outline'  no fill, a 1pt line: a card that is finished with, such as a past event
+//   'outline'  no fill, a 1pt line (the theme's `outline`): a card that is finished with, such as a past event
 // Give `onPress` to make the whole card a button.
 export function Card({
   children,
@@ -28,7 +28,7 @@ export function Card({
     styles.card,
     variant === 'default' && { backgroundColor: theme.card },
     variant === 'muted' && { backgroundColor: theme.secondary },
-    variant === 'outline' && { borderWidth: 1, borderColor: theme.card },
+    variant === 'outline' && { borderWidth: 1, borderColor: theme.outline },
     selected && { borderWidth: 2, borderColor: theme.foreground },
     style,
   ];
