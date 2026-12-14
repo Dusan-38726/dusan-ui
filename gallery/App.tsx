@@ -357,7 +357,7 @@ export default function App() {
                 <View>
                   <Item media={<Icon as={Music} size={16} color="#f2f2f2" />} title="Sweet Child O Mine" description="Guns N Roses" actions={<Icon as={ChevronLeft} size={16} color="#a3a3a3" />} onPress={() => {}} />
                   <Item lead="3" title="Friday gig" description="12 songs" onPress={() => {}} />
-                  <Item media={<Icon as={Plus} size={16} color="#000" />} title="Add an instrument" variant="action" onPress={() => {}} />
+                  <Item media={<Icon as={Plus} size={16} color="#f2f2f2" />} title="Add an instrument" onPress={() => {}} />
                 </View>
               </View>
             ),

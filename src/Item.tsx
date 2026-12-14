@@ -8,8 +8,7 @@ import { useTheme } from './theme';
 // `media`: the icon (draw it 16pt, in `theme.foreground`). `lead`: short text in the icon's place; `wideLead`
 // gives it room for two digits so the names line up. `description`: after the title, in gray.
 // `actions`: what sits on the right. `onPress`: makes the row a button. `dim`: faded (nothing there).
-// `regular`: the title in regular weight (an empty slot). `variant`: 'default' is the raised pill; 'action'
-// is a white pill with dark text, for "+ Add an instrument".
+// `regular`: the title in regular weight (an empty slot).
 export function Item({
   media,
   lead,
@@ -20,7 +19,6 @@ export function Item({
   onPress,
   dim,
   regular,
-  variant = 'default',
 }: {
   media?: ReactNode;
   lead?: string;
@@ -31,17 +29,15 @@ export function Item({
   onPress?: () => void;
   dim?: boolean;
   regular?: boolean;
-  variant?: 'default' | 'action';
 }) {
   const theme = useTheme();
-  const action = variant === 'action';
-  const ink = action ? theme.primaryForeground : theme.foreground;
+  const ink = theme.foreground;
   return (
     <View style={[styles.wrap, dim && { opacity: 0.45 }]}>
       <Pressable
         onPress={onPress}
         disabled={!onPress}
-        style={({ pressed }) => [styles.pill, { backgroundColor: action ? theme.primary : theme.secondary }, pressed && { opacity: 0.7 }]}
+        style={({ pressed }) => [styles.pill, { backgroundColor: theme.secondary }, pressed && { opacity: 0.7 }]}
       >
         {media ? (
           <View style={styles.media}>{media}</View>
