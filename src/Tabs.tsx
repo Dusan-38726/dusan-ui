@@ -12,6 +12,9 @@ import { size, tabBar } from './tokens';
 // it; there is no dragging. Each choice is as wide as its name plus an equal share of the room left over.
 // `items`: the choices, in order, each with a `value`, a `label` and a Lucide `icon`.
 // `value`: the current choice. `onValueChange`: called with the choice that was tapped.
+// The bar moves to a tapped choice at once and only then calls `onValueChange` (one frame later), so a
+// screen that takes a moment to build doesn't hold the highlight back. If `value` never follows the tap
+// (the app refused it), the bar goes back to `value` after a second.
 export type TabsItem = { value: string; label: string; icon: ComponentType<LucideProps> };
 
 export function Tabs({
@@ -25,7 +28,12 @@ export function Tabs({
 }) {
   const theme = useTheme();
   const dark = theme.scheme === 'dark';
-  const current = items.findIndex((i) => i.value === value);
+  // the choice just tapped, shown before the app has caught up
+  const [picked, setPicked] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => setPicked(null), [value]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const current = items.findIndex((i) => i.value === (picked ?? value));
   const [segs, setSegs] = useState<({ x: number; w: number } | undefined)[]>([]);
   const left = useRef(new Animated.Value(0)).current;
   const width = useRef(new Animated.Value(0)).current;
@@ -59,7 +67,12 @@ export function Tabs({
           return (
             <Pressable
               key={item.value}
-              onPress={() => onValueChange(item.value)}
+              onPress={() => {
+                setPicked(item.value);
+                clearTimeout(timer.current);
+                timer.current = setTimeout(() => setPicked(null), 1000);
+                requestAnimationFrame(() => onValueChange(item.value));
+              }}
               onLayout={(e) => {
                 const { x, width: w } = e.nativeEvent.layout;
                 setSegs((old) => {
