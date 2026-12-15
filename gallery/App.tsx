@@ -7,12 +7,17 @@ import {
   Card,
   CardDescription,
   CardTitle,
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
   DrawerFooter,
   DrawerHeader,
   FilterPill,
   GlassButton,
   GlassPill,
   Icon,
+  Input,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -293,6 +298,24 @@ export default function App() {
             ),
           },
           {
+            label: 'A dialog with a field (inline)',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 420, position: 'relative' }}>
+                <Dialog presentation="inline" dismissible={false}>
+                  <DialogTitle>Delete your account?</DialogTitle>
+                  <DialogDescription>Type DELETE to confirm. This cannot be undone.</DialogDescription>
+                  <Input placeholder="DELETE" autoCapitalize="characters" />
+                  <DialogFooter stacked>
+                    <Button label="Cancel" variant="secondary" full />
+                    <Button label="Delete my account" variant="destructive" full />
+                  </DialogFooter>
+                </Dialog>
+              </View>
+            ),
+          },
+          {
             label: 'A dialog (inline)',
             theme: proposed,
             surface: '#000',
@@ -307,6 +330,38 @@ export default function App() {
                     { label: 'Delete my account', variant: 'destructive', onPress: () => {} },
                   ]}
                 />
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Input"
+        note="A text field: a 1pt outline, 8pt corner, 16pt text, no fill, so it looks the same on a screen, a card or a drawer. A gray prefix ($) or suffix (a count, a spinner) sits inside; a multiline field is a taller box; a problem is a red outline from the app."
+        columns={[
+          {
+            label: 'Proposed, on the screen',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ gap: 12 }}>
+                <Input placeholder="Search by title or artist" />
+                <Input prefix="$" placeholder="0.00" keyboardType="decimal-pad" />
+                <Input defaultValue="Friday at the Orbit" suffix="19/80" />
+                <Input multiline placeholder="Key change, who sings lead, tempo..." containerStyle={{ minHeight: 96, alignItems: 'stretch' }} style={{ textAlignVertical: 'top' }} />
+                <Input defaultValue="not an email" containerStyle={{ borderColor: '#ff453a' }} />
+              </View>
+            ),
+          },
+          {
+            label: 'Proposed, on a card',
+            theme: proposed,
+            surface: '#1d1d1d',
+            render: () => (
+              <View style={{ gap: 12 }}>
+                <Input placeholder="Search by title or artist" />
+                <Input prefix="$" placeholder="0.00" keyboardType="decimal-pad" />
               </View>
             ),
           },

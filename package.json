@@ -33,6 +33,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
-    "gallery": "node gallery/build.mjs"
+    "gallery": "node gallery/build.mjs",
+    "check": "node scripts/check.mjs"
   }
 }

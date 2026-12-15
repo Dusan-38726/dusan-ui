@@ -1,0 +1,22 @@
+# Changelog
+
+The package is installed by commit, not by version number, so each entry names the change and the first
+commit that has it. Newest first.
+
+- **Input** (`3f51d1b`): `prefix` ("$") inside the field, and a `ref`.
+- **Button link variant** (`8f7b0e6`): underlined text, as wide as its words.
+- **Slider** (`beeb182`, moved into the Mixer at `919f1b2`): the look of a slider, with the live level meter,
+  ticks, ends and tags; the drag stays in the app.
+- **Card size sm** (`83029e1`): 12pt padding for tight list items (song cards, event cards).
+- **ToggleGroup, Switch, Stepper, Item** (`f6d577c`): a choice row, a switch, a stepper and a 40pt list row.
+- **Toast** (`50ccbe7`): one component for a short message, with `toast()` and `<Toaster />`.
+- **Input** (`c3f64ca`): the outlined text field; card padding 16.
+- **Card, Dialog, AlertDialog, Drawer parts** (`a9d9a09`): the surfaces; `surface` and `card` theme roles.
+- **Tabs** (`a8008e0`, UI-thread slide `34fdbab`): the shared floating bottom bar.
+- **Icons at 1pt** (`aa873f8`): every icon is drawn 1pt thick at any size.
+- **shadcn/ui names** (`cd65c81`): `Button` (variants default, secondary, outline, ghost, destructive),
+  `DropdownMenu*`, and theme roles `foreground`, `primary`, `secondary`, `destructive`, `popover`, `border`,
+  `accent`, `separator`. Breaking: `ActionButton`, `MenuPanel`, `MenuItem`, `MenuDivider` and the old role
+  names are gone.
+- **FilterPill** (`e9cafa3`): one size, 31pt.
+- **First release** (`3429098`): tokens, `Icon`, `Glass`, `GlassButton`.

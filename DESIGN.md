@@ -68,7 +68,7 @@ component, so changing one changes every app.
   description 14 muted. `variant="muted"` is the one-step-lighter card inside a dialog; `variant="outline"`
   is a finished one. A card with `onPress` is a button.
 - **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
-  padding and 12 above and below, 16 text, no fill. An optional `suffix` for a count. (Setlist and the Mixer's
+  padding and 12 above and below, 16 text, no fill. An optional `prefix` ("$") and `suffix` (a count or a spinner) sit inside, in gray. A multiline field is the same box made taller by the app (`containerStyle` with `alignItems: 'stretch'`). A problem is a red outline the app sets. (Setlist and the Mixer's
   pill-shaped fields were compared; the outlined one was chosen.)
 - **Toast (one component for both apps):** `Toast`, with `toast()` and `<Toaster />` to call it from anywhere
   (shadcn/ui's Sonner). A 40pt pill, 52pt with a second line; solid, not glass, because it is a message and not a
