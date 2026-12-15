@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { rgbOf } from './color';
 import { useTheme } from './theme';
 
@@ -12,6 +12,7 @@ import { useTheme } from './theme';
 //   rowHeight    the row's height, 44
 //   paddingBottom  room under everything, 8
 //   titleInset   keeps a long title clear of the slots on both sides
+//   contentTop   moves the row down without moving the fade; containerStyle is for a line along the foot
 // How far the fade reaches below the header, so what sits at its foot (tabs) is not on the thinnest part.
 const FADE_EXTRA = 16;
 
@@ -28,6 +29,7 @@ export function ScreenHeader({
   fade = true,
   background,
   contentTop = 0,
+  containerStyle,
   onHeightChange,
 }: {
   left?: ReactNode;
@@ -42,13 +44,14 @@ export function ScreenHeader({
   fade?: boolean;
   background?: ReactNode;
   contentTop?: number;
+  containerStyle?: StyleProp<ViewStyle>;
   onHeightChange?: (height: number) => void;
 }) {
   const theme = useTheme();
   const rgb = rgbOf(theme.background);
   const image = `linear-gradient(to bottom, rgba(${rgb},1) 0%, rgba(${rgb},0.84) 35%, rgba(${rgb},0.5) 65%, rgba(${rgb},0.16) 85%, rgba(${rgb},0) 100%)`;
   return (
-    <View style={[styles.container, { paddingBottom }]} onLayout={(e) => onHeightChange?.(e.nativeEvent.layout.height)}>
+    <View style={[styles.container, { paddingBottom }, containerStyle]} onLayout={(e) => onHeightChange?.(e.nativeEvent.layout.height)}>
       {background ?? (fade ? <View pointerEvents="none" style={[styles.fade, { experimental_backgroundImage: image }]} /> : null)}
       <View style={{ paddingTop: top }}>
         <View style={[styles.row, { height: rowHeight, marginTop: contentTop }]}>
