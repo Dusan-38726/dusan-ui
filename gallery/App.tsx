@@ -357,7 +357,7 @@ function SmallParts({ t }: { t: Theme }) {
           <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
         </Card>
         <Card>
-          <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
+          <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Band photo added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
         </Card>
         <Card>
           <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />

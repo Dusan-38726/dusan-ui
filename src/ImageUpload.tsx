@@ -15,9 +15,10 @@ import { useTheme } from './theme';
 //               16 / 9 for a band photo). Tap it to look at it big (`onView`).
 //   title       an optional line above the status ("Band photo")
 //   status      what is going on, in the card's muted second line ("No poster yet", "Uploading...")
-//   right side  a spinner while `busy`; with a picture and `onRemove` an X (to replace it, remove it and add
-//               another); with a picture and no `onRemove` a camera that changes it (`onPick`); with no
-//               picture a camera that adds one (`onPick`)
+//   right side  a spinner while `busy`; with no picture a camera that adds one (`onPick`); with a picture an X
+//               that takes it away (`onRemove`). To replace a picture, remove it and add another, so every
+//               place that uses this works the same way. (Without `onRemove`, a picture shows a camera that
+//               changes it, for a place that can only replace.)
 // `noun` ("poster", "band photo") words the screen-reader labels: "Add poster", "Remove poster", ...
 export function ImageUpload({
   uri,
