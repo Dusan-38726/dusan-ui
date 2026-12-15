@@ -1,0 +1,94 @@
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Camera, CircleX, ImageIcon } from 'lucide-react-native';
+import { Card } from './Card';
+import { Icon } from './Icon';
+import { Thumbnail } from './Thumbnail';
+import { type as scale } from './tokens';
+import { useTheme } from './theme';
+
+// A card for one picture the person can add, view and take away or change (a gig's poster, a band's photo).
+// It only draws and reports taps: opening the photo library, cropping and uploading are the app's job.
+//   thumbnail   the picture at 52pt high, in its own shape (`aspectRatio`: 1 for a square, 16 / 9 for a band
+//               photo); a gray box with an image icon while there is none. Tap it to look at it big (`onView`).
+//   title       an optional line above the status ("Band photo")
+//   status      what is going on, in the card's muted second line ("No poster yet", "Uploading...")
+//   right side  a spinner while `busy`; with a picture and `onRemove` an X (to replace it, remove it and add
+//               another); with a picture and no `onRemove` a camera that changes it (`onPick`); with no
+//               picture a camera that adds one (`onPick`)
+// `noun` ("poster", "band photo") words the screen-reader labels: "Add poster", "Remove poster", ...
+export function ImageUpload({
+  uri,
+  aspectRatio = 1,
+  title,
+  status,
+  noun = 'photo',
+  busy,
+  onPick,
+  onRemove,
+  onView,
+  variant,
+  style,
+}: {
+  uri?: string | null;
+  aspectRatio?: number;
+  title?: string;
+  status?: string;
+  noun?: string;
+  busy?: boolean;
+  onPick: () => void;
+  onRemove?: () => void;
+  onView?: () => void;
+  variant?: 'default' | 'muted' | 'outline';
+  style?: StyleProp<ViewStyle>;
+}) {
+  const theme = useTheme();
+  const thumb = (
+    <Thumbnail
+      uri={uri}
+      aspectRatio={aspectRatio}
+      style={{ width: THUMB_HEIGHT * aspectRatio, height: THUMB_HEIGHT }}
+      placeholder={<Icon as={ImageIcon} size={22} color={theme.mutedForeground} />}
+    />
+  );
+  const hasPicture = !!uri;
+  return (
+    <Card variant={variant} style={style}>
+      <View style={styles.row}>
+        {hasPicture && onView ? (
+          <Pressable onPress={onView} accessibilityRole="button" accessibilityLabel={`View the ${noun} full screen`}>
+            {thumb}
+          </Pressable>
+        ) : (
+          thumb
+        )}
+        <View style={styles.text}>
+          {title ? <Text style={[scale.strong, { color: theme.foreground }]} numberOfLines={1}>{title}</Text> : null}
+          {status ? <Text style={[scale.note, { color: theme.mutedForeground }]} numberOfLines={1}>{status}</Text> : null}
+        </View>
+        {busy ? (
+          <ActivityIndicator size="small" color={theme.mutedForeground} />
+        ) : hasPicture && onRemove ? (
+          <Pressable onPress={onRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Remove ${noun}`}>
+            <Icon as={CircleX} size={24} color={theme.mutedForeground} />
+          </Pressable>
+        ) : (
+          <Pressable
+            onPress={onPick}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={hasPicture ? `Change ${noun}` : `Add ${noun}`}
+          >
+            <Icon as={Camera} size={24} color={theme.foreground} />
+          </Pressable>
+        )}
+      </View>
+    </Card>
+  );
+}
+
+const THUMB_HEIGHT = 52;
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  text: { flex: 1, gap: 2 },
+});

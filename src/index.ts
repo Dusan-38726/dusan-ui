@@ -30,6 +30,7 @@ export { IconButton } from './IconButton';
 export { Empty } from './Empty';
 export { Field } from './Field';
 export { Thumbnail } from './Thumbnail';
+export { ImageUpload } from './ImageUpload';
 export { Collapsible } from './Collapsible';
 export { DropdownMenu, useMenuAnchor } from './Dropdown';
 export { placeMenu, type Anchor, type MenuPlacement } from './placeMenu';

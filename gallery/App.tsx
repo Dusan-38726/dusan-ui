@@ -18,6 +18,7 @@ import {
   Separator,
   StatusDot,
   Thumbnail,
+  ImageUpload,
   Text as UIText,
   DialogDescription,
   DialogFooter,
@@ -63,6 +64,9 @@ type Column = { label: string; theme: Theme; surface?: string; render: () => Rea
 
 // An open drawer to try: it slides up inside the frame, closes by the X, a tap outside, or a pull down by
 // the handle or the top bar. (In the browser the slide is a CSS transition, so pulling follows the mouse.)
+// A stand-in picture for the gallery: a small two-color gradient.
+const SAMPLE_PHOTO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAAC2bqvFAAABgElEQVR42s2XS7LCIBBF+1K9TFfkgt+IgANJpBMQGvKkJ5Z1TJrv5SCejz+iAARkn0TxTpJBQgTdSRjkgQCKdPycvkRQINGhMSKLpybiZdYGCQNb3hIQ5ENpCkl28U5yaou+k/McsdsHQLJulXQ+NkM+O1AMo0gY8JA7jGTdNpnNSUdzstP7aGO+ApdtOhovILYzMEMGMjBF/rU4vVfgGq92mCbIDTn5FGfA17bXscW7U9EIXJVMhDBfARNi0r7I2AdgRExXMpSBdWLqIpcMGBKTlrCjzZSYtOTkgfVi6kiFmLVkYjtiOk7VzlS870KGxFQm9ZMjXwETYmoTbQZ+LCYtYQdvSkzdJBU/TGxFTNoQJhPbEZP2xdNdaL2YCmQkA+vE1EVKGbAiJi1hR5spMWmJ8IAFMZVS8W3W2MGbEtP+J7Y3FfkKmBBTmdRPDnbYTImpTUYy8EMxaQk7eFNi0pAAisIDFsSkbY4dNlNi0oZQ3IUsiKlARjKwTkxdJCv+AmdD/XaTR97BAAAAAElFTkSuQmCC';
+
 function DrawerDemo() {
   const [open, setOpen] = useState<null | 'full' | 'fit' | 'list'>(null);
   const songs = ['Sweet Child O Mine', 'Black Dog', 'Mr. Brightside', 'Seven Nation Army', 'Back in Black', 'Valerie', 'Dreams', 'Take Me Out', 'Zombie', 'Islands in the Stream', 'Rolling in the Deep', 'Wonderwall'];
@@ -339,6 +343,12 @@ function SmallParts({ t }: { t: Theme }) {
         <View style={{ width: 160 }}>
           <Thumbnail aspectRatio={16 / 9} />
         </View>
+      </View>
+      <View style={{ gap: 10 }}>
+        <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
+        <ImageUpload noun="poster" uri={SAMPLE_PHOTO} status="Poster added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        <ImageUpload noun="band photo" uri={SAMPLE_PHOTO} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
+        <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
       </View>
       <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>
       <Field label="Email" error="That is not an email"><View style={{ height: 40, borderWidth: 1, borderColor: t.destructive, borderRadius: 8 }} /></Field>
