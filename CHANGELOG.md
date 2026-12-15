@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Type scale**: four new steps, `display` 22 bold, `navTitle` 17 semibold, `noteStrong` 14 semibold and `small` 13 regular, and `typeScale` (the same scale under a name that is safe to import) so an app can write `...typeScale.strong` in a style.
 - **SectionHeading, TabsList, ScreenHeader, WheelPicker**: the last four parts that lived only in Setlist. New theme role `background` (the screen's own color), used where a header fades into the content. `rgbOf` helper.
 - **Drawer**: one shared bottom drawer (`Drawer`, `DrawerScroll`, `DrawerList`, `useDrawer`; `DrawerHeader` now closes it and starts the pull-down). Reanimated and `PanResponder` only. Pulls start on the handle or top bar, never in the content. Replaces each app's own sliding sheet.
 - **DropdownMenu footer**: a second card the app draws under the menu, as wide as it, kept in view with it.

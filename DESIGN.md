@@ -77,7 +77,7 @@ component, so changing one changes every app.
 - **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
   padding and 12 above and below, 16 text, no fill. An optional `prefix` ("$") and `suffix` (a count or a spinner) sit inside, in gray. A multiline field is the same box made taller by the app (`containerStyle` with `alignItems: 'stretch'`). A problem is a red outline the app sets. (Setlist and the Mixer's
   pill-shaped fields were compared; the outlined one was chosen.)
-- **Type scale** (`Text`, `type` in tokens): title 20 bold, heading 18 semibold, strong 16 semibold (a row's title), body 16,
+- **Type scale** (`Text`, `type` in tokens): display 22 bold, title 20 bold, heading 18 semibold, navTitle 17 semibold (drawer and sheet titles), noteStrong 14 semibold, small 13 regular, strong 16 semibold (a row's title), body 16,
   note 14, label 13 semibold, caption 12. Color by `tone`: default, muted (gray) or destructive. New text uses these; the
   hand-set sizes in the apps move over as each screen is touched.
 - **Small parts** (after shadcn/ui): `Separator` (hairline), `Badge` (24pt pill; secondary, outline, destructive, or an

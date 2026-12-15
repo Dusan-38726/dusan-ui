@@ -1,4 +1,4 @@
-export { glass, size, icon, type, parts, tabBar, card as cardTokens, dialog as dialogTokens, drawer, scrim, slider as sliderTokens, toast as toastTokens } from './tokens';
+export { glass, size, icon, type, typeScale, parts, tabBar, card as cardTokens, dialog as dialogTokens, drawer, scrim, slider as sliderTokens, toast as toastTokens } from './tokens';
 export { Icon, iconStroke, iconInk } from './Icon';
 export { Glass, GLASS_CIRCLE } from './Glass';
 export { GlassButton } from './GlassButton';

@@ -117,22 +117,33 @@ export const slider = {
 } as const;
 
 // The type scale: every size and weight text is set in. Components and apps use these names, not numbers.
-//   title    a card or screen title             20 bold
-//   heading  a section or step title            18 semibold
-//   body     reading text and field values      16 regular
-//   strong   a row's title                      16 semibold
-//   note     a second line, a description       14 regular
-//   label    a label above a field, a tag       13 semibold
-//   caption  the smallest text                  12 regular
+//   display    a large number or a big action  22 bold
+//   title      a card or screen title           20 bold
+//   heading    a section or step title          18 semibold
+//   navTitle   a drawer, sheet or bar title     17 semibold
+//   body       reading text and field values    16 regular
+//   strong     a row's title                    16 semibold
+//   note       a second line, a description     14 regular
+//   noteStrong a second line that needs weight  14 semibold
+//   small      a quiet detail                   13 regular
+//   label      a label above a field, a tag     13 semibold
+//   caption    the smallest text                12 regular
 export const type = {
+  display: { fontSize: 22, fontWeight: '700' },
   title: { fontSize: 20, fontWeight: '700' },
   heading: { fontSize: 18, fontWeight: '600' },
+  navTitle: { fontSize: 17, fontWeight: '600' },
   body: { fontSize: 16, fontWeight: '400' },
   strong: { fontSize: 16, fontWeight: '600' },
   note: { fontSize: 14, fontWeight: '400' },
+  noteStrong: { fontSize: 14, fontWeight: '600' },
+  small: { fontSize: 13, fontWeight: '400' },
   label: { fontSize: 13, fontWeight: '600' },
   caption: { fontSize: 12, fontWeight: '400' },
 } as const;
+
+// The same scale under a name that is safe to import (`type` is also a TypeScript keyword).
+export const typeScale = type;
 
 // Small parts.
 export const parts = {

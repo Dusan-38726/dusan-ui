@@ -290,11 +290,15 @@ function SmallParts({ t }: { t: Theme }) {
   return (
     <View style={{ gap: 18 }}>
       <View>
+        <UIText variant="display">Display, 22 bold</UIText>
         <UIText variant="title">Title, 20 bold</UIText>
         <UIText variant="heading">Heading, 18 semibold</UIText>
+        <UIText variant="navTitle">Nav title, 17 semibold (a drawer or sheet title)</UIText>
         <UIText variant="strong">Strong, a row's title</UIText>
         <UIText>Body, 16 regular</UIText>
         <UIText variant="note" tone="muted">Note, 14 gray</UIText>
+        <UIText variant="noteStrong">Note strong, 14 semibold</UIText>
+        <UIText variant="small" tone="muted">Small, 13 regular gray</UIText>
         <UIText variant="label">Label, 13 semibold</UIText>
         <UIText variant="caption" tone="muted">Caption, 12 gray</UIText>
       </View>
@@ -734,7 +738,7 @@ export default function App() {
 
       <Section
         title="Text, separator, badge, checkbox, round button, empty state, field, thumbnail, collapsible"
-        note="The small parts every screen uses. Text is the type scale (title 20, heading 18, strong and body 16, note 14, label 13, caption 12). The round button is solid; the glass one is above. The chosen vote is a ring, the search button and mute are filled."
+        note="The small parts every screen uses. Text is the type scale (display 22, title 20, heading 18, nav title 17, strong and body 16, note and note strong 14, label and small 13, caption 12). The round button is solid; the glass one is above. The chosen vote is a ring, the search button and mute are filled."
         columns={[
           { label: 'Proposed, on the screen', theme: proposed, surface: '#000', render: () => <SmallParts t={proposed} /> },
           { label: 'Proposed, on a card', theme: proposed, surface: '#1d1d1d', render: () => <SmallParts t={proposed} /> },
