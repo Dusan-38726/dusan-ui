@@ -6,13 +6,15 @@ import { useTheme } from './theme';
 
 // A small status mark (shadcn/ui's Badge): a pill with a short label. `variant`: 'secondary' (a gray pill), 'outline'
 // (a line, no fill; "not yet"), 'destructive' (red). An app with a state of its own (a green "done") gives
-// `fill` and `color` itself; both are plain colors. `icon` draws before the label.
+// `fill` and `color` itself; both are plain colors. `icon` draws before the label, or after it with
+// `iconPosition="end"`.
 export function Badge({
   label,
   variant = 'secondary',
   fill,
   color,
   icon,
+  iconPosition = 'start',
   style,
 }: {
   label: string;
@@ -20,6 +22,7 @@ export function Badge({
   fill?: string;
   color?: string;
   icon?: ReactNode;
+  iconPosition?: 'start' | 'end';
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
@@ -33,10 +36,11 @@ export function Badge({
         style,
       ]}
     >
-      {icon}
+      {iconPosition === 'start' ? icon : null}
       <Text variant="label" style={{ color: ink }}>
         {label}
       </Text>
+      {iconPosition === 'end' ? icon : null}
     </View>
   );
 }

@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Badge iconPosition**: `iconPosition="end"` draws the icon after the label.
 - **Dropdown**: `DropdownMenu` (the menu placed under what opened it, above it when there is no room, scrolling
   when neither fits), `useMenuAnchor()` and `placeMenu()`; `DropdownMenuSeparator` is a `Separator`.
 - **Small parts**: `Text` and the type scale (`type`), `Separator`, `Badge` and `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`,
