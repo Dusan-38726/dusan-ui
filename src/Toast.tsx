@@ -46,7 +46,6 @@ export function Toast({
   onExited,
 }: ToastProps) {
   const theme = useTheme();
-  const dark = theme.scheme === 'dark';
   const colors = tone === 'success' ? t.success[theme.scheme] : tone === 'warning' ? t.warning[theme.scheme] : null;
   const bg = colors ? colors.bg : theme.popover;
   const fill = colors ? colors.fill : theme.accent;
