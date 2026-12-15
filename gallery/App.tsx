@@ -347,11 +347,21 @@ function SmallParts({ t }: { t: Theme }) {
         </View>
       </View>
       <View style={{ gap: 10 }}>
-        <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
-        <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
-        <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
+        <Card>
+          <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
+        </Card>
+        <Card>
+          <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        </Card>
+        <Card>
+          <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        </Card>
+        <Card>
+          <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
+        </Card>
+        <Card>
+          <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
+        </Card>
       </View>
       <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>
       <Field label="Email" error="That is not an email"><View style={{ height: 40, borderWidth: 1, borderColor: t.destructive, borderRadius: 8 }} /></Field>
