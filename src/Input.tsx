@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { useTheme } from './theme';
 
@@ -12,7 +12,7 @@ export function Input({
   containerStyle,
   style,
   ...props
-}: TextInputProps & { prefix?: ReactNode; suffix?: ReactNode; containerStyle?: StyleProp<ViewStyle>; ref?: Ref<TextInput> }) {
+}: TextInputProps & { prefix?: ReactNode; suffix?: ReactNode; containerStyle?: StyleProp<ViewStyle>; ref?: Ref<ComponentRef<typeof TextInput>> }) {
   const theme = useTheme();
   return (
     <View style={[styles.box, { borderColor: theme.input }, containerStyle]}>
