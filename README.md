@@ -68,6 +68,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `FilterPill`, `FilterPillText`, `FilterPillLabel`: a filter, chip or dropdown pill, one size (31pt)
 - `NamePill`: the glass name pill with a chevron and an optional second line
 - `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`: the drop-down menu card and its rows
+- `DropdownMenu`, `useMenuAnchor`, `placeMenu`: open a menu under its trigger (modal, or inline in a drawer), flip above when there is no room
 - `Tabs`: the floating bottom tab bar (tap only; the highlight slides on the UI thread)
 - `Text` (the type scale: title, heading, strong, body, note, label, caption), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `Collapsible`
 - `Card`, `CardTitle`, `CardDescription`: a card (default, muted, outline; `size="sm"` for list items)

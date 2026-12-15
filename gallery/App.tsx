@@ -24,11 +24,13 @@ import {
   DrawerFooter,
   DrawerHeader,
   FilterPill,
+  FilterPillText,
   GlassButton,
   GlassPill,
   Icon,
   Input,
   SelectTrigger,
+  DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -334,6 +336,44 @@ export default function App() {
         columns={[
           { label: 'Setlist theme', theme: setlistToday, render: menu },
           { label: 'Mixer theme', theme: mixerToday, render: menu },
+        ]}
+      />
+
+      <Section
+        title="Dropdown (opens under what opened it)"
+        note="The open-and-place part: under its anchor, above it when there is no room below, scrolling when neither fits. Shown inline over a fixed anchor; in an app it floats over everything and a tap outside closes it."
+        columns={[
+          {
+            label: 'Proposed: room below, so it opens below (left aligned)',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 360, position: 'relative' }}>
+                <View style={{ position: 'absolute', left: 16, top: 16, width: 140 }}><FilterPill><FilterPillText>Gigs</FilterPillText></FilterPill></View>
+                <DropdownMenu anchor={{ x: 16, y: 16, w: 88, h: 31 }} onClose={() => {}} presentation="inline" layer={{ width: 320, height: 360 }} width={180}>
+                  <DropdownMenuItem label="All" checked />
+                  <DropdownMenuItem label="Gigs" />
+                  <DropdownMenuItem label="Rehearsals" />
+                </DropdownMenu>
+              </View>
+            ),
+          },
+          {
+            label: 'Proposed: no room below, so it opens above (right aligned)',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 360, position: 'relative' }}>
+                <View style={{ position: 'absolute', left: 200, top: 318, width: 96 }}><FilterPill><FilterPillText>Actions</FilterPillText></FilterPill></View>
+                <DropdownMenu anchor={{ x: 200, y: 318, w: 96, h: 31 }} onClose={() => {}} presentation="inline" layer={{ width: 320, height: 360 }} width={180} align="right">
+                  <DropdownMenuItem label="Edit" />
+                  <DropdownMenuItem label="Duplicate" />
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem label="Delete" variant="destructive" />
+                </DropdownMenu>
+              </View>
+            ),
+          },
         ]}
       />
 

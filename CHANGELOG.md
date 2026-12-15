@@ -3,6 +3,8 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Dropdown**: `DropdownMenu` (the menu placed under what opened it, above it when there is no room, scrolling
+  when neither fits), `useMenuAnchor()` and `placeMenu()`; `DropdownMenuSeparator` is a `Separator`.
 - **Small parts**: `Text` and the type scale (`type`), `Separator`, `Badge` and `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`,
   `Thumbnail`, `Collapsible`; `NamePill` has a `back` option.
 - **SelectTrigger**: the outlined box that opens a picker (date, time, length, list).

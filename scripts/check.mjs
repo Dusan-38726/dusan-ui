@@ -13,6 +13,7 @@ const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: 'inherit'
 
 run('npx', ['tsc', '--noEmit', '-p', '.']);
 run('node', ['gallery/build.mjs']);
+run('node', ['scripts/placement.test.mjs']);
 
 const index = readFileSync(path.join(root, 'src/index.ts'), 'utf8');
 const gallery = readFileSync(path.join(root, 'gallery/App.tsx'), 'utf8');

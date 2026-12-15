@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Check, type LucideProps } from 'lucide-react-native';
 import { Icon } from './Icon';
+import { Separator } from './Separator';
 import { useTheme } from './theme';
 
 // shadcn/ui's Dropdown Menu: DropdownMenuContent is the card,
@@ -62,8 +63,7 @@ export function DropdownMenuItem({
 }
 
 export function DropdownMenuSeparator() {
-  const theme = useTheme();
-  return <View style={[styles.line, { backgroundColor: theme.separator }]} />;
+  return <Separator style={styles.line} />;
 }
 
 const styles = StyleSheet.create({
@@ -93,5 +93,5 @@ const styles = StyleSheet.create({
   text: { flex: 1, fontSize: 16, fontWeight: '400' },
   right: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   detail: { fontSize: 14 },
-  line: { height: StyleSheet.hairlineWidth, marginVertical: 4, marginHorizontal: 18 },
+  line: { marginVertical: 4, marginHorizontal: 18 },
 });
