@@ -13,6 +13,8 @@ import { useTheme } from './theme';
 //   paddingBottom  room under everything, 8
 //   titleInset   keeps a long title clear of the slots on both sides
 //   contentTop   moves the row down without moving the fade; containerStyle is for a line along the foot
+//   passThrough  touches on the empty parts of the header go to the content under it (a header with nothing
+//                behind it, over a list that scrolls under)
 // How far the fade reaches below the header, so what sits at its foot (tabs) is not on the thinnest part.
 const FADE_EXTRA = 16;
 
@@ -30,6 +32,7 @@ export function ScreenHeader({
   background,
   contentTop = 0,
   containerStyle,
+  passThrough,
   onHeightChange,
 }: {
   left?: ReactNode;
@@ -45,16 +48,18 @@ export function ScreenHeader({
   background?: ReactNode;
   contentTop?: number;
   containerStyle?: StyleProp<ViewStyle>;
+  passThrough?: boolean;
   onHeightChange?: (height: number) => void;
 }) {
   const theme = useTheme();
   const rgb = rgbOf(theme.background);
   const image = `linear-gradient(to bottom, rgba(${rgb},1) 0%, rgba(${rgb},0.84) 35%, rgba(${rgb},0.5) 65%, rgba(${rgb},0.16) 85%, rgba(${rgb},0) 100%)`;
+  const touch = passThrough ? 'box-none' : undefined;
   return (
-    <View style={[styles.container, { paddingBottom }, containerStyle]} onLayout={(e) => onHeightChange?.(e.nativeEvent.layout.height)}>
+    <View style={[styles.container, { paddingBottom }, containerStyle]} pointerEvents={touch} onLayout={(e) => onHeightChange?.(e.nativeEvent.layout.height)}>
       {background ?? (fade ? <View pointerEvents="none" style={[styles.fade, { experimental_backgroundImage: image }]} /> : null)}
-      <View style={{ paddingTop: top }}>
-        <View style={[styles.row, { height: rowHeight, marginTop: contentTop }]}>
+      <View style={{ paddingTop: top }} pointerEvents={touch}>
+        <View style={[styles.row, { height: rowHeight, marginTop: contentTop }]} pointerEvents={touch}>
           {titleSlot ? (
             <View style={styles.titleSlot} pointerEvents="box-none">
               {titleSlot}
@@ -65,8 +70,12 @@ export function ScreenHeader({
             </Text>
           ) : null}
           {/* the left slot gives way to the right one: a long name shrinks, and keeps 8pt clear of it */}
-          <View style={styles.left}>{left}</View>
-          <View style={styles.right}>{right}</View>
+          <View style={styles.left} pointerEvents={touch}>
+            {left}
+          </View>
+          <View style={styles.right} pointerEvents={touch}>
+            {right}
+          </View>
         </View>
         {bottom}
       </View>
