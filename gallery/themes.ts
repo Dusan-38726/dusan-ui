@@ -69,7 +69,7 @@ export const proposed: Theme = {
 };
 
 // Why each proposed value, in plain words.
-export const why: Record<keyof Theme, string> = {
+export const why: Record<Exclude<keyof Theme, never>, string> = {
   scheme: 'Dark first.',
   foreground: "The Mixer's. Three shades from Setlist's, so nobody will see it. Pick one.",
   mutedForeground: "Setlist's. A touch more contrast than #9F9F9F on black, otherwise the same look.",
@@ -83,7 +83,8 @@ export const why: Record<keyof Theme, string> = {
   popover: 'Already the same in both apps. Keep.',
   border: 'Already the same. Keep.',
   accent: 'Already the same. Keep.',
-  separator: 'Already the same. Keep.',
+  separator: 'The hairline between rows inside a card. Each app gives its own grey.',
+  menuSeparator: 'The line between groups in a menu: brighter than a card divider, because the menu card is lighter. Optional.',
   input: "Setlist's outline around a text field.",
   outline: 'The line around an outlined card (a card that is finished with); the same grey as a filled card in the dark.',
   switchOn: 'The track of a switch that is on.',

@@ -63,7 +63,8 @@ export function DropdownMenuItem({
 }
 
 export function DropdownMenuSeparator() {
-  return <Separator style={styles.line} />;
+  const theme = useTheme();
+  return <Separator style={[styles.line, theme.menuSeparator ? { backgroundColor: theme.menuSeparator } : null]} />;
 }
 
 const styles = StyleSheet.create({

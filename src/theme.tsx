@@ -21,11 +21,15 @@ export type Theme = {
   // dialog (`card`), then a raised control, a menu or a card inside a dialog (`secondary` / `popover`)
   surface: string;
   card: string;
-  // a menu card, its edge, a pressed or highlighted row, and the lines between groups
+  // a menu card, its edge, and a pressed or highlighted row
   popover: string;
   border: string;
   accent: string;
+  // the hairline between rows inside a card (Separator)
   separator: string;
+  // the line between groups in a menu (DropdownMenuSeparator); on the lighter menu card it needs a brighter
+  // line than `separator`. Leave it out and `separator` is used.
+  menuSeparator?: string;
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;
