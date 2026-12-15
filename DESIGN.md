@@ -69,6 +69,7 @@ component, so changing one changes every app.
   and React Native's `PanResponder`, so an app needs no other library. Where it is drawn is the app's choice:
   never in a native modal when it holds sliders (on iOS they get no sideways drag there). Sizes: `full`,
   `list` (75%), `fit` (as tall as its content). An app may put glass behind the sheet (`background`).
+- **Screen parts** (`ScreenHeader`, `TabsList`, `SectionHeading`, `WheelPicker`): a header is a 44pt row with a left and a right slot, a centered 17 semibold title and an optional strip under it, floating over the content and fading from the screen color (`background`) at the top into nothing, with no line. Top tabs are a white (`primary`) pill behind the chosen label. A section heading is 14 bold capitals in `mutedForeground`, centered, with a gradient line each side, 16 above and below. A wheel is a 7-row drum with a faint rounded band on the chosen row.
 - **Backdrop.** One dimming, `scrim`, 60%, behind both dialogs and drawers.
 - **Card** (`Card`, `CardTitle`, `CardDescription`): `card` fill, corner 20, padding 16, title 16 semibold,
   description 14 muted. `variant="muted"` is the one-step-lighter card inside a dialog; `variant="outline"`

@@ -30,6 +30,7 @@ import {
 } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { X } from 'lucide-react-native';
+import { rgbOf } from './color';
 import { useTheme } from './theme';
 import { drawer as tokens, scrim, size as sizes } from './tokens';
 import { GlassButton } from './GlassButton';
@@ -212,7 +213,7 @@ export function DrawerHeader({
 }) {
   const theme = useTheme();
   const drawer = useDrawer();
-  const rgb = theme.surface === '#121212' ? '18,18,18' : hexToRgb(theme.surface);
+  const rgb = rgbOf(theme.surface);
   const bar = (
     <View style={styles.bar} {...(drawer?.panHandlers ?? {})}>
       <View
@@ -300,12 +301,6 @@ export function DrawerList<T>({ contentContainerStyle, style, ...props }: FlatLi
       contentContainerStyle={underBar(contentContainerStyle)}
     />
   );
-}
-
-function hexToRgb(hex: string) {
-  const h = hex.replace('#', '');
-  const f = h.length === 3 ? h.replace(/./g, '$&$&') : h;
-  return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)).join(',');
 }
 
 const styles = StyleSheet.create({

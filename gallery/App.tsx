@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useSharedValue } from 'react-native-reanimated';
 import { StyleSheet, Text, View } from 'react-native';
 import { Check, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
@@ -42,8 +43,12 @@ import {
   Slider,
   Stepper,
   Switch,
+  ScreenHeader,
+  SectionHeading,
   Tabs,
+  TabsList,
   Toast,
+  WheelPicker,
   ToggleGroup,
   ThemeProvider,
   size,
@@ -113,6 +118,117 @@ function DrawerDemo() {
           )}
         </Drawer>
       ) : null}
+    </View>
+  );
+}
+
+// A calendar list with a heading you can fold, a strip of top tabs, a screen header over scrolling content, and
+// wheels you can spin.
+function SectionHeadingDemo() {
+  const [folded, setFolded] = useState<Record<string, boolean>>({});
+  const events = ['Friday at the Orbit', 'Rehearsal for Orbit', 'Birthday party'];
+  return (
+    <View style={{ gap: 0 }}>
+      {['Upcoming', 'History'].map((title, g) => (
+        <View key={title}>
+          <SectionHeading title={title} first={g === 0} collapsed={!!folded[title]} onPress={() => setFolded({ ...folded, [title]: !folded[title] })} />
+          {folded[title] ? null : (
+            <View style={{ gap: 12 }}>
+              {events.slice(g, g + 2).map((e) => (
+                <Card key={e} size="sm" variant={g ? 'outline' : 'default'}>
+                  <CardTitle>{e}</CardTitle>
+                  <CardDescription>Sat 12 Dec, 8pm</CardDescription>
+                </Card>
+              ))}
+            </View>
+          )}
+        </View>
+      ))}
+      <Text style={{ color: '#a3a3a3', fontSize: 13, marginTop: 16 }}>A heading with no onPress is just the word and its lines.</Text>
+      <SectionHeading title="Rehearsals" />
+    </View>
+  );
+}
+
+function TabsListDemo() {
+  const labels = ['Vote', 'Learn', 'Learned', 'Cut'];
+  const position = useSharedValue(0);
+  const [at, setAt] = useState(0);
+  return (
+    <View>
+      <TabsList
+        labels={labels}
+        position={position}
+        restIndex={at}
+        onSelect={(i) => {
+          position.value = i;
+          setAt(i);
+        }}
+      />
+      <Text style={{ color: '#a3a3a3', fontSize: 13, textAlign: 'center' }}>{labels[at]} tab</Text>
+    </View>
+  );
+}
+
+function ScreenHeaderDemo({ fade, bottom }: { fade: boolean; bottom?: boolean }) {
+  const position = useSharedValue(0);
+  const [at, setAt] = useState(0);
+  const [height, setHeight] = useState(0);
+  return (
+    <View style={{ height: 420, position: 'relative', overflow: 'hidden', borderRadius: 24, backgroundColor: '#000' }}>
+      <View style={{ paddingTop: height + 16, paddingHorizontal: 16, gap: 12 }}>
+        {['Sweet Child O Mine', 'Black Dog', 'Mr. Brightside', 'Seven Nation Army', 'Back in Black'].map((t) => (
+          <Card key={t} size="sm">
+            <CardTitle>{t}</CardTitle>
+            <CardDescription>Artist name</CardDescription>
+          </Card>
+        ))}
+      </View>
+      <ScreenHeader
+        top={24}
+        fade={fade}
+        onHeightChange={setHeight}
+        left={<NamePill name="MMC test copy" />}
+        right={
+          <GlassButton label="Add" onPress={() => {}}>
+            <Icon as={Plus} size={size.controlIcon} color="#F5F5F5" />
+          </GlassButton>
+        }
+        bottom={
+          bottom ? (
+            <TabsList
+              labels={['Songs', 'Calendar', 'Money']}
+              position={position}
+              restIndex={at}
+              onSelect={(i) => {
+                position.value = i;
+                setAt(i);
+              }}
+            />
+          ) : undefined
+        }
+      />
+    </View>
+  );
+}
+
+function WheelPickerDemo() {
+  const hours = Array.from({ length: 12 }, (_, i) => String(i + 1));
+  const mins = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
+  const [h, setH] = useState(7);
+  const [m, setM] = useState(30);
+  const [ap, setAp] = useState(1);
+  return (
+    <View style={{ gap: 12 }}>
+      <WheelPicker
+        gap={0}
+        columns={[
+          { labels: hours, index: h, onChange: setH },
+          { labels: mins, index: m, onChange: setM },
+          { labels: ['AM', 'PM'], index: ap, onChange: setAp, width: 90 },
+        ]}
+      />
+      <Text style={{ color: '#a3a3a3', fontSize: 13 }}>{`${hours[h]}:${mins[m]} ${ap ? 'PM' : 'AM'}`}</Text>
     </View>
   );
 }
@@ -552,6 +668,33 @@ export default function App() {
         title="Drawer"
         note="The one bottom drawer, in every app: a dimmed backdrop and a sheet that slides up (280ms) and down (220ms), 24pt top corners, the surface grey, a handle and a top bar with the title and a round close button, and an optional main button held at the foot. It closes by the X, a tap outside, or a pull down on the handle or top bar only, so a slider or a list inside it never fights the drawer for a touch. 'full' reaches the top, 'list' is three quarters, 'fit' is as tall as its content. An app may add glass behind the sheet."
         columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <DrawerDemo /> }]}
+      />
+
+      <Section
+        title="Section heading"
+        note="The heading above a group in a list: small gray capitals, centered, with a line on each side that is solid next to the word and fades out toward the edges. With an onPress it has a chevron (down when folded, up when open) and folds the group; only the word and chevron are tappable. 16pt above and 16pt below."
+        columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <SectionHeadingDemo /> }]}
+      />
+
+      <Section
+        title="Tabs list"
+        note="Text tabs at the top of a screen: a solid pill behind the chosen tab, its label dark on it, the others gray. Over a pager the pill and the label colors follow the finger (`position` is a fractional tab number); here a tap moves it. The bottom bar of icons is Tabs."
+        columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <TabsListDemo /> }]}
+      />
+
+      <Section
+        title="Screen header"
+        note="The top of a screen, floating over content that scrolls under it: slots left and right (a name pill and a round button), an optional centered title, and a strip of tabs under the row. The background fades from the screen color at the top into nothing where the content starts, with no line. `fade={false}` draws nothing behind it."
+        columns={[
+          { label: 'Fading (Setlist)', theme: proposed, surface: '#000', render: () => <ScreenHeaderDemo fade bottom /> },
+          { label: 'No background (Mixer)', theme: proposed, surface: '#000', render: () => <ScreenHeaderDemo fade={false} /> },
+        ]}
+      />
+
+      <Section
+        title="Wheel picker"
+        note="Wheels drawn like the iPhone's: the rows turn away and fade toward the top and bottom, the chosen row sits in a faint rounded band, each column snaps to a row, a tap brings a row to the middle. One or more columns, side by side. Built from a plain scroll view, no extra library."
+        columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <WheelPickerDemo /> }]}
       />
 
       <Section

@@ -33,3 +33,8 @@ export { Thumbnail } from './Thumbnail';
 export { Collapsible } from './Collapsible';
 export { DropdownMenu, useMenuAnchor } from './Dropdown';
 export { placeMenu, type Anchor, type MenuPlacement } from './placeMenu';
+export { SectionHeading } from './SectionHeading';
+export { TabsList } from './TabsList';
+export { ScreenHeader } from './ScreenHeader';
+export { WheelPicker, type WheelColumn } from './WheelPicker';
+export { rgbOf } from './color';

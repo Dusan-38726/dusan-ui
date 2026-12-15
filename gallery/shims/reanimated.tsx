@@ -24,6 +24,27 @@ export function useSharedValue<T>(initial: T) {
   return box.current;
 }
 export function useAnimatedStyle<T extends object>(fn: () => T) {
-  return { ...fn(), transitionProperty: 'left,width,transform,opacity', transitionDuration: '220ms', transitionTimingFunction: 'ease-in-out' } as unknown as T;
+  return { ...fn(), transitionProperty: 'left,width,transform,opacity,color', transitionDuration: '220ms', transitionTimingFunction: 'ease-in-out' } as unknown as T;
 }
-export default { View: RNAnimated.View };
+export const Extrapolation = { CLAMP: 'clamp' };
+// Linear, as on a phone, with the end values held (the gallery only ever clamps).
+export function interpolate(x: number, input: number[], output: number[]) {
+  if (input.length === 0) return 0;
+  if (x <= input[0]) return output[0];
+  for (let i = 1; i < input.length; i++) {
+    if (x <= input[i]) return output[i - 1] + ((x - input[i - 1]) / (input[i] - input[i - 1])) * (output[i] - output[i - 1]);
+  }
+  return output[output.length - 1];
+}
+const channels = (hex: string) => {
+  const h = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+export function interpolateColor(x: number, input: number[], output: string[]) {
+  const a = channels(output[0]);
+  const b = channels(output[1]);
+  const t = Math.min(1, Math.max(0, (x - input[0]) / (input[1] - input[0])));
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+}
+export type SharedValue<T> = { value: T };
+export default { View: RNAnimated.View, Text: RNAnimated.Text };

@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **SectionHeading, TabsList, ScreenHeader, WheelPicker**: the last four parts that lived only in Setlist. New theme role `background` (the screen's own color), used where a header fades into the content. `rgbOf` helper.
 - **Drawer**: one shared bottom drawer (`Drawer`, `DrawerScroll`, `DrawerList`, `useDrawer`; `DrawerHeader` now closes it and starts the pull-down). Reanimated and `PanResponder` only. Pulls start on the handle or top bar, never in the content. Replaces each app's own sliding sheet.
 - **DropdownMenu footer**: a second card the app draws under the menu, as wide as it, kept in view with it.
 - **Item stacked and checked**: the description can sit under the title and wrap (the row grows); `checked` makes a row a checkbox for a screen reader.
