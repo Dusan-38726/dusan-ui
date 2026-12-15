@@ -21,8 +21,11 @@ import {
   DialogDescription,
   DialogFooter,
   DialogTitle,
+  Drawer,
   DrawerFooter,
   DrawerHeader,
+  DrawerList,
+  DrawerScroll,
   FilterPill,
   FilterPillText,
   GlassButton,
@@ -52,6 +55,67 @@ import { mixerToday, proposed, setlistToday, why } from './themes';
 // today, the Mixer's, and the ones I would pick. Open gallery/dist/index.html in a browser.
 
 type Column = { label: string; theme: Theme; surface?: string; render: () => ReactNode };
+
+// An open drawer to try: it slides up inside the frame, closes by the X, a tap outside, or a pull down by
+// the handle or the top bar. (In the browser the slide is a CSS transition, so pulling follows the mouse.)
+function DrawerDemo() {
+  const [open, setOpen] = useState<null | 'full' | 'fit' | 'list'>(null);
+  const songs = ['Sweet Child O Mine', 'Black Dog', 'Mr. Brightside', 'Seven Nation Army', 'Back in Black', 'Valerie', 'Dreams', 'Take Me Out', 'Zombie', 'Islands in the Stream', 'Rolling in the Deep', 'Wonderwall'];
+  return (
+    <View style={{ height: 560, position: 'relative', overflow: 'hidden', borderRadius: 24 }}>
+      <View style={{ padding: 16, gap: 12 }}>
+        <Button label="Open a full drawer (Add song)" variant="secondary" full onPress={() => setOpen('full')} />
+        <Button label="Open a fit drawer (short)" variant="secondary" full onPress={() => setOpen('fit')} />
+        <Button label="Open a list drawer (75%)" variant="secondary" full onPress={() => setOpen('list')} />
+        <Text style={{ color: '#a3a3a3', fontSize: 14 }}>Close it with the X, a tap outside it, or by pulling its handle or top bar down. Pulling the content does nothing.</Text>
+      </View>
+      {open ? (
+        <Drawer key={open} size={open} top={open === 'full' ? 8 : 0} onClosed={() => setOpen(null)}>
+          {open === 'full' ? (
+            <>
+              <DrawerHeader title="Add Song" />
+              <DrawerScroll contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 100, gap: 12 }}>
+                {songs.map((t) => (
+                  <Card key={t}>
+                    <CardTitle>{t}</CardTitle>
+                    <CardDescription>Artist name</CardDescription>
+                  </Card>
+                ))}
+              </DrawerScroll>
+              <DrawerFooter>
+                <Button label="Add song" full />
+              </DrawerFooter>
+            </>
+          ) : open === 'fit' ? (
+            <>
+              <DrawerHeader title="Length" />
+              <DrawerScroll contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32, gap: 12 }}>
+                <Card>
+                  <CardTitle>3:45</CardTitle>
+                  <CardDescription>A drawer only as tall as what is in it</CardDescription>
+                </Card>
+              </DrawerScroll>
+            </>
+          ) : (
+            <>
+              <DrawerHeader title="Pick a song" />
+              <DrawerList
+                data={songs}
+                keyExtractor={(t) => t}
+                contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32, gap: 12 }}
+                renderItem={({ item }) => (
+                  <Card size="sm">
+                    <CardTitle>{item}</CardTitle>
+                  </Card>
+                )}
+              />
+            </>
+          )}
+        </Drawer>
+      ) : null}
+    </View>
+  );
+}
 
 function Section({ title, note, columns }: { title: string; note?: string; columns: Column[] }) {
   return (
@@ -482,6 +546,12 @@ export default function App() {
             ),
           },
         ]}
+      />
+
+      <Section
+        title="Drawer"
+        note="The one bottom drawer, in every app: a dimmed backdrop and a sheet that slides up (280ms) and down (220ms), 24pt top corners, the surface grey, a handle and a top bar with the title and a round close button, and an optional main button held at the foot. It closes by the X, a tap outside, or a pull down on the handle or top bar only, so a slider or a list inside it never fights the drawer for a touch. 'full' reaches the top, 'list' is three quarters, 'fit' is as tall as its content. An app may add glass behind the sheet."
+        columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <DrawerDemo /> }]}
       />
 
       <Section

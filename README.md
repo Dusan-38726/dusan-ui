@@ -73,7 +73,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `Text` (the type scale: title, heading, strong, body, note, label, caption), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `Collapsible`
 - `Card`, `CardTitle`, `CardDescription`: a card (default, muted, outline; `size="sm"` for list items)
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
-- `DrawerHeader`, `DrawerFooter`: the top bar and the foot of a drawer
+- `Drawer`, `DrawerHeader`, `DrawerFooter`, `DrawerScroll`, `DrawerList`, `useDrawer`: the bottom drawer (slides up, closes by X, a tap outside or a pull on its top bar) and its parts
 - `Input`: the outlined text field (`prefix`, `suffix`, `containerStyle`)
 - `SelectTrigger`: the same box as a button that opens a picker (a date, a length, a list)
 - `Toast`, `Toaster`, `toast()`, `dismissToast()`: one short message that puts itself away

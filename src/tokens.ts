@@ -75,6 +75,8 @@ export const drawer = {
   grabber: { width: 36, height: 4, color: '#5b5b5b' },
   openMs: 280,
   closeMs: 220,
+  // Pulled down by the handle or the top bar, it closes past this distance (pt) or this speed (pt/ms); else it springs back.
+  pullClose: { distance: 110, speed: 0.9 },
 } as const;
 
 // A toast: a short message over the app that puts itself away. Neutral is the menu's grey (from the theme);

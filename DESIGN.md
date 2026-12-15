@@ -59,10 +59,16 @@ component, so changing one changes every app.
   14 muted with line height 20, buttons 48pt and 12 apart with 20 above them. Two short choices sit in a
   row; three or more, or long labels, stack. The destructive choice is last. A tap on the dimmed part runs
   Cancel unless `dismissible={false}` (a typed confirmation, or busy). It fades in over 180ms.
-- **Drawer** (`DrawerHeader`, `DrawerFooter`, tokens `drawer`): `surface` fill, top corners 24, a 64pt top
+- **Drawer** (`Drawer`, `DrawerHeader`, `DrawerFooter`, `DrawerScroll`, `DrawerList`, tokens `drawer`): `surface` fill, top corners 24, a 64pt top
   bar (grab handle, centered 17 semibold title, a 40pt round glass X on the right 16 in) over content that
   scrolls under a see-through fade, 24pt side space. The main action is a 48pt button at the foot, never at
-  the top. The sheet opens over 280ms and closes over 220ms. The app supplies the sliding sheet itself.
+  the top. The sheet opens over 280ms and closes over 220ms. There is one drawer, shared by every app: a layer
+  that fills where the app puts it (a screen, an overlay, a modal), a dimmed backdrop and a sheet that slides up
+  from the bottom. It closes by the X, a tap outside, or a pull down on the handle or top bar, and only those
+  start a pull, so a slider or a list inside never fights the drawer for a touch. It is built from Reanimated
+  and React Native's `PanResponder`, so an app needs no other library. Where it is drawn is the app's choice:
+  never in a native modal when it holds sliders (on iOS they get no sideways drag there). Sizes: `full`,
+  `list` (75%), `fit` (as tall as its content). An app may put glass behind the sheet (`background`).
 - **Backdrop.** One dimming, `scrim`, 60%, behind both dialogs and drawers.
 - **Card** (`Card`, `CardTitle`, `CardDescription`): `card` fill, corner 20, padding 16, title 16 semibold,
   description 14 muted. `variant="muted"` is the one-step-lighter card inside a dialog; `variant="outline"`
