@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **ItemRow, ItemMedia, ItemContent, ItemActions, SelectedField**: the plain row for inside a card, drawer or form (optional media, text, one action; at least 52pt high), and a field built on it for one chosen thing: empty shows the add icon you pass (camera, map pin), full shows an X that removes it, a spinner while busy. `ImageUpload` is now a `SelectedField` with a thumbnail; its props are unchanged.
 - **ImageUpload**: one picture to add, view and remove (a gig poster, a band photo), as a row with no card of its own, to go inside any `Card`, drawer or form: a 52pt-high thumbnail at the left in the picture's own shape (read from the picture), an optional title and a status line, and a camera, X or spinner on the right. Draws and reports taps; the app picks and uploads.
 - **Type scale**: four new steps, `display` 22 bold, `navTitle` 17 semibold, `noteStrong` 14 semibold and `small` 13 regular, and `typeScale` (the same scale under a name that is safe to import) so an app can write `...typeScale.strong` in a style.
 - **SectionHeading, TabsList, ScreenHeader, WheelPicker**: the last four parts that lived only in Setlist. New theme role `background` (the screen's own color), used where a header fades into the content. `rgbOf` helper.

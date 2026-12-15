@@ -155,4 +155,7 @@ export const parts = {
   thumbnailRadius: 12,
   // a round icon button, in its usual and small sizes
   iconButton: { size: 40, small: 36 },
+  // the plain row inside a card or form (ItemRow): its least height, the gap between its three slots, and the
+  // size of the action icon at its right end
+  itemRow: { minHeight: 52, gap: 12, actionIcon: 24 },
 } as const;

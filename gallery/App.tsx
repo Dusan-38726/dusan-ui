@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
 import { StyleSheet, Text, View } from 'react-native';
-import { Check, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, MapPin, ChevronDown, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -19,6 +19,11 @@ import {
   StatusDot,
   Thumbnail,
   ImageUpload,
+  ItemRow,
+  ItemMedia,
+  ItemContent,
+  ItemActions,
+  SelectedField,
   Text as UIText,
   DialogDescription,
   DialogFooter,
@@ -361,6 +366,24 @@ function SmallParts({ t }: { t: Theme }) {
         </Card>
         <Card>
           <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
+        </Card>
+      </View>
+      <View style={{ gap: 10 }}>
+        <Card>
+          <SelectedField noun="place" title="Venue" description="Search for a place" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
+        </Card>
+        <Card>
+          <SelectedField noun="place" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} />
+        </Card>
+        <Card>
+          <SelectedField noun="date" title="Date" description="Sat 12 Dec 2026" full addIcon={ChevronDown} onPick={() => {}} onPress={() => {}} />
+        </Card>
+        <Card>
+          <ItemRow>
+            <ItemMedia><Icon as={Music} size={22} color={t.mutedForeground} /></ItemMedia>
+            <ItemContent title="Plain row" description="Media, text and an action, with no pill" />
+            <ItemActions><Icon as={ChevronDown} size={24} color={t.mutedForeground} /></ItemActions>
+          </ItemRow>
         </Card>
       </View>
       <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>
