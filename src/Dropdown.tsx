@@ -1,7 +1,7 @@
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { DropdownMenuContent } from './DropdownMenu';
-import { placeMenu, type Anchor } from './placeMenu';
+import { MENU_GAP, placeMenu, type Anchor } from './placeMenu';
 
 // A menu that opens under something (shadcn/ui's DropdownMenu, the open-and-place part; the card and its rows
 // are DropdownMenuContent and DropdownMenuItem). It floats over everything with a see-through scrim: a tap
@@ -16,7 +16,8 @@ import { placeMenu, type Anchor } from './placeMenu';
 //
 // `width`: the menu's width; leave it out and the menu is as wide as its content. `align`: which edge of the
 // anchor it lines up with. `topInset` and `bottomInset`: room to keep clear (the status bar, the home bar).
-// `presentation`: 'modal' draws it in its own layer above everything (the default); 'inline' draws it inside the
+// `footer`: a second card the app draws under the menu, as wide as it (the Mixer's prototype box); it is kept in
+// view with the menu. `presentation`: 'modal' draws it in its own layer above everything (the default); 'inline' draws it inside the
 // view it is in, of size `layer`, for a drawer, where a position measured on the screen would be off.
 // The card reads its colors from the theme, so draw it inside the app's ThemeProvider (a Modal keeps context).
 export function DropdownMenu({
@@ -29,6 +30,7 @@ export function DropdownMenu({
   presentation = 'modal',
   layer,
   estimatedHeight = 200,
+  footer,
   children,
 }: {
   anchor: Anchor | null;
@@ -40,22 +42,29 @@ export function DropdownMenu({
   presentation?: 'modal' | 'inline';
   layer?: { width: number; height: number };
   estimatedHeight?: number;
+  footer?: ReactNode;
   children: ReactNode;
 }) {
   const window = useWindowDimensions();
   const [menuHeight, setMenuHeight] = useState(estimatedHeight);
+  const [footerHeight, setFooterHeight] = useState(0);
   if (!anchor) return null;
   const size = presentation === 'inline' && layer ? layer : window;
-  const place = placeMenu({ anchor, align, width, menuHeight, layerWidth: size.width, layerHeight: size.height, topInset, bottomInset });
+  // the footer card and the gap before it take room from the menu
+  const reserve = footer ? footerHeight + MENU_GAP : 0;
+  const place = placeMenu({ anchor, align, width, menuHeight: menuHeight + reserve, layerWidth: size.width, layerHeight: size.height, topInset, bottomInset });
   const { maxHeight, ...position } = place;
   const menu = (
     <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu">
-      <DropdownMenuContent style={[{ position: 'absolute', minWidth: 0 }, position, { maxHeight }]}>
-        <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
-          {/* measured without the card's own 12pt of padding, so a short menu is not cut off */}
-          <View onLayout={(e) => setMenuHeight(e.nativeEvent.layout.height + 12)}>{children}</View>
-        </ScrollView>
-      </DropdownMenuContent>
+      <View style={[{ position: 'absolute', gap: MENU_GAP }, position]}>
+        <DropdownMenuContent style={[width != null ? { minWidth: 0 } : null, { maxHeight: Math.max(80, maxHeight - reserve) }]}>
+          <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
+            {/* measured without the card's own 12pt of padding, so a short menu is not cut off */}
+            <View onLayout={(e) => setMenuHeight(e.nativeEvent.layout.height + 12)}>{children}</View>
+          </ScrollView>
+        </DropdownMenuContent>
+        {footer ? <View onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>{footer}</View> : null}
+      </View>
     </Pressable>
   );
   if (presentation === 'inline') {

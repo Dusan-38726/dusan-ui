@@ -374,6 +374,32 @@ export default function App() {
               </View>
             ),
           },
+          {
+            label: 'Proposed: a second card under the menu (footer)',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 360, position: 'relative' }}>
+                <View style={{ position: 'absolute', left: 16, top: 16, width: 140 }}><FilterPill><FilterPillText>Name</FilterPillText></FilterPill></View>
+                <DropdownMenu
+                  anchor={{ x: 16, y: 16, w: 88, h: 31 }}
+                  onClose={() => {}}
+                  presentation="inline"
+                  layer={{ width: 320, height: 360 }}
+                  footer={
+                    <DropdownMenuContent>
+                      <DropdownMenuItem label="Fake signal" checked />
+                    </DropdownMenuContent>
+                  }
+                >
+                  <DropdownMenuItem label="Musician" checked />
+                  <DropdownMenuItem label="Engineer" />
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem label="Switch user" />
+                </DropdownMenu>
+              </View>
+            ),
+          },
         ]}
       />
 
