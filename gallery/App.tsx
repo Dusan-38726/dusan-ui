@@ -64,8 +64,10 @@ type Column = { label: string; theme: Theme; surface?: string; render: () => Rea
 
 // An open drawer to try: it slides up inside the frame, closes by the X, a tap outside, or a pull down by
 // the handle or the top bar. (In the browser the slide is a CSS transition, so pulling follows the mouse.)
-// A stand-in picture for the gallery: a small two-color gradient.
-const SAMPLE_PHOTO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAAC2bqvFAAABgElEQVR42s2XS7LCIBBF+1K9TFfkgt+IgANJpBMQGvKkJ5Z1TJrv5SCejz+iAARkn0TxTpJBQgTdSRjkgQCKdPycvkRQINGhMSKLpybiZdYGCQNb3hIQ5ENpCkl28U5yaou+k/McsdsHQLJulXQ+NkM+O1AMo0gY8JA7jGTdNpnNSUdzstP7aGO+ApdtOhovILYzMEMGMjBF/rU4vVfgGq92mCbIDTn5FGfA17bXscW7U9EIXJVMhDBfARNi0r7I2AdgRExXMpSBdWLqIpcMGBKTlrCjzZSYtOTkgfVi6kiFmLVkYjtiOk7VzlS870KGxFQm9ZMjXwETYmoTbQZ+LCYtYQdvSkzdJBU/TGxFTNoQJhPbEZP2xdNdaL2YCmQkA+vE1EVKGbAiJi1hR5spMWmJ8IAFMZVS8W3W2MGbEtP+J7Y3FfkKmBBTmdRPDnbYTImpTUYy8EMxaQk7eFNi0pAAisIDFsSkbY4dNlNi0oZQ3IUsiKlARjKwTkxdJCv+AmdD/XaTR97BAAAAAElFTkSuQmCC';
+// Stand-in pictures for the gallery, in three shapes: wide, tall and square.
+const SAMPLE_WIDE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAAC2bqvFAAABgElEQVR42s2XS7LCIBBF+1K9TFfkgt+IgANJpBMQGvKkJ5Z1TJrv5SCejz+iAARkn0TxTpJBQgTdSRjkgQCKdPycvkRQINGhMSKLpybiZdYGCQNb3hIQ5ENpCkl28U5yaou+k/McsdsHQLJulXQ+NkM+O1AMo0gY8JA7jGTdNpnNSUdzstP7aGO+ApdtOhovILYzMEMGMjBF/rU4vVfgGq92mCbIDTn5FGfA17bXscW7U9EIXJVMhDBfARNi0r7I2AdgRExXMpSBdWLqIpcMGBKTlrCjzZSYtOTkgfVi6kiFmLVkYjtiOk7VzlS870KGxFQm9ZMjXwETYmoTbQZ+LCYtYQdvSkzdJBU/TGxFTNoQJhPbEZP2xdNdaL2YCmQkA+vE1EVKGbAiJi1hR5spMWmJ8IAFMZVS8W3W2MGbEtP+J7Y3FfkKmBBTmdRPDnbYTImpTUYy8EMxaQk7eFNi0pAAisIDFsSkbY4dNlNi0oZQ3IUsiKlARjKwTkxdJCv+AmdD/XaTR97BAAAAAElFTkSuQmCC';
+const SAMPLE_TALL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAwCAIAAAD2JU9CAAABR0lEQVR42r3XS5LDMAgEULrPOSeaA88qomZhg8GfVBZpdpSNLaEXIgu/P3+wF7CIBbyIdR/b9Xo+FbE9XI+YsAU44cAiHPC45zCHLdiCOeDAAhaQsePIcdg1IXP2l/DuRrziOvwW95zz8NvbrMw1rvPpRgQR9yrPw7eV8LISrUq+K78W8ZSAD1Yi5sEBKtg+JAeoMocDVFklB6iyGI5Qbb/7xQGqFOEAVa4EB6h6U4upSqynyrlygKo0tZ4qYw5QHQkjVNnUeqr6RyynavuZmipFOEBVpqKnyio5QBUTdQ5Q9aaWU8V+NkAVv/vTN4iGqje1mKp/foup2sFCTdV2ajXVZweLL1GVKvVU+SBHqPaYA1RvDxbfpjoOFgNUpan1VG0/U1OVldBT3R0sZFRZDAeoYiW2ppZT1aYWU5VvED1VKUZPlcX8A4flvS4iUF/+AAAAAElFTkSuQmCC';
+const SAMPLE_SQUARE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAABBUlEQVR42s3YQXLDIBAAQWbfmRf5wbmxlQNCAQv7unMVqKrLkgYMr59fWoeETkvokONKXFf2ITot45q2zT8PzXtjn/ZpKFQayFBpaBkqzXhkIs14ZCINrYdMk6HSQA+Vhpah0txfmUVzCmOp5hHGas0eRoFmCaNDM8Mo0sx3SKK53iGPBkYYNZp7cbVoIEOlGYurSDNKLdJw74c0mi9hrND8L64SzYcw1mlOYSzVPMJYrdnDKNAsYXRoZhg1Glj21A7N3FNLNNcv5NHQeqg074truYZ1cTVo1n+uCs3hsKFW837YUK7ZDhscmmMY6zSnMJZqHmGs1uxhFGiWMDo08yvTaKD/AYWo++ANJspBAAAAAElFTkSuQmCC';
 
 function DrawerDemo() {
   const [open, setOpen] = useState<null | 'full' | 'fit' | 'list'>(null);
@@ -346,8 +348,9 @@ function SmallParts({ t }: { t: Theme }) {
       </View>
       <View style={{ gap: 10 }}>
         <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
-        <ImageUpload noun="poster" uri={SAMPLE_PHOTO} status="Poster added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        <ImageUpload noun="band photo" uri={SAMPLE_PHOTO} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
+        <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Tap the camera to change it" onPick={() => {}} onView={() => {}} />
         <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
       </View>
       <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>

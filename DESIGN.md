@@ -83,7 +83,7 @@ component, so changing one changes every app.
 - **Small parts** (after shadcn/ui): `Separator` (hairline), `Badge` (24pt pill; secondary, outline, destructive, or an
   app's own fill) and `StatusDot`, `Checkbox` (24pt, 2pt line, partial state), `IconButton` (solid round button, 40pt, or
   36; `on` fills it or rings it), `Empty` (gray message and an optional button), `Field` (label 13 semibold above a control,
-  16pt under it), `Thumbnail` (12pt corner), `ImageUpload` (a card with a 52pt-high thumbnail, a status line and a camera or X: one picture to add, view and remove; the app does the picking and uploading), `Collapsible` (slides over 250ms). `NamePill back` is the pill on a screen
+  16pt under it), `Thumbnail` (12pt corner), `ImageUpload` (a 12pt-padded card with a 52pt-high thumbnail at the left in the picture's own shape, a status line and a camera or X: one picture to add, view and remove; the app does the picking and uploading), `Collapsible` (slides over 250ms). `NamePill back` is the pill on a screen
   that goes back.
 - **Picker trigger** (`SelectTrigger`, after shadcn's Select trigger): the same outlined box as `Input`, but a button that
   opens a picker (a date, a time, a length, a choice from a list). It shows the chosen value, or a gray `placeholder` when

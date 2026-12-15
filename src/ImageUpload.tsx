@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Camera, CircleX, ImageIcon } from 'lucide-react-native';
 import { Card } from './Card';
 import { Icon } from './Icon';
@@ -8,8 +9,10 @@ import { useTheme } from './theme';
 
 // A card for one picture the person can add, view and take away or change (a gig's poster, a band's photo).
 // It only draws and reports taps: opening the photo library, cropping and uploading are the app's job.
-//   thumbnail   the picture at 52pt high, in its own shape (`aspectRatio`: 1 for a square, 16 / 9 for a band
-//               photo); a gray box with an image icon while there is none. Tap it to look at it big (`onView`).
+//   thumbnail   the picture at a fixed 52pt high, at the left, in the picture's own shape (read from the picture;
+//               never cut, but kept between 2:5 and 3:1 so a very tall or wide one cannot crowd the text).
+//               `aspectRatio` is the shape of the empty box and of a picture still loading (1 for a square,
+//               16 / 9 for a band photo). Tap it to look at it big (`onView`).
 //   title       an optional line above the status ("Band photo")
 //   status      what is going on, in the card's muted second line ("No poster yet", "Uploading...")
 //   right side  a spinner while `busy`; with a picture and `onRemove` an X (to replace it, remove it and add
@@ -42,17 +45,18 @@ export function ImageUpload({
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
+  const shape = useImageShape(uri, aspectRatio);
   const thumb = (
     <Thumbnail
       uri={uri}
-      aspectRatio={aspectRatio}
-      style={{ width: THUMB_HEIGHT * aspectRatio, height: THUMB_HEIGHT }}
+      aspectRatio={shape}
+      style={{ width: THUMB_HEIGHT * shape, height: THUMB_HEIGHT }}
       placeholder={<Icon as={ImageIcon} size={22} color={theme.mutedForeground} />}
     />
   );
   const hasPicture = !!uri;
   return (
-    <Card variant={variant} style={style}>
+    <Card size="sm" variant={variant} style={style}>
       <View style={styles.row}>
         {hasPicture && onView ? (
           <Pressable onPress={onView} accessibilityRole="button" accessibilityLabel={`View the ${noun} full screen`}>
@@ -87,6 +91,29 @@ export function ImageUpload({
 }
 
 const THUMB_HEIGHT = 52;
+const MIN_SHAPE = 2 / 5;
+const MAX_SHAPE = 3;
+
+// The picture's own width over height, once it is known; `fallback` until then and when there is no picture.
+function useImageShape(uri: string | null | undefined, fallback: number) {
+  const [shape, setShape] = useState<{ uri: string; ratio: number } | null>(null);
+  useEffect(() => {
+    if (!uri) return;
+    let live = true;
+    Image.getSize(
+      uri,
+      (w, h) => {
+        if (live && w > 0 && h > 0) setShape({ uri, ratio: w / h });
+      },
+      () => {}
+    );
+    return () => {
+      live = false;
+    };
+  }, [uri]);
+  const ratio = uri && shape?.uri === uri ? shape.ratio : fallback;
+  return Math.min(MAX_SHAPE, Math.max(MIN_SHAPE, ratio));
+}
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
