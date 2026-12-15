@@ -18,6 +18,7 @@ import {
   GlassPill,
   Icon,
   Input,
+  SelectTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -338,7 +339,7 @@ export default function App() {
 
       <Section
         title="Input"
-        note="A text field: a 1pt outline, 8pt corner, 16pt text, no fill, so it looks the same on a screen, a card or a drawer. A gray prefix ($) or suffix (a count, a spinner) sits inside; a multiline field is a taller box; a problem is a red outline from the app."
+        note="A text field: a 1pt outline, 8pt corner, 16pt text, no fill, so it looks the same on a screen, a card or a drawer. A gray prefix ($) or suffix (a count, a spinner) sits inside; a multiline field is a taller box; a problem is a red outline from the app. SelectTrigger is the same box as a button that opens a picker (a date, a length, a list), with a gray placeholder when nothing is chosen."
         columns={[
           {
             label: 'Proposed, on the screen',
@@ -351,6 +352,9 @@ export default function App() {
                 <Input defaultValue="Friday at the Orbit" suffix="19/80" />
                 <Input multiline placeholder="Key change, who sings lead, tempo..." containerStyle={{ minHeight: 96, alignItems: 'stretch' }} style={{ textAlignVertical: 'top' }} />
                 <Input defaultValue="not an email" containerStyle={{ borderColor: '#ff453a' }} />
+                <SelectTrigger value="Fri, Dec 18, 2026" onPress={() => {}} />
+                <SelectTrigger placeholder="Not set" onPress={() => {}} />
+                <SelectTrigger value="Friday at the Orbit" disabled onPress={() => {}} />
               </View>
             ),
           },

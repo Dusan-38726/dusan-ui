@@ -13,6 +13,7 @@ export { Card, CardTitle, CardDescription } from './Card';
 export { Dialog, DialogTitle, DialogDescription, DialogFooter, AlertDialog, type AlertChoice } from './Dialog';
 export { DrawerHeader, DrawerFooter } from './Drawer';
 export { Input } from './Input';
+export { SelectTrigger } from './SelectTrigger';
 export { Toast, type ToastProps } from './Toast';
 export { Toaster, toast, dismissToast, type ToastOptions } from './Toaster';
 export { ToggleGroup, type ToggleOption } from './ToggleGroup';

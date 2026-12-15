@@ -73,6 +73,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
 - `DrawerHeader`, `DrawerFooter`: the top bar and the foot of a drawer
 - `Input`: the outlined text field (`prefix`, `suffix`, `containerStyle`)
+- `SelectTrigger`: the same box as a button that opens a picker (a date, a length, a list)
 - `Toast`, `Toaster`, `toast()`, `dismissToast()`: one short message that puts itself away
 - `ToggleGroup`, `Switch`, `Stepper`, `Item`: a choice row, a switch, a stepper and a list row
 - `Slider`: the look of a slider (the app adds the drag)

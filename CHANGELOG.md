@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **SelectTrigger**: the outlined box that opens a picker (date, time, length, list).
 - **Input** (`3f51d1b`): `prefix` ("$") inside the field, and a `ref`.
 - **Button link variant** (`8f7b0e6`): underlined text, as wide as its words.
 - **Slider** (`beeb182`, moved into the Mixer at `919f1b2`): the look of a slider, with the live level meter,

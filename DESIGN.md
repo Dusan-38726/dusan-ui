@@ -70,6 +70,9 @@ component, so changing one changes every app.
 - **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
   padding and 12 above and below, 16 text, no fill. An optional `prefix` ("$") and `suffix` (a count or a spinner) sit inside, in gray. A multiline field is the same box made taller by the app (`containerStyle` with `alignItems: 'stretch'`). A problem is a red outline the app sets. (Setlist and the Mixer's
   pill-shaped fields were compared; the outlined one was chosen.)
+- **Picker trigger** (`SelectTrigger`, after shadcn's Select trigger): the same outlined box as `Input`, but a button that
+  opens a picker (a date, a time, a length, a choice from a list). It shows the chosen value, or a gray `placeholder` when
+  nothing is chosen; `disabled` fades it to 50%.
 - **Toast (one component for both apps):** `Toast`, with `toast()` and `<Toaster />` to call it from anywhere
   (shadcn/ui's Sonner). A 40pt pill, 52pt with a second line; solid, not glass, because it is a message and not a
   control. Tones: default (the menu's grey), success (dark green, a check), warning (dark orange, an exclamation
