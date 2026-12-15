@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -549,6 +549,7 @@ export default function App() {
                   <Item media={<Icon as={Music} size={16} color="#f2f2f2" />} title="Sweet Child O Mine" description="Guns N Roses" actions={<Icon as={ChevronLeft} size={16} color="#a3a3a3" />} onPress={() => {}} />
                   <Item lead="3" title="Friday gig" description="12 songs" onPress={() => {}} />
                   <Item media={<Icon as={Plus} size={16} color="#f2f2f2" />} title="Add an instrument" onPress={() => {}} />
+                  <Item lead="2" stacked title="XLR cable, 5 m" description="Kaca's vocal mic and the bass DI, so they can be set up before the others arrive" checked actions={<Icon as={Check} size={16} color="#f2f2f2" />} onPress={() => {}} />
                 </View>
               </View>
             ),
