@@ -3,6 +3,8 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Small parts**: `Text` and the type scale (`type`), `Separator`, `Badge` and `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`,
+  `Thumbnail`, `Collapsible`; `NamePill` has a `back` option.
 - **SelectTrigger**: the outlined box that opens a picker (date, time, length, list).
 - **Input** (`3f51d1b`): `prefix` ("$") inside the field, and a `ref`.
 - **Button link variant** (`8f7b0e6`): underlined text, as wide as its words.

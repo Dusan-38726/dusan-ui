@@ -113,3 +113,33 @@ export const slider = {
   unavailable: '#1E1E1E',
   outline: { dark: 'rgba(245,245,245,0.1)', light: 'rgba(0,0,0,0.1)' },
 } as const;
+
+// The type scale: every size and weight text is set in. Components and apps use these names, not numbers.
+//   title    a card or screen title             20 bold
+//   heading  a section or step title            18 semibold
+//   body     reading text and field values      16 regular
+//   strong   a row's title                      16 semibold
+//   note     a second line, a description       14 regular
+//   label    a label above a field, a tag       13 semibold
+//   caption  the smallest text                  12 regular
+export const type = {
+  title: { fontSize: 20, fontWeight: '700' },
+  heading: { fontSize: 18, fontWeight: '600' },
+  body: { fontSize: 16, fontWeight: '400' },
+  strong: { fontSize: 16, fontWeight: '600' },
+  note: { fontSize: 14, fontWeight: '400' },
+  label: { fontSize: 13, fontWeight: '600' },
+  caption: { fontSize: 12, fontWeight: '400' },
+} as const;
+
+// Small parts.
+export const parts = {
+  // a checkbox: the box, its corner and its line
+  checkbox: { size: 24, radius: 6, line: 2 },
+  // a badge: its height and the padding around its text
+  badge: { height: 24, padX: 10 },
+  // a thumbnail's corner (artwork, a photo, a poster)
+  thumbnailRadius: 12,
+  // a round icon button, in its usual and small sizes
+  iconButton: { size: 40, small: 36 },
+} as const;

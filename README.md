@@ -69,6 +69,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `NamePill`: the glass name pill with a chevron and an optional second line
 - `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`: the drop-down menu card and its rows
 - `Tabs`: the floating bottom tab bar (tap only; the highlight slides on the UI thread)
+- `Text` (the type scale: title, heading, strong, body, note, label, caption), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `Collapsible`
 - `Card`, `CardTitle`, `CardDescription`: a card (default, muted, outline; `size="sm"` for list items)
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
 - `DrawerHeader`, `DrawerFooter`: the top bar and the foot of a drawer

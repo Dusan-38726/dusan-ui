@@ -70,6 +70,14 @@ component, so changing one changes every app.
 - **Text field** (`Input`, after shadcn's Input): Setlist's outlined field: 1pt `input` line, 8 corner, 12 side
   padding and 12 above and below, 16 text, no fill. An optional `prefix` ("$") and `suffix` (a count or a spinner) sit inside, in gray. A multiline field is the same box made taller by the app (`containerStyle` with `alignItems: 'stretch'`). A problem is a red outline the app sets. (Setlist and the Mixer's
   pill-shaped fields were compared; the outlined one was chosen.)
+- **Type scale** (`Text`, `type` in tokens): title 20 bold, heading 18 semibold, strong 16 semibold (a row's title), body 16,
+  note 14, label 13 semibold, caption 12. Color by `tone`: default, muted (gray) or destructive. New text uses these; the
+  hand-set sizes in the apps move over as each screen is touched.
+- **Small parts** (after shadcn/ui): `Separator` (hairline), `Badge` (24pt pill; secondary, outline, destructive, or an
+  app's own fill) and `StatusDot`, `Checkbox` (24pt, 2pt line, partial state), `IconButton` (solid round button, 40pt, or
+  36; `on` fills it or rings it), `Empty` (gray message and an optional button), `Field` (label 13 semibold above a control,
+  16pt under it), `Thumbnail` (12pt corner), `Collapsible` (slides over 250ms). `NamePill back` is the pill on a screen
+  that goes back.
 - **Picker trigger** (`SelectTrigger`, after shadcn's Select trigger): the same outlined box as `Input`, but a button that
   opens a picker (a date, a time, a length, a choice from a list). It shows the chosen value, or a gray `placeholder` when
   nothing is chosen; `disabled` fades it to 50%.

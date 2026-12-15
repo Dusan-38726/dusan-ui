@@ -1,21 +1,23 @@
 import { StyleSheet, Text } from 'react-native';
-import { ChevronDown } from 'lucide-react-native';
+import { ChevronDown, ChevronLeft } from 'lucide-react-native';
 import { Glass } from './Glass';
 import { Icon } from './Icon';
 import { useTheme } from './theme';
 
 // The name pill at the top left of a screen: a name (16 semibold) in frosted glass, an optional grey
 // `secondary` word after it, and a chevron saying it opens a menu. Wrap it in a Pressable (or the
-// menu's trigger) to make it do something.
-export function NamePill({ name, secondary }: { name: string; secondary?: string }) {
+// menu's trigger) to make it do something. `back` is the pill on a screen that goes back (a gig's page): a
+// left chevron before the name, and the name has less room on the left.
+export function NamePill({ name, secondary, back }: { name: string; secondary?: string; back?: boolean }) {
   const theme = useTheme();
   return (
-    <Glass style={styles.pill} scheme={theme.scheme}>
+    <Glass style={StyleSheet.flatten([styles.pill, back && styles.back]) as object} scheme={theme.scheme}>
+      {back ? <Icon as={ChevronLeft} size={16} color={theme.mutedForeground} /> : null}
       <Text style={[styles.name, { color: theme.foreground }]} numberOfLines={1}>
         {name}
         {secondary ? <Text style={[styles.secondary, { color: theme.mutedForeground }]}>{'  ' + secondary}</Text> : null}
       </Text>
-      <Icon as={ChevronDown} size={16} color={theme.mutedForeground} />
+      {back ? null : <Icon as={ChevronDown} size={16} color={theme.mutedForeground} />}
     </Glass>
   );
 }
@@ -31,6 +33,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderCurve: 'continuous',
   },
+  back: { paddingLeft: 12, paddingRight: 16 },
   name: { flexShrink: 1, fontSize: 16, fontWeight: '600' },
   secondary: { fontSize: 14, fontWeight: '400' },
 });

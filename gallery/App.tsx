@@ -1,13 +1,23 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
+  Badge,
   Button,
   Card,
+  Checkbox,
+  Collapsible,
   CardDescription,
   CardTitle,
   Dialog,
+  Empty,
+  Field,
+  IconButton,
+  Separator,
+  StatusDot,
+  Thumbnail,
+  Text as UIText,
   DialogDescription,
   DialogFooter,
   DialogTitle,
@@ -87,6 +97,76 @@ function TabsDemo({ items, start }: { items: typeof SETLIST_TABS; start: string 
 const roles = Object.keys(setlistToday) as (keyof Theme)[];
 const ICON = size.controlIcon;
 
+
+// The small parts: text, separator, badge, checkbox, round button, empty state, field, thumbnail and collapsible.
+function SmallParts({ t }: { t: Theme }) {
+  const [boxes, setBoxes] = useState<(boolean | 'partial')[]>([true, 'partial', false]);
+  const [vote, setVote] = useState<1 | 3 | null>(3);
+  const [searching, setSearching] = useState(true);
+  const [open, setOpen] = useState(true);
+  const ink = t.foreground;
+  return (
+    <View style={{ gap: 18 }}>
+      <View>
+        <UIText variant="title">Title, 20 bold</UIText>
+        <UIText variant="heading">Heading, 18 semibold</UIText>
+        <UIText variant="strong">Strong, a row's title</UIText>
+        <UIText>Body, 16 regular</UIText>
+        <UIText variant="note" tone="muted">Note, 14 gray</UIText>
+        <UIText variant="label">Label, 13 semibold</UIText>
+        <UIText variant="caption" tone="muted">Caption, 12 gray</UIText>
+      </View>
+      <View>
+        <UIText>Above the line</UIText>
+        <Separator style={{ marginVertical: 10 }} />
+        <View style={{ flexDirection: 'row', height: 24, alignItems: 'center', gap: 12 }}>
+          <UIText>Gigs</UIText>
+          <Separator orientation="vertical" />
+          <UIText>Last</UIText>
+        </View>
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <Badge label="Learned" fill="#1f3d2b" color="#9bd3ae" />
+        <Badge label="Not yet" variant="outline" />
+        <Badge label="Owed" variant="destructive" />
+        <Badge label="Donated" />
+        <StatusDot color="#22a855" />
+        <StatusDot color="#ff453a" />
+      </View>
+      <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+        {boxes.map((b, i) => (
+          <Checkbox key={i} checked={b} label="Pick" onChange={(n) => setBoxes(boxes.map((x, j) => (j === i ? n : x)))} />
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+        <IconButton label="Dislike" size={36} on={vote === 1} onStyle="ring" onPress={() => setVote(1)}><Icon as={ThumbsDown} size={18} color={ink} /></IconButton>
+        <IconButton label="Like" size={36} on={vote === 3} onStyle="ring" onPress={() => setVote(3)}><Icon as={ThumbsUp} size={18} color={ink} /></IconButton>
+        <IconButton label="Search" size={31} on={searching} onPress={() => setSearching(!searching)}>
+          <Icon as={Search} size={17} color={searching ? t.primaryForeground : ink} />
+        </IconButton>
+        <IconButton label="Mute" on={false} onPress={() => {}}><Icon as={VolumeX} size={18} color={ink} /></IconButton>
+        <IconButton label="Muted" on onPress={() => {}}><Icon as={VolumeX} size={18} color={t.primaryForeground} /></IconButton>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+        <Thumbnail size={52} placeholder={<Icon as={Music} size={20} color={t.mutedForeground} />} />
+        <Thumbnail size={52} />
+        <View style={{ width: 160 }}>
+          <Thumbnail aspectRatio={16 / 9} />
+        </View>
+      </View>
+      <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>
+      <Field label="Email" error="That is not an email"><View style={{ height: 40, borderWidth: 1, borderColor: t.destructive, borderRadius: 8 }} /></Field>
+      <Empty title="No songs yet" action={{ label: 'Add a song', onPress: () => {} }} style={{ marginTop: 0 }} />
+      <View>
+        <Button label={open ? 'Hide' : 'Show'} variant="secondary" size="sm" onPress={() => setOpen(!open)} />
+        <Collapsible open={open}>
+          <UIText tone="muted" style={{ paddingTop: 10 }}>This part slides open and shut.</UIText>
+        </Collapsible>
+      </View>
+    </View>
+  );
+}
+
 export default function App() {
   const [f1, setF1] = useState('Gigs');
   const [f3, setF3] = useState('Gigs');
@@ -161,7 +241,8 @@ export default function App() {
             render: () => (
               <View style={{ gap: 14, alignItems: 'flex-start' }}>
                 <NamePill name="MMC test copy" />
-                <NamePill name="Rehearsal for Hideout" />
+                <NamePill name="Rehearsal for Hideout" back />
+                <NamePill name="Friday at the Orbit" back />
               </View>
             ),
           },
@@ -369,6 +450,15 @@ export default function App() {
               </View>
             ),
           },
+        ]}
+      />
+
+      <Section
+        title="Text, separator, badge, checkbox, round button, empty state, field, thumbnail, collapsible"
+        note="The small parts every screen uses. Text is the type scale (title 20, heading 18, strong and body 16, note 14, label 13, caption 12). The round button is solid; the glass one is above. The chosen vote is a ring, the search button and mute are filled."
+        columns={[
+          { label: 'Proposed, on the screen', theme: proposed, surface: '#000', render: () => <SmallParts t={proposed} /> },
+          { label: 'Proposed, on a card', theme: proposed, surface: '#1d1d1d', render: () => <SmallParts t={proposed} /> },
         ]}
       />
 
