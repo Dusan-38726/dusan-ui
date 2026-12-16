@@ -370,7 +370,7 @@ function SmallParts({ t }: { t: Theme }) {
       </View>
       <View style={{ gap: 10 }}>
         <Card>
-          <SelectedField noun="place" title="Venue" description="Search for a place" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
+          <SelectedField noun="place" description="Search for a venue" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
         </Card>
         <Card>
           <SelectedField noun="place" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} />

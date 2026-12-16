@@ -8,7 +8,8 @@ import { useTheme } from './theme';
 //   ItemMedia     an optional picture or icon, as wide as it is
 //   ItemContent   the text: a title (16 semibold) and a description under it (14 gray); either may be left out
 //   ItemActions   an optional action at the right end (an icon button, a chevron, a spinner)
-// The row is at least 52pt high and centers its slots. Give `onPress` to make the whole row a button.
+// The row is as tall as its content (no minimum; the card around it adds the padding) and centers its slots. The
+// title and description wrap, so a long name makes the row taller. Give `onPress` to make the whole row a button.
 export function ItemRow({
   children,
   onPress,
@@ -38,12 +39,12 @@ export function ItemContent({ title, description }: { title?: string; descriptio
   return (
     <View style={styles.content}>
       {title ? (
-        <Text style={[scale.strong, { color: theme.foreground }]} numberOfLines={1}>
+        <Text style={[scale.strong, { color: theme.foreground }]}>
           {title}
         </Text>
       ) : null}
       {description ? (
-        <Text style={[scale.note, { color: theme.mutedForeground }]} numberOfLines={1}>
+        <Text style={[scale.note, { color: theme.mutedForeground }]}>
           {description}
         </Text>
       ) : null}
@@ -56,7 +57,7 @@ export function ItemActions({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: parts.itemRow.gap, minHeight: parts.itemRow.minHeight },
+  row: { flexDirection: 'row', alignItems: 'center', gap: parts.itemRow.gap },
   content: { flex: 1, gap: 2 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });
