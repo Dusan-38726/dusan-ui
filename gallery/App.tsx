@@ -318,6 +318,7 @@ function SmallParts({ t }: { t: Theme }) {
       <View>
         <UIText>Above the line</UIText>
         <Separator style={{ marginVertical: 10 }} />
+        <Separator soft />
         <View style={{ flexDirection: 'row', height: 24, alignItems: 'center', gap: 12 }}>
           <UIText>Gigs</UIText>
           <Separator orientation="vertical" />

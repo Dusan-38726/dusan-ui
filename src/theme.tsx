@@ -31,6 +31,9 @@ export type Theme = {
   // the line between groups in a menu (DropdownMenuSeparator); on the lighter menu card it needs a brighter
   // line than `separator`. Leave it out and `separator` is used.
   menuSeparator?: string;
+  // the faint see-through line along the edge of glass (a header, a tab bar, a sheet title); a `soft` Separator
+  // draws it. Leave it out and `separator` is used.
+  hairline?: string;
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;
