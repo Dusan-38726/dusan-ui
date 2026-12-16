@@ -1,5 +1,6 @@
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+import { parts } from './tokens';
 import { useTheme } from './theme';
 
 // A text field: a 1pt outline with an 8pt corner and 16pt text. Named after shadcn/ui's Input. Takes
@@ -28,8 +29,8 @@ export function Input({
 }
 
 const styles = StyleSheet.create({
-  box: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 8, borderCurve: 'continuous', paddingHorizontal: 12 },
-  text: { flex: 1, fontSize: 16, paddingVertical: 12 },
+  box: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: parts.inputBox.line, borderRadius: parts.inputBox.radius, borderCurve: 'continuous', paddingHorizontal: parts.inputBox.padding },
+  text: { flex: 1, fontSize: 16, paddingVertical: parts.inputBox.padding },
   prefix: { fontSize: 16, marginRight: -6 }, // 4pt between the mark and the text (the gap is 10)
   suffix: { fontSize: 13 },
 });

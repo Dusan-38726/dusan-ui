@@ -155,8 +155,10 @@ export const parts = {
   thumbnailRadius: 12,
   // a round icon button, in its usual and small sizes
   iconButton: { size: 40, small: 36 },
-  // the plain row inside a card or form (ItemRow): the gap between its three slots, the size of the action icon
-  // at its right end, and the outlined box a SelectedField draws around itself in a form (the same outline and
-  // corner as an Input)
-  itemRow: { gap: 12, actionIcon: 24, field: { padding: 12, radius: 8 } },
+  // the plain row inside a card or form (ItemRow): the gap between its three slots and the size of the action
+  // icon at its right end
+  itemRow: { gap: 12, actionIcon: 24 },
+  // the outlined box of a text field (Input) and of an InputContainer: its 1pt outline, its corner, and the
+  // padding between the outline and what is inside
+  inputBox: { line: 1, radius: 8, padding: 12 },
 } as const;

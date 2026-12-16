@@ -33,6 +33,7 @@ export { Thumbnail } from './Thumbnail';
 export { ImageUpload } from './ImageUpload';
 export { ItemRow, ItemMedia, ItemContent, ItemActions } from './ItemRow';
 export { SelectedField } from './SelectedField';
+export { InputContainer } from './InputContainer';
 export { Collapsible } from './Collapsible';
 export { DropdownMenu, useMenuAnchor } from './Dropdown';
 export { placeMenu, type Anchor, type MenuPlacement } from './placeMenu';

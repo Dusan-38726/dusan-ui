@@ -24,6 +24,7 @@ import {
   ItemContent,
   ItemActions,
   SelectedField,
+  InputContainer,
   Text as UIText,
   typeScale,
   DialogDescription,
@@ -353,17 +354,17 @@ function SmallParts({ t }: { t: Theme }) {
         </View>
       </View>
       <View style={{ gap: 10 }}>
-        <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
-        <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        <ImageUpload noun="band photo" aspectRatio={16 / 9} status="Uploading..." busy onPick={() => {}} />
-        <SelectedField noun="venue" description="Search for a venue" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
-        <SelectedField noun="venue" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} />
+        <InputContainer><ImageUpload noun="poster" status="No poster yet" onPick={() => {}} /></InputContainer>
+        <InputContainer><ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} /></InputContainer>
+        <InputContainer><ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} /></InputContainer>
+        <InputContainer><ImageUpload noun="band photo" aspectRatio={16 / 9} status="Uploading..." busy onPick={() => {}} /></InputContainer>
+        <InputContainer onPress={() => {}} accessibilityLabel="Search for a venue"><SelectedField noun="venue" description="Search for a venue" full={false} addIcon={MapPin} onPick={() => {}} /></InputContainer>
+        <InputContainer><SelectedField noun="venue" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} /></InputContainer>
         <Card>
           <Text style={[typeScale.noteStrong, { color: t.mutedForeground, marginBottom: 10, marginTop: 4 }]}>Band photo</Text>
           <Separator />
           <View style={{ paddingVertical: 10 }}>
-            <ImageUpload container="none" noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} status="Band photo added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+            <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} status="Band photo added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
           </View>
           <Separator />
         </Card>

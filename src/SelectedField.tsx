@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, type StyleProp, type ViewStyle } from 'react-native';
 import { CircleX, type LucideProps } from 'lucide-react-native';
 import { Icon } from './Icon';
 import { ItemActions, ItemContent, ItemMedia, ItemRow } from './ItemRow';
@@ -15,8 +15,8 @@ import { useTheme } from './theme';
 //                          a date with a chevron.)
 //   `busy`                 a spinner in place of the icon
 // `media` is anything (a `Thumbnail`, an icon); give `onMediaPress` to make it a button (look at the picture big).
-// In a form or a drawer it sits in its own outlined box, like an Input (`container` "field", the default). Give
-// `container="none"` for a bare row, to put inside a `Card` of its own (a card with a title and divider lines).
+// It is a bare row with no box: put it inside the container it belongs in (an `InputContainer` in a form or a
+// drawer, a `Card` with a title and divider lines on a screen).
 // `onPress` makes the whole row a button (a place field that opens its search drawer). `noun` words the screen
 // reader labels: "Add place", "Remove place".
 export function SelectedField({
@@ -31,7 +31,6 @@ export function SelectedField({
   onPick,
   onClear,
   onPress,
-  container = 'field',
   style,
 }: {
   media?: React.ReactNode;
@@ -45,7 +44,6 @@ export function SelectedField({
   onPick: () => void;
   onClear?: () => void;
   onPress?: () => void;
-  container?: 'field' | 'none';
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
@@ -54,7 +52,7 @@ export function SelectedField({
     <ItemRow
       onPress={onPress}
       accessibilityLabel={onPress ? title ?? description ?? `Choose ${noun}` : undefined}
-      style={[container === 'field' && [styles.field, { borderColor: theme.input }], style]}
+      style={style}
     >
       {media ? (
         <ItemMedia>
@@ -85,7 +83,3 @@ export function SelectedField({
     </ItemRow>
   );
 }
-
-const styles = StyleSheet.create({
-  field: { borderWidth: 1, borderRadius: parts.itemRow.field.radius, borderCurve: 'continuous', padding: parts.itemRow.field.padding },
-});
