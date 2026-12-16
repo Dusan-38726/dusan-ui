@@ -47,7 +47,7 @@ export function Badge({
 
 // A status dot: a small filled circle (a song is ready, something needs a look).
 export function StatusDot({ color, size = 8 }: { color: string; size?: number }) {
-  return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color }} />;
+  return <View style={{ width: size, height: size, borderRadius: size / 2, borderCurve: 'continuous', backgroundColor: color }} />;
 }
 
 const styles = StyleSheet.create({
@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
     height: parts.badge.height,
     paddingHorizontal: parts.badge.padX,
     borderRadius: 999,
+    borderCurve: 'continuous',
     borderWidth: 1,
     alignSelf: 'flex-start',
   },

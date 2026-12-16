@@ -26,13 +26,14 @@ export function Switch({
       onPress={() => onCheckedChange?.(!checked)}
       style={{ opacity: disabled ? 0.5 : 1 }}
     >
-      <View style={[{ width: 51, height: 31, borderRadius: 16, padding: 2, backgroundColor: checked ? theme.switchOn : theme.switchOff }, slide]}>
+      <View style={[{ width: 51, height: 31, borderRadius: 16, borderCurve: 'continuous', padding: 2, backgroundColor: checked ? theme.switchOn : theme.switchOff }, slide]}>
         <View
           style={[
             {
               width: 27,
               height: 27,
               borderRadius: 14,
+              borderCurve: 'continuous',
               backgroundColor: '#FFFFFF',
               transform: [{ translateX: checked ? 20 : 0 }],
               boxShadow: '0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.16), 0 3px 1px rgba(0,0,0,0.1)',

@@ -49,6 +49,6 @@ export function Stepper({
 
 const styles = StyleSheet.create({
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  button: { width: 33, height: 33, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  button: { width: 33, height: 33, borderRadius: 999, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
   value: { fontSize: 16, fontWeight: '700', width: 28, textAlign: 'center' },
 });

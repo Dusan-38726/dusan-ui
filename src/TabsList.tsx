@@ -109,7 +109,7 @@ export function TabsList({
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 },
   row: { flexDirection: 'row' },
-  pill: { position: 'absolute', top: 0, borderRadius: 999 },
+  pill: { position: 'absolute', top: 0, borderRadius: 999, borderCurve: 'continuous' },
   segment: { paddingVertical: 8, paddingHorizontal: 14, alignItems: 'center' },
   label: { fontWeight: '600', fontSize: 14 },
 });
