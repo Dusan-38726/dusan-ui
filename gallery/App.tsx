@@ -25,6 +25,7 @@ import {
   ItemActions,
   SelectedField,
   Text as UIText,
+  typeScale,
   DialogDescription,
   DialogFooter,
   DialogTitle,
@@ -352,31 +353,19 @@ function SmallParts({ t }: { t: Theme }) {
         </View>
       </View>
       <View style={{ gap: 10 }}>
+        <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
+        <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+        <ImageUpload noun="band photo" aspectRatio={16 / 9} status="Uploading..." busy onPick={() => {}} />
+        <SelectedField noun="venue" description="Search for a venue" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
+        <SelectedField noun="venue" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} />
         <Card>
-          <ImageUpload noun="poster" status="No poster yet" onPick={() => {}} />
-        </Card>
-        <Card>
-          <ImageUpload noun="poster" uri={SAMPLE_TALL} status="Poster added (a tall one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        </Card>
-        <Card>
-          <ImageUpload noun="poster" uri={SAMPLE_SQUARE} status="Poster added (a square one)" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        </Card>
-        <Card>
-          <ImageUpload noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} title="Band photo" status="Band photo added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
-        </Card>
-        <Card>
-          <ImageUpload noun="band photo" aspectRatio={16 / 9} title="Band photo" status="Uploading..." busy onPick={() => {}} />
-        </Card>
-      </View>
-      <View style={{ gap: 10 }}>
-        <Card>
-          <SelectedField noun="place" description="Search for a venue" full={false} addIcon={MapPin} onPick={() => {}} onPress={() => {}} />
-        </Card>
-        <Card>
-          <SelectedField noun="place" title="The Blue Room" description="12 Main St, Springfield" full addIcon={MapPin} onPick={() => {}} onClear={() => {}} />
-        </Card>
-        <Card>
-          <SelectedField noun="date" title="Date" description="Sat 12 Dec 2026" full addIcon={ChevronDown} onPick={() => {}} onPress={() => {}} />
+          <Text style={[typeScale.noteStrong, { color: t.mutedForeground, marginBottom: 10, marginTop: 4 }]}>Band photo</Text>
+          <Separator />
+          <View style={{ paddingVertical: 10 }}>
+            <ImageUpload container="none" noun="band photo" uri={SAMPLE_WIDE} aspectRatio={16 / 9} status="Band photo added" onPick={() => {}} onRemove={() => {}} onView={() => {}} />
+          </View>
+          <Separator />
         </Card>
         <Card>
           <ItemRow>

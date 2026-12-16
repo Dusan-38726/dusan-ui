@@ -7,8 +7,9 @@ import { SelectedField } from './SelectedField';
 import { useTheme } from './theme';
 
 // One picture the person can add, view and take away (a gig's poster, a band's photo): a `SelectedField` with
-// a thumbnail in the media slot, to put inside whatever card, drawer or form it belongs in. It has no card of
-// its own. It only draws and reports taps: opening the photo library, cropping and uploading are the app's job.
+// a thumbnail in the media slot. In a form or a drawer it sits in its own outlined box like an Input; give
+// `container="none"` for a bare row to put inside a `Card` of your own (a card with a title and divider lines).
+// It only draws and reports taps: opening the photo library, cropping and uploading are the app's job.
 //   thumbnail   a fixed 52pt high, at the left, in the picture's own shape (read from the picture; never cut, but
 //               kept between 2:5 and 3:1 so a very tall or wide one cannot crowd the text). `aspectRatio` is
 //               the shape of the empty box and of a picture still loading (1 for a square, 16 / 9 for a band
@@ -28,6 +29,7 @@ export function ImageUpload({
   onPick,
   onRemove,
   onView,
+  container,
   style,
 }: {
   uri?: string | null;
@@ -39,6 +41,7 @@ export function ImageUpload({
   onPick: () => void;
   onRemove?: () => void;
   onView?: () => void;
+  container?: 'field' | 'none';
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
@@ -62,6 +65,7 @@ export function ImageUpload({
       noun={noun}
       onPick={onPick}
       onClear={onRemove}
+      container={container}
       style={style}
     />
   );
