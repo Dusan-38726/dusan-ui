@@ -11,18 +11,26 @@ export function InputContainer({
   children,
   onPress,
   accessibilityLabel,
+  disabled,
   style,
 }: {
   children: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const theme = useTheme();
   const box = [styles.box, { borderColor: theme.input }, style];
   if (!onPress) return <View style={box}>{children}</View>;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={({ pressed }) => [box, pressed && styles.pressed]}>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => [box, disabled && styles.disabled, pressed && !disabled && styles.pressed]}
+    >
       {children}
     </Pressable>
   );
@@ -31,4 +39,5 @@ export function InputContainer({
 const styles = StyleSheet.create({
   box: { borderWidth: parts.inputBox.line, borderRadius: parts.inputBox.radius, borderCurve: 'continuous', padding: parts.inputBox.padding },
   pressed: { opacity: 0.7 },
+  disabled: { opacity: 0.5 },
 });

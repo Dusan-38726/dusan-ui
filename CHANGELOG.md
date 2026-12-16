@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **SelectTrigger** is now an `InputContainer` that is a button, so the box is drawn in one place (a tap now dims it slightly, like any button box). Its props are unchanged.
 - **InputContainer**: a card that looks like a text field (the same 1pt outline, 8pt corner and 12pt padding as an `Input`, no fill), to put anything in: a `SelectedField`, an `ImageUpload`, text. `onPress` makes the whole box a button. `Input` and `InputContainer` share the `parts.inputBox` tokens so they cannot drift. `SelectedField` and `ImageUpload` are bare rows again, with no box of their own.
 - **ItemRow, ItemMedia, ItemContent, ItemActions, SelectedField**: the plain row for inside a card, drawer or form (optional media, text, one action; as tall as its content, and the text wraps), and a field built on it for one chosen thing: empty shows the add icon you pass (camera, map pin), full shows an X that removes it, a spinner while busy. `ImageUpload` is now a `SelectedField` with a thumbnail; its props are unchanged.
 - **ImageUpload**: one picture to add, view and remove (a gig poster, a band photo), as a row with no card of its own, to go inside any `Card`, drawer or form: a 52pt-high thumbnail at the left in the picture's own shape (read from the picture), an optional title and a status line, and a camera, X or spinner on the right. Draws and reports taps; the app picks and uploads.
