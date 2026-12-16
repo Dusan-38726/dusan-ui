@@ -34,6 +34,8 @@ export type Theme = {
   // the faint see-through line along the edge of glass (a header, a tab bar, a sheet title); a `soft` Separator
   // draws it. Leave it out and `separator` is used.
   hairline?: string;
+  // a solid green: a swipe button that confirms something. Leave it out and #22a855 is used.
+  success?: string;
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;

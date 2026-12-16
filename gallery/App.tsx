@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
 import { StyleSheet, Text, View } from 'react-native';
-import { Check, MapPin, ChevronDown, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -25,6 +25,7 @@ import {
   ItemActions,
   SelectedField,
   InputContainer,
+  SwipeButton,
   Text as UIText,
   typeScale,
   DialogDescription,
@@ -299,6 +300,8 @@ function SmallParts({ t }: { t: Theme }) {
   const [vote, setVote] = useState<1 | 3 | null>(3);
   const [searching, setSearching] = useState(true);
   const [open, setOpen] = useState(true);
+  const swipeFull = useSharedValue(1);
+  const swipeHalf = useSharedValue(0.4);
   const ink = t.foreground;
   return (
     <View style={{ gap: 18 }}>
@@ -376,6 +379,13 @@ function SmallParts({ t }: { t: Theme }) {
             <ItemActions><Icon as={ChevronDown} size={24} color={t.mutedForeground} /></ItemActions>
           </ItemRow>
         </Card>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 12, alignItems: 'stretch', height: 64 }}>
+        <SwipeButton progress={swipeFull} icon={X} label="Delete" onPress={() => {}} />
+        <SwipeButton progress={swipeFull} icon={X} disabled label="Delete" onPress={() => {}} />
+        <SwipeButton progress={swipeFull} icon={Check} tone="success" label="Mark ready" onPress={() => {}} />
+        <SwipeButton progress={swipeFull} icon={Undo2} tone="neutral" label="Undo ready" onPress={() => {}} />
+        <SwipeButton progress={swipeHalf} icon={X} size={44} label="Delete" onPress={() => {}} />
       </View>
       <Field label="Name" hint="Shown to the band"><View style={{ height: 40, borderWidth: 1, borderColor: t.input, borderRadius: 8 }} /></Field>
       <Field label="Email" error="That is not an email"><View style={{ height: 40, borderWidth: 1, borderColor: t.destructive, borderRadius: 8 }} /></Field>

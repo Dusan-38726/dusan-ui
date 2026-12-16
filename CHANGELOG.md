@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **SwipeButton**: the solid rounded tile (64pt wide, 20pt corner, one white Lucide icon) a row reveals as you slide it: red to delete, green to confirm, gray when an action is already done or not allowed. Fades in with the swipe's `progress`; `size` makes it square on a short row. New optional `success` theme role (a solid green).
 - **Separator `soft`**: the fainter see-through line for the edge of glass (a header, a tab bar, a sheet title) and between sections of a screen, from a new optional `hairline` theme role (falls back to `separator`).
 - **SelectTrigger** is now an `InputContainer` that is a button, so the box is drawn in one place (a tap now dims it slightly, like any button box). Its props are unchanged.
 - **InputContainer**: a card that looks like a text field (the same 1pt outline, 8pt corner and 12pt padding as an `Input`, no fill), to put anything in: a `SelectedField`, an `ImageUpload`, text. `onPress` makes the whole box a button. `Input` and `InputContainer` share the `parts.inputBox` tokens so they cannot drift. `SelectedField` and `ImageUpload` are bare rows again, with no box of their own.

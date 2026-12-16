@@ -161,4 +161,6 @@ export const parts = {
   // the outlined box of a text field (Input) and of an InputContainer: its 1pt outline, its corner, and the
   // padding between the outline and what is inside
   inputBox: { line: 1, radius: 8, padding: 12 },
+  // a swipe button (the tile a row reveals as it slides): its width, corner, the gap between it and the row, and its icon
+  swipeButton: { width: 64, radius: 20, gap: 8, icon: 24 },
 } as const;

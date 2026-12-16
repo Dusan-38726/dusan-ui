@@ -70,7 +70,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`: the drop-down menu card and its rows
 - `DropdownMenu`, `useMenuAnchor`, `placeMenu`: open a menu under its trigger (modal, or inline in a drawer), flip above when there is no room
 - `Tabs`: the floating bottom tab bar (tap only; the highlight slides on the UI thread)
-- `Text` (the type scale: display, title, heading, navTitle, strong, body, note, noteStrong, small, label, caption; import `typeScale` to put a step in a style), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `ItemRow` (with `ItemMedia`, `ItemContent`, `ItemActions`), `SelectedField`, `InputContainer`, `ImageUpload`, `Collapsible`
+- `Text` (the type scale: display, title, heading, navTitle, strong, body, note, noteStrong, small, label, caption; import `typeScale` to put a step in a style), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `ItemRow` (with `ItemMedia`, `ItemContent`, `ItemActions`), `SelectedField`, `InputContainer`, `SwipeButton`, `ImageUpload`, `Collapsible`
 - `Card`, `CardTitle`, `CardDescription`: a card (default, muted, outline; `size="sm"` for list items)
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
 - `SectionHeading`: the centered gray heading above a group, with fading lines and an optional fold chevron

@@ -91,6 +91,7 @@ export const why: Record<Exclude<keyof Theme, never>, string> = {
   border: 'Already the same. Keep.',
   accent: 'Already the same. Keep.',
   separator: 'The hairline between rows inside a card. Each app gives its own grey.',
+  success: 'A solid green: a swipe button that confirms something. Optional.',
   hairline: 'The faint see-through line along the edge of glass (a header, a tab bar, a sheet title). Optional.',
   menuSeparator: 'The line between groups in a menu: brighter than a card divider, because the menu card is lighter. Optional.',
   input: "Setlist's outline around a text field.",
