@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Lightbox, FullScreenDialog (+ Header, Footer), CodeDisplay**: the last whole-screen and display parts that lived only in Setlist. `Lightbox` is a photo or QR code full screen over near-black with a tap-to-close X; `FullScreenDialog` is a dialog that fills the screen and slides up (header with title and X or your own left/right, footer under a soft line); `CodeDisplay` is an invite-style code in monospace 22pt with actions beside it. Both full-screen pieces take `presentation="inline"` like `Dialog`, and the app's safe-area insets. New tokens `lightbox`, `fullScreenDialog` and `parts.codeDisplay`.
 - **SwipeButton**: the solid rounded tile (64pt wide, 20pt corner, one white Lucide icon) a row reveals as you slide it: red to delete, green to confirm, gray when an action is already done or not allowed. Fades in with the swipe's `progress`; `size` makes it square on a short row. New optional `success` theme role (a solid green).
 - **Separator `soft`**: the fainter see-through line for the edge of glass (a header, a tab bar, a sheet title) and between sections of a screen, from a new optional `hairline` theme role (falls back to `separator`).
 - **SelectTrigger** is now an `InputContainer` that is a button, so the box is drawn in one place (a tap now dims it slightly, like any button box). Its props are unchanged.

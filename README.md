@@ -72,6 +72,9 @@ has a token. If an app needs something that is not here, add it here first.
 - `Tabs`: the floating bottom tab bar (tap only; the highlight slides on the UI thread)
 - `Text` (the type scale: display, title, heading, navTitle, strong, body, note, noteStrong, small, label, caption; import `typeScale` to put a step in a style), `Separator`, `Badge`, `StatusDot`, `Checkbox`, `IconButton`, `Empty`, `Field`, `Thumbnail`, `ItemRow` (with `ItemMedia`, `ItemContent`, `ItemActions`), `SelectedField`, `InputContainer`, `SwipeButton`, `ImageUpload`, `Collapsible`
 - `Card`, `CardTitle`, `CardDescription`: a card (default, muted, outline; `size="sm"` for list items)
+- `Lightbox`: one thing (a photo, a QR code) full screen over near-black; a tap or the X closes it, and its content gets the biggest box that fits
+- `FullScreenDialog`, `FullScreenDialogHeader`, `FullScreenDialogFooter`: a dialog that fills the screen and slides up, for work too big for a drawer
+- `CodeDisplay`: a short code (an invite code) shown large and spaced, with actions beside it
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
 - `SectionHeading`: the centered gray heading above a group, with fading lines and an optional fold chevron
 - `TabsList`: text tabs for the top of a screen, a pill that follows a pager's position

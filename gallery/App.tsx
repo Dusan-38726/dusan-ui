@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
-import { StyleSheet, Text, View } from 'react-native';
-import { Check, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { Check, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -19,6 +19,11 @@ import {
   StatusDot,
   Thumbnail,
   ImageUpload,
+  Lightbox,
+  FullScreenDialog,
+  FullScreenDialogHeader,
+  FullScreenDialogFooter,
+  CodeDisplay,
   ItemRow,
   ItemMedia,
   ItemContent,
@@ -709,6 +714,73 @@ export default function App() {
                     { label: 'Delete my account', variant: 'destructive', onPress: () => {} },
                   ]}
                 />
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Lightbox and full-screen dialog"
+        note="Two things that fill the whole screen. A lightbox is one thing (a photo, a QR code) over near-black; a tap anywhere, or the X, closes it, and it hands its content the biggest box that fits. A full-screen dialog is a dialog that slides up over the screen, for work too big for a drawer: a header (title and close, or your own left and right), a middle that takes the room that is left, and a footer under a faint line. Both are drawn here inline, over the box they are in."
+        columns={[
+          {
+            label: 'Lightbox',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 360, position: 'relative' }}>
+                <Lightbox presentation="inline" visible onClose={() => {}}>
+                  {({ width, height }) => <Image source={{ uri: SAMPLE_WIDE }} style={{ width, height }} resizeMode="contain" />}
+                </Lightbox>
+              </View>
+            ),
+          },
+          {
+            label: 'Full-screen dialog',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ height: 360, position: 'relative' }}>
+                <FullScreenDialog presentation="inline" visible onClose={() => {}}>
+                  <FullScreenDialogHeader title="Edit email" onClose={() => {}} />
+                  <Separator soft />
+                  <View style={{ flex: 1, padding: 16 }}>
+                    <UIText variant="note" tone="muted">The middle takes the room that is left.</UIText>
+                  </View>
+                  <FullScreenDialogFooter>
+                    <View style={{ flexDirection: 'row', gap: 10 }}>
+                      <Button label="Send me a test" variant="secondary" />
+                      <Button label="Send to subscribers" full />
+                    </View>
+                  </FullScreenDialogFooter>
+                </FullScreenDialog>
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Code display"
+        note="A short code shown large and spaced out so it can be read aloud or typed: an invite code, a join code, a pairing code. Monospace 22pt with 4pt between letters; six dashes stand in while there is none. Actions (copy, new code) sit beside it."
+        columns={[
+          {
+            label: 'Proposed theme',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ gap: 14 }}>
+                <CodeDisplay
+                  code="K7M2QX"
+                  actions={
+                    <>
+                      <IconButton label="Copy the code" onPress={() => {}}><Icon as={Copy} size={20} /></IconButton>
+                      <IconButton label="Make a new code" onPress={() => {}}><Icon as={RefreshCw} size={20} /></IconButton>
+                    </>
+                  }
+                />
+                <CodeDisplay code={null} />
               </View>
             ),
           },

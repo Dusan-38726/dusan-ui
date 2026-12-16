@@ -10,6 +10,9 @@ export { DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from './
 export { NamePill } from './NamePill';
 export { Tabs, type TabsItem } from './Tabs';
 export { Card, CardTitle, CardDescription } from './Card';
+export { Lightbox } from './Lightbox';
+export { FullScreenDialog, FullScreenDialogHeader, FullScreenDialogFooter } from './FullScreenDialog';
+export { CodeDisplay } from './CodeDisplay';
 export { Dialog, DialogTitle, DialogDescription, DialogFooter, AlertDialog, type AlertChoice } from './Dialog';
 export { Drawer, DrawerHeader, DrawerFooter, DrawerScroll, DrawerList, useDrawer } from './Drawer';
 export type { DrawerHandle, DrawerSize } from './Drawer';

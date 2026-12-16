@@ -54,6 +54,14 @@ component, so changing one changes every app.
   `#1B1B1B` is gone. (shadcn has no `surface`; it uses `background` for drawers.)
 - **Glass is for controls, solid is for surfaces.** Things that float over content as controls (round
   buttons, name pill, tab bar) are glass. Things that hold content (dialog, drawer, card, menu) are solid.
+- **Lightbox** (`Lightbox`): one thing full screen over near-black (92%): a photo, a QR code. A tap anywhere or the
+  X closes it. Its content is a function that gets the biggest box that fits (480pt wide at most, 24pt from every
+  edge). shadcn has no counterpart. The app passes its safe-area insets.
+- **Full-screen dialog** (`FullScreenDialog`, `FullScreenDialogHeader`, `FullScreenDialogFooter`): a dialog that fills the
+  screen and slides up, in the card color, above the keyboard. Header: title and X (or your own `left`/`right`). Footer: a
+  faint `Separator soft` above 16pt of padding. For work too big for a drawer.
+- **Code display** (`CodeDisplay`): a short code (invite, join, pairing) in monospace 22pt with 4pt between letters; six dashes
+  while there is none; `actions` beside it with a 12pt gap.
 - **Dialog** (`Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`): `card` fill,
   corner 24, padding 20, up to 420 wide and 20 in from the screen edges, title 18 semibold, description
   14 muted with line height 20, buttons 48pt and 12 apart with 20 above them. Two short choices sit in a

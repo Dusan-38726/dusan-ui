@@ -54,6 +54,21 @@ export const card = {
 // Dialogs and drawers share one dimming behind them, so they feel like one family.
 export const scrim = 0.6;
 
+// A lightbox: one thing (a photo, a QR code) full screen over a near-black background.
+export const lightbox = {
+  scrim: 0.92,
+  // the most it grows on a wide screen, and the space it keeps from every edge
+  maxWidth: 480,
+  margin: 24,
+  // the close mark: its size, and its distance from the top (below the inset) and the right
+  closeSize: 30,
+  closeTop: 12,
+  closeRight: 16,
+} as const;
+
+// A full-screen dialog: its header's padding and the footer's.
+export const fullScreenDialog = { headerPadX: 16, headerPadY: 12, footerPad: 16, closeSize: 28 } as const;
+
 // A dialog: a card-colored surface that floats in the middle of the screen over the dimmed one.
 export const dialog = {
   radius: 24,
@@ -151,6 +166,8 @@ export const parts = {
   checkbox: { size: 24, radius: 6, line: 2 },
   // a badge: its height and the padding around its text
   badge: { height: 24, padX: 10 },
+  // a code shown large (an invite code): its size and the space between its letters
+  codeDisplay: { fontSize: 22, letterSpacing: 4, gap: 12 },
   // a thumbnail's corner (artwork, a photo, a poster)
   thumbnailRadius: 12,
   // a round icon button, in its usual and small sizes
