@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Checkbox `shape="round"`**: a circle instead of the rounded square (the corner is half the 24pt size), for lists whose rows are full pills. The default is still the square, so nothing existing changes.
 - **Continuous corners everywhere**: `Switch` (track and knob), `Badge` and `StatusDot`, the `TabsList` highlight and the `Stepper` buttons now use `borderCurve: 'continuous'` like every other rounded shape, so no shape in the package has a plain circular corner.
 - **Lightbox, FullScreenDialog (+ Header, Footer), CodeDisplay**: the last whole-screen and display parts that lived only in Setlist. `Lightbox` is a photo or QR code full screen over near-black with a tap-to-close X; `FullScreenDialog` is a dialog that fills the screen and slides up (header with title and X or your own left/right, footer under a soft line); `CodeDisplay` is an invite-style code in monospace 22pt with actions beside it. Both full-screen pieces take `presentation="inline"` like `Dialog`, and the app's safe-area insets. New tokens `lightbox`, `fullScreenDialog` and `parts.codeDisplay`.
 - **SwipeButton**: the solid rounded tile (64pt wide, 20pt corner, one white Lucide icon) a row reveals as you slide it: red to delete, green to confirm, gray when an action is already done or not allowed. Fades in with the swipe's `progress`; `size` makes it square on a short row. New optional `success` theme role (a solid green).

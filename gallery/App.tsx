@@ -345,6 +345,9 @@ function SmallParts({ t }: { t: Theme }) {
         {boxes.map((b, i) => (
           <Checkbox key={i} checked={b} label="Pick" onChange={(n) => setBoxes(boxes.map((x, j) => (j === i ? n : x)))} />
         ))}
+        {boxes.map((b, i) => (
+          <Checkbox key={`round${i}`} shape="round" checked={b} label="Pick" onChange={(n) => setBoxes(boxes.map((x, j) => (j === i ? n : x)))} />
+        ))}
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
         <IconButton label="Dislike" size={36} on={vote === 1} onStyle="ring" onPress={() => setVote(1)}><Icon as={ThumbsDown} size={18} color={ink} /></IconButton>
