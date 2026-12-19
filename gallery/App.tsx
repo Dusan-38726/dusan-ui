@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { Check, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, Cloud, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -484,6 +484,8 @@ export default function App() {
                 <NamePill name="MMC test copy" />
                 <NamePill name="Rehearsal for Hideout" back />
                 <NamePill name="Friday at the Orbit" back />
+                <NamePill name="Lists" trailing={<Icon as={Cloud} size={16} color={setlistToday.foreground} />} />
+                <NamePill name="Groceries" back trailing={<Icon as={Lock} size={16} color={setlistToday.foreground} />} />
               </View>
             ),
           },

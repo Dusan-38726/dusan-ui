@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { ChevronDown, ChevronLeft } from 'lucide-react-native';
 import { Glass } from './Glass';
@@ -7,8 +8,10 @@ import { useTheme } from './theme';
 // The name pill at the top left of a screen: a name (16 semibold) in frosted glass, an optional grey
 // `secondary` word after it, and a chevron saying it opens a menu. Wrap it in a Pressable (or the
 // menu's trigger) to make it do something. `back` is the pill on a screen that goes back (a gig's page): a
-// left chevron before the name, and the name has less room on the left.
-export function NamePill({ name, secondary, back }: { name: string; secondary?: string; back?: boolean }) {
+// left chevron before the name, and the name has less room on the left. `trailing` is whatever goes at the end
+// instead of the default chevron (a status icon, a padlock); pass `null` for nothing. On a `back` pill, which
+// has no end chevron, it is simply added after the name.
+export function NamePill({ name, secondary, back, trailing }: { name: string; secondary?: string; back?: boolean; trailing?: ReactNode }) {
   const theme = useTheme();
   return (
     <Glass style={StyleSheet.flatten([styles.pill, back && styles.back]) as object} scheme={theme.scheme}>
@@ -17,7 +20,7 @@ export function NamePill({ name, secondary, back }: { name: string; secondary?: 
         {name}
         {secondary ? <Text style={[styles.secondary, { color: theme.mutedForeground }]}>{'  ' + secondary}</Text> : null}
       </Text>
-      {back ? null : <Icon as={ChevronDown} size={16} color={theme.mutedForeground} />}
+      {trailing !== undefined ? trailing : back ? null : <Icon as={ChevronDown} size={16} color={theme.mutedForeground} />}
     </Glass>
   );
 }

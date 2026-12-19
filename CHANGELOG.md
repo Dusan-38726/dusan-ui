@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **NamePill `trailing`**: an optional element at the end of the pill in place of the default chevron (a status icon, a padlock); `null` for nothing. On a `back` pill it is added after the name. Nothing existing changes.
 - **SectionHeading `style`**: an optional style for the heading's row, so a screen can set the space above and below it (the default is still 4pt above and 16pt below). Nothing existing changes.
 - **Switch off track on a phone**: Apple's switch now gets the theme's `switchOff` track (and `ios_backgroundColor`) as well as `switchOn`. Before, only the on color was set, so the off track was whatever the phone's light or dark mode drew, which could look the same as the on track. The web switch is unchanged.
 - **Checkbox `shape="round"`**: a circle instead of the rounded square (the corner is half the 24pt size), for lists whose rows are full pills. The default is still the square, so nothing existing changes.
