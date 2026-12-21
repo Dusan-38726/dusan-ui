@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **ItemContent `descriptionLines`**: an optional number of lines to cut the description to, with an ellipsis, for a description that can be long (a note) on a row that should stay short. Without it the description wraps as before, so nothing existing changes.
 - **NamePill `trailing`**: an optional element at the end of the pill in place of the default chevron (a status icon, a padlock); `null` for nothing. On a `back` pill it is added after the name. Nothing existing changes.
 - **SectionHeading `style`**: an optional style for the heading's row, so a screen can set the space above and below it (the default is still 4pt above and 16pt below). Nothing existing changes.
 - **Switch off track on a phone**: Apple's switch now gets the theme's `switchOff` track (and `ios_backgroundColor`) as well as `switchOn`. Before, only the on color was set, so the off track was whatever the phone's light or dark mode drew, which could look the same as the on track. The web switch is unchanged.
