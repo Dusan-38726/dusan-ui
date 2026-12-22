@@ -247,7 +247,7 @@ export function DrawerHeader({
   return wrap ? wrap(bar) : bar;
 }
 
-// The main button of a drawer, held `drawer.edge` from its foot and sides.
+// The main button of a drawer, held `drawer.edge` from its sides and `drawer.footerBottom` from its foot.
 export function DrawerFooter({ children }: { children: ReactNode }) {
   return (
     <View style={styles.footer} pointerEvents="box-none">
@@ -310,11 +310,11 @@ const styles = StyleSheet.create({
   scrollFit: { flexGrow: 0 },
   bar: { position: 'absolute', top: 0, left: 0, right: 0, height: tokens.barHeight, zIndex: 10, userSelect: 'none' },
   fade: { position: 'absolute', top: 0, left: 0, right: 0, height: tokens.barHeight + tokens.edge },
-  handle: { height: 16, paddingTop: 8, alignItems: 'center' },
+  handle: { height: 16, paddingTop: 9, alignItems: 'center' },
   grabber: { width: tokens.grabber.width, height: tokens.grabber.height, borderRadius: tokens.grabber.height / 2 },
-  // The title is centered on the same line as the round button: 16 under the handle, 40 tall.
-  title: { position: 'absolute', top: 20, left: 0, right: 0, height: sizes.control, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 + sizes.control + 8 },
+  // The title is centered on the same line as the round button: `drawer.edge` from the top, 40 tall.
+  title: { position: 'absolute', top: tokens.edge, left: 0, right: 0, height: sizes.control, alignItems: 'center', justifyContent: 'center', paddingHorizontal: tokens.edge + sizes.control + 8 },
   titleText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
-  close: { position: 'absolute', top: 20, right: 16 },
-  footer: { position: 'absolute', left: tokens.edge, right: tokens.edge, bottom: tokens.edge },
+  close: { position: 'absolute', top: tokens.edge, right: tokens.edge },
+  footer: { position: 'absolute', left: tokens.edge, right: tokens.edge, bottom: tokens.footerBottom },
 });

@@ -3,6 +3,7 @@
 The package is installed by commit, not by version number, so each entry names the change and the first
 commit that has it. Newest first.
 
+- **Drawer spacing (a visible change to every drawer)**: the round X is 16 from the top and the right (was 20 and 16), with 16 of room under it before the content (the top bar is 72pt, was 64); the sides of the content and of the main button are 16 (`drawer.edge`, was 24); the grab handle is 2pt thick (was 4). The main button is still 24 from the foot, now its own token `drawer.footerBottom`. An app that pins an earlier commit is not affected until it updates, and then its drawers get tighter sides and a taller bar.
 - **ItemContent `descriptionLines`**: an optional number of lines to cut the description to, with an ellipsis, for a description that can be long (a note) on a row that should stay short. Without it the description wraps as before, so nothing existing changes.
 - **NamePill `trailing`**: an optional element at the end of the pill in place of the default chevron (a status icon, a padlock); `null` for nothing. On a `back` pill it is added after the name. Nothing existing changes.
 - **SectionHeading `style`**: an optional style for the heading's row, so a screen can set the space above and below it (the default is still 4pt above and 16pt below). Nothing existing changes.
