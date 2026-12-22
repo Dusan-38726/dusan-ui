@@ -12,7 +12,8 @@ Claude, who works on them.
    code in this package.
 5. **Dark first.** Dark mode is designed first; light mode follows once dark is agreed.
 6. **Icons.** Thin-line Lucide icons only, drawn through `Icon` so the line weight is the same
-   everywhere. Filled icons are the exception (a heart, a play button) and use `filled`.
+   everywhere. The few the set lacks (`ListLines`, in `src/icons.ts`) are drawn with Lucide's own `createLucideIcon`, so they
+   take the same props. Filled icons are the exception (a heart, a play button) and use `filled`.
 7. **Moving code is not changing design.** When a component moves into the package, the app must look
    the same afterwards. A visual change is its own commit with its own version.
 8. **Peer dependencies.** New native libraries need a new app build, so adding one is a deliberate choice.

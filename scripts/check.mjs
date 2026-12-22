@@ -23,7 +23,7 @@ const exported = [...index.matchAll(/export \{([^}]*)\}/g)]
   .map((n) => n.trim().split(/\s+as\s+/).pop())
   .filter((n) => /^[A-Z][A-Za-z]*$/.test(n) && !n.startsWith('type '));
 // Things that are not drawn on their own: the theme type, and parts drawn through their parent.
-const skip = new Set(['Theme', 'ToastProps', 'ToastOptions', 'TabsItem', 'ToggleOption', 'SliderLevel', 'AlertChoice', 'ThemeProvider', 'Toaster', 'GLASS_CIRCLE', 'Glass', 'FilterPillText', 'FilterPillLabel', 'Text']);
+const skip = new Set(['ListLines', 'Theme', 'ToastProps', 'ToastOptions', 'TabsItem', 'ToggleOption', 'SliderLevel', 'AlertChoice', 'ThemeProvider', 'Toaster', 'GLASS_CIRCLE', 'Glass', 'FilterPillText', 'FilterPillLabel', 'Text']);
 const missing = exported.filter((n) => !skip.has(n) && !new RegExp(`<${n}[\\s>/]`).test(gallery));
 if (missing.length) {
   console.error(`Not drawn in the gallery: ${missing.join(', ')}`);

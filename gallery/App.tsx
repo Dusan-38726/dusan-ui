@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { Check, Cloud, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, Cloud, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon, ListPlus } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -46,6 +46,7 @@ import {
   GlassButton,
   GlassPill,
   Icon,
+  ListLines,
   Input,
   SelectTrigger,
   DropdownMenu,
@@ -472,6 +473,22 @@ export default function App() {
         (dark mode); Proposed uses the values I would pick, with the reason for each at the end. Where two columns look the same,
         it is one component.
       </Text>
+
+      <Section
+        title="List icon (ListLines)"
+        note="Lucide has no list icon that is ListPlus without the plus, so the package draws one (src/icons.ts) with Lucide's own createLucideIcon. It goes through Icon like any Lucide icon."
+        columns={[{
+          label: 'ListPlus, then ListLines, at 24pt and 18pt',
+          theme: proposed,
+          render: () => (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+              <Icon as={ListPlus} size={24} color="#fff" />
+              <Icon as={ListLines} size={24} color="#fff" />
+              <Icon as={ListLines} size={18} color="#fff" />
+            </View>
+          ),
+        }]}
+      />
 
       <Section
         title="Round glass button"
