@@ -392,6 +392,11 @@ function SmallParts({ t }: { t: Theme }) {
             <ItemContent title="Short row" description="A long description is cut to one line with an ellipsis instead of wrapping to the end of the row" descriptionLines={1} />
           </ItemRow>
         </Card>
+        <Card>
+          <ItemRow>
+            <ItemContent title="Regular title" titleWeight="regular" />
+          </ItemRow>
+        </Card>
       </View>
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'stretch', height: 64 }}>
         <SwipeButton progress={swipeFull} icon={X} label="Delete" onPress={() => {}} />
