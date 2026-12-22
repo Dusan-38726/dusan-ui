@@ -34,17 +34,32 @@ export function ItemMedia({ children, style }: { children: ReactNode; style?: St
   return <View style={style}>{children}</View>;
 }
 
-export function ItemContent({ title, description }: { title?: string; description?: string }) {
+/**
+ * The text of a row: a title and a description under it. The description wraps by default; give `descriptionLines`
+ * to cut it to that many lines with an ellipsis (a note that can be long, on a row that should stay short). The title
+ * is semibold; give `titleWeight="regular"` for a row that should read as plain text, like the lists on a home screen.
+ */
+export function ItemContent({
+  title,
+  description,
+  descriptionLines,
+  titleWeight = 'strong',
+}: {
+  title?: string;
+  description?: string;
+  descriptionLines?: number;
+  titleWeight?: 'strong' | 'regular';
+}) {
   const theme = useTheme();
   return (
     <View style={styles.content}>
       {title ? (
-        <Text style={[scale.strong, { color: theme.foreground }]}>
+        <Text style={[titleWeight === 'regular' ? scale.body : scale.strong, { color: theme.foreground }]}>
           {title}
         </Text>
       ) : null}
       {description ? (
-        <Text style={[scale.note, { color: theme.mutedForeground }]}>
+        <Text numberOfLines={descriptionLines} style={[scale.note, { color: theme.mutedForeground }]}>
           {description}
         </Text>
       ) : null}

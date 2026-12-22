@@ -84,10 +84,16 @@ export const dialog = {
 // drawer's own grey. The drawer's main action is a button held at its foot.
 export const drawer = {
   radius: 24,
-  barHeight: 64,
+  // 24 above the round X, the X's 40, and 24 below it before the content starts
+  barHeight: 88,
+  // the space at the sides of the content and of the main button, and the round X's space from the top and the right
   edge: 24,
+  // the space between the rows of the content
+  gap: 24,
+  // the main button's space from the foot
+  footerBottom: 24,
   footerRoom: 100,
-  grabber: { width: 36, height: 4, color: '#5b5b5b' },
+  grabber: { width: 36, height: 2, color: '#5b5b5b' },
   openMs: 280,
   closeMs: 220,
   // Pulled down by the handle or the top bar, it closes past this distance (pt) or this speed (pt/ms); else it springs back.

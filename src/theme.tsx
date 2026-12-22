@@ -39,7 +39,7 @@ export type Theme = {
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;
-  // a switch: the track when it is on, and when it is off (drawn only on the web; a phone draws Apple's own)
+  // a switch: the track when it is on, and when it is off (the web draws the switch; a phone draws Apple's own with these tracks)
   switchOn: string;
   switchOff: string;
   shadowOpacity: number;

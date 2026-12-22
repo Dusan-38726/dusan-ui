@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { Check, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon } from 'lucide-react-native';
+import { Check, Cloud, Copy, RefreshCw, MapPin, ChevronDown, X, Search, ThumbsDown, ThumbsUp, Calendar, ChevronLeft, Guitar, Heart, Layers, Lock, LogOut, Music, Plus, Settings, Sparkles, Speaker, Undo2, Users, UsersRound, VolumeX, Wallet, Moon, ListPlus } from 'lucide-react-native';
 import {
   AlertDialog,
   Badge,
@@ -46,6 +46,7 @@ import {
   GlassButton,
   GlassPill,
   Icon,
+  ListLines,
   Input,
   SelectTrigger,
   DropdownMenu,
@@ -345,6 +346,9 @@ function SmallParts({ t }: { t: Theme }) {
         {boxes.map((b, i) => (
           <Checkbox key={i} checked={b} label="Pick" onChange={(n) => setBoxes(boxes.map((x, j) => (j === i ? n : x)))} />
         ))}
+        {boxes.map((b, i) => (
+          <Checkbox key={`round${i}`} shape="round" checked={b} label="Pick" onChange={(n) => setBoxes(boxes.map((x, j) => (j === i ? n : x)))} />
+        ))}
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
         <IconButton label="Dislike" size={36} on={vote === 1} onStyle="ring" onPress={() => setVote(1)}><Icon as={ThumbsDown} size={18} color={ink} /></IconButton>
@@ -382,6 +386,16 @@ function SmallParts({ t }: { t: Theme }) {
             <ItemMedia><Icon as={Music} size={22} color={t.mutedForeground} /></ItemMedia>
             <ItemContent title="Plain row" description="Media, text and an action, with no pill" />
             <ItemActions><Icon as={ChevronDown} size={24} color={t.mutedForeground} /></ItemActions>
+          </ItemRow>
+        </Card>
+        <Card>
+          <ItemRow>
+            <ItemContent title="Short row" description="A long description is cut to one line with an ellipsis instead of wrapping to the end of the row" descriptionLines={1} />
+          </ItemRow>
+        </Card>
+        <Card>
+          <ItemRow>
+            <ItemContent title="Regular title" titleWeight="regular" />
           </ItemRow>
         </Card>
       </View>
@@ -461,6 +475,22 @@ export default function App() {
       </Text>
 
       <Section
+        title="List icon (ListLines)"
+        note="Lucide has no list icon that is ListPlus without the plus, so the package draws one (src/icons.ts) with Lucide's own createLucideIcon. It goes through Icon like any Lucide icon."
+        columns={[{
+          label: 'ListPlus, then ListLines, at 24pt and 18pt',
+          theme: proposed,
+          render: () => (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+              <Icon as={ListPlus} size={24} color="#fff" />
+              <Icon as={ListLines} size={24} color="#fff" />
+              <Icon as={ListLines} size={18} color="#fff" />
+            </View>
+          ),
+        }]}
+      />
+
+      <Section
         title="Round glass button"
         note="One component, icons at 18pt. Each icon is the caller's: plus, undo, back, and the Mixer's lock in red glass."
         columns={[
@@ -481,6 +511,8 @@ export default function App() {
                 <NamePill name="MMC test copy" />
                 <NamePill name="Rehearsal for Hideout" back />
                 <NamePill name="Friday at the Orbit" back />
+                <NamePill name="Lists" trailing={<Icon as={Cloud} size={16} color={setlistToday.foreground} />} />
+                <NamePill name="Groceries" back trailing={<Icon as={Lock} size={16} color={setlistToday.foreground} />} />
               </View>
             ),
           },
