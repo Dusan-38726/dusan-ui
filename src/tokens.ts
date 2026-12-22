@@ -84,10 +84,12 @@ export const dialog = {
 // drawer's own grey. The drawer's main action is a button held at its foot.
 export const drawer = {
   radius: 24,
-  // 16 above the round X, the X's 40, and 16 below it before the content starts
-  barHeight: 72,
+  // 24 above the round X, the X's 40, and 24 below it before the content starts
+  barHeight: 88,
   // the space at the sides of the content and of the main button, and the round X's space from the top and the right
-  edge: 16,
+  edge: 24,
+  // the space between the rows of the content
+  gap: 24,
   // the main button's space from the foot
   footerBottom: 24,
   footerRoom: 100,

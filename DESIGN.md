@@ -67,9 +67,10 @@ component, so changing one changes every app.
   14 muted with line height 20, buttons 48pt and 12 apart with 20 above them. Two short choices sit in a
   row; three or more, or long labels, stack. The destructive choice is last. A tap on the dimmed part runs
   Cancel unless `dismissible={false}` (a typed confirmation, or busy). It fades in over 180ms.
-- **Drawer** (`Drawer`, `DrawerHeader`, `DrawerFooter`, `DrawerScroll`, `DrawerList`, tokens `drawer`): `surface` fill, top corners 24, a 72pt top
-  bar (a grab handle 2pt thick, a centered 17 semibold title, a 40pt round glass X 16 from the top and the right,
-  and 16 of room under it) over content that scrolls under a see-through fade, 16pt side space. The main action is a 48pt button at the foot, never at
+- **Drawer** (`Drawer`, `DrawerHeader`, `DrawerFooter`, `DrawerScroll`, `DrawerList`, tokens `drawer`): `surface` fill, top corners 24, an 88pt top
+  bar (a grab handle 2pt thick, a centered 17 semibold title, a 40pt round glass X 24 from the top and the right,
+  and 24 of room under it) over content that scrolls under a see-through fade, 24pt side space and 24pt between
+  rows (`drawer.gap`). The main action is a 48pt button at the foot, never at
   the top. The sheet opens over 280ms and closes over 220ms. There is one drawer, shared by every app: a layer
   that fills where the app puts it (a screen, an overlay, a modal), a dimmed backdrop and a sheet that slides up
   from the bottom. It closes by the X, a tap outside, or a pull down on the handle or top bar, and only those
