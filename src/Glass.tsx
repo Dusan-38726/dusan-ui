@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { glass, size } from './tokens';
 
@@ -54,5 +54,7 @@ export const GLASS_CIRCLE: ViewStyle = {
 const styles = StyleSheet.create({
   shadow: { shadowColor: glass.shadow.color, shadowRadius: glass.shadow.radius, shadowOffset: { width: 0, height: glass.shadow.offsetY }, elevation: 6 },
   glass: { overflow: 'hidden' },
-  tint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  // On a phone the tint is the first child, so what it holds is drawn over it. A browser paints a positioned layer over
+  // anything that is not positioned (a bare icon), which washed the icon out under the tint, so there it goes behind.
+  tint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, ...Platform.select({ web: { zIndex: -1 } }) },
 });
