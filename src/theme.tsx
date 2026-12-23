@@ -69,6 +69,36 @@ export const defaultTheme: Theme = {
   shadowOpacity: 0.4,
 };
 
+// The light set, for an app that has a light mode. The layers go the other way from the dark set: the screen is a pale
+// grey, and a card is white on it (and white in a drawer too, so a card is the same color on a screen and in a drawer).
+// The drawer's own `surface` is a step paler than the screen. A raised pill (`secondary`, `accent`) is a step darker than
+// the white card it sits on. Text is near-black, and the main action (`primary`) is a near-black fill with white text,
+// the way the dark set's is a white fill with black text. The red is deeper than the dark set's, so it reads on white.
+export const lightTheme: Theme = {
+  scheme: 'light',
+  foreground: '#111114',
+  mutedForeground: '#636366',
+  destructive: '#cf2a1f',
+  primary: '#111114',
+  primaryForeground: '#ffffff',
+  secondary: '#e5e5ea',
+  secondaryForeground: '#111114',
+  background: '#f2f2f7',
+  surface: '#f8f8fb',
+  card: '#ffffff',
+  popover: '#ffffff',
+  border: '#d1d1d6',
+  accent: '#e5e5ea',
+  separator: '#dcdce1',
+  menuSeparator: '#e5e5ea',
+  hairline: 'rgba(0,0,0,0.1)',
+  input: '#c4c4cc',
+  outline: '#d1d1d6',
+  switchOn: '#5c5c61',
+  switchOff: '#d1d1d6',
+  shadowOpacity: 0.12,
+};
+
 const ThemeContext = createContext<Theme>(defaultTheme);
 
 export function ThemeProvider({ theme, children }: { theme: Theme; children: ReactNode }) {

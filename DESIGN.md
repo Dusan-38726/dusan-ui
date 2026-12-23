@@ -10,7 +10,7 @@ Claude, who works on them.
    If one is missing, add it to `tokens` first.
 4. **Content-free.** Components take props and children. No app logic: no band, gig, mixer or database
    code in this package.
-5. **Dark first.** Dark mode is designed first; light mode follows once dark is agreed.
+5. **Dark first.** Dark mode was designed first. Light mode is `lightTheme` (see "Decisions (light mode)"); an app gives the set for the mode on screen to its `ThemeProvider`.
 6. **Icons.** Thin-line Lucide icons only, drawn through `Icon` so the line weight is the same
    everywhere. The few the set lacks (`ListLines`, in `src/icons.ts`) are drawn with Lucide's own `createLucideIcon`, so they
    take the same props. Filled icons are the exception (a heart, a play button) and use `filled`.
@@ -120,3 +120,21 @@ component, so changing one changes every app.
 - **Not decided yet:** whether any other card size is needed.
 - **Card size:** `default` pads 16pt (a card that holds content); `sm` pads 12pt (one tight item in a list: a song, an
   event, a picker choice, a fan).
+
+## Decisions (light mode)
+
+`lightTheme` in `src/theme.tsx`, made after the dark set was agreed (Checklist app, December 2026). It is the same roles with the
+layers turned the other way, and nothing in a component changes: they already read the theme, and the parts that draw
+differently by mode (glass, the tab bar, the slider, the toast) branch on `scheme`.
+
+- **Greys, going up.** Screen `#f2f2f7`; drawer `surface` `#f8f8fb`; card and dialog `card` `#ffffff`. A card is white on a
+  screen and white in a drawer, as the dark card is the same grey in both. A raised pill (`secondary`, `accent`) is `#e5e5ea`,
+  a step darker than the white it sits on, where the dark one is a step lighter.
+- **Text is near-black** (`#111114`), muted text `#636366` (4.8:1 or better on every surface). The main action is a near-black
+  fill with white text, the way the dark one is a white fill with black text.
+- **Red** is `#cf2a1f`, deeper than the dark `#ff5a52`, so it reads on white (4.8:1 or better, and white text on a red swipe
+  button the same).
+- **Lines** (`separator`, `outline`, `border`, `input`) are one grey step off the surface they sit on, as in the dark:
+  quiet, not a frame. A switch that is off is `#d1d1d6` against a darker on track, so on and off differ in color as well as
+  in the knob.
+- **Not yet seen on a phone:** the whole set was checked in the browser only.
