@@ -10,7 +10,7 @@ Claude, who works on them.
    If one is missing, add it to `tokens` first.
 4. **Content-free.** Components take props and children. No app logic: no band, gig, mixer or database
    code in this package.
-5. **Dark first.** Dark mode is designed first; light mode follows once dark is agreed.
+5. **Dark first.** Dark mode was designed first. Light mode is `lightTheme` (see "Decisions (light mode)"); an app gives the set for the mode on screen to its `ThemeProvider`.
 6. **Icons.** Thin-line Lucide icons only, drawn through `Icon` so the line weight is the same
    everywhere. The few the set lacks (`ListLines`, in `src/icons.ts`) are drawn with Lucide's own `createLucideIcon`, so they
    take the same props. Filled icons are the exception (a heart, a play button) and use `filled`.
@@ -120,3 +120,21 @@ component, so changing one changes every app.
 - **Not decided yet:** whether any other card size is needed.
 - **Card size:** `default` pads 16pt (a card that holds content); `sm` pads 12pt (one tight item in a list: a song, an
   event, a picker choice, a fan).
+
+## Decisions (light mode)
+
+`lightTheme` in `src/theme.tsx`, made after the dark set was agreed (Checklist app, December 2026). It is the same roles with the
+layers turned the other way, and nothing in a component changes: they already read the theme, and the parts that draw
+differently by mode (glass, the tab bar, the slider, the toast) branch on `scheme`.
+
+- **The values are Setlist's light palette**, the one the band's phones have run for a long time, mapped to the roles the way
+  Setlist's `components/UI.tsx` maps them, so the two apps are one family and Setlist can use `lightTheme` itself later.
+  Screen `#f2f2f2`; drawer `surface` `#ededed`; card, dialog and menu `#ffffff`; text `#111111`, muted `#666666` (4.9:1 or
+  better on the screen, a drawer and a card; 4.6:1 on a raised pill); the main action a black fill with white text; a raised
+  pill (`secondary`) `#e5e5e5`; lines `#cccccc`, a hairline inside a card `#bcbcbc`; red `#dc2626`, green `#16a34a`.
+- **One deliberate difference: the switch that is off is `#d1d1d6`, not Setlist's `#e9e9e9`.** On a drawer (`#ededed`) the
+  Setlist track is 1.04:1, so an off switch would nearly vanish; `#d1d1d6` keeps it visible, and on and off differ in color
+  as well as in the knob.
+- **Known gap:** red text on a drawer is 4.1:1 (`#dc2626` on `#ededed`), a little under the 4.5 for small text; on a card it
+  is 4.8:1. It is Setlist's red, kept so the two match.
+- **Not yet seen on a phone:** the whole set was checked in the browser only.
