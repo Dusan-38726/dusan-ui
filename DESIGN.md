@@ -127,14 +127,14 @@ component, so changing one changes every app.
 layers turned the other way, and nothing in a component changes: they already read the theme, and the parts that draw
 differently by mode (glass, the tab bar, the slider, the toast) branch on `scheme`.
 
-- **Greys, going up.** Screen `#f2f2f7`; drawer `surface` `#f8f8fb`; card and dialog `card` `#ffffff`. A card is white on a
-  screen and white in a drawer, as the dark card is the same grey in both. A raised pill (`secondary`, `accent`) is `#e5e5ea`,
-  a step darker than the white it sits on, where the dark one is a step lighter.
-- **Text is near-black** (`#111114`), muted text `#636366` (4.8:1 or better on every surface). The main action is a near-black
-  fill with white text, the way the dark one is a white fill with black text.
-- **Red** is `#cf2a1f`, deeper than the dark `#ff5a52`, so it reads on white (4.8:1 or better, and white text on a red swipe
-  button the same).
-- **Lines** (`separator`, `outline`, `border`, `input`) are one grey step off the surface they sit on, as in the dark:
-  quiet, not a frame. A switch that is off is `#d1d1d6` against a darker on track, so on and off differ in color as well as
-  in the knob.
+- **The values are Setlist's light palette**, the one the band's phones have run for a long time, mapped to the roles the way
+  Setlist's `components/UI.tsx` maps them, so the two apps are one family and Setlist can use `lightTheme` itself later.
+  Screen `#f2f2f2`; drawer `surface` `#ededed`; card, dialog and menu `#ffffff`; text `#111111`, muted `#666666` (4.9:1 or
+  better on the screen, a drawer and a card; 4.6:1 on a raised pill); the main action a black fill with white text; a raised
+  pill (`secondary`) `#e5e5e5`; lines `#cccccc`, a hairline inside a card `#bcbcbc`; red `#dc2626`, green `#16a34a`.
+- **One deliberate difference: the switch that is off is `#d1d1d6`, not Setlist's `#e9e9e9`.** On a drawer (`#ededed`) the
+  Setlist track is 1.04:1, so an off switch would nearly vanish; `#d1d1d6` keeps it visible, and on and off differ in color
+  as well as in the knob.
+- **Known gap:** red text on a drawer is 4.1:1 (`#dc2626` on `#ededed`), a little under the 4.5 for small text; on a card it
+  is 4.8:1. It is Setlist's red, kept so the two match.
 - **Not yet seen on a phone:** the whole set was checked in the browser only.
