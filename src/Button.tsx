@@ -1,4 +1,7 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import type { ComponentType } from 'react';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import type { LucideProps } from 'lucide-react-native';
+import { Icon } from './Icon';
 import { useTheme } from './theme';
 import { size as sizes } from './tokens';
 
@@ -13,8 +16,11 @@ import { size as sizes } from './tokens';
 // `danger` makes a 'ghost' or 'outline' button red (the red text link "Delete Event", an outlined Delete).
 // `size`: 'default' is 48pt with 16pt text, for every action including the one at the foot of a drawer;
 // 'sm' is 31pt with 14pt text. `full` stretches it across its row.
+// `icon` (a Lucide component, like DropdownMenuItem's and Toast's) is drawn before the label, 8 from it, in the label's color:
+// 18pt on a 'default' button and 16pt on a 'sm' one. Without it the button is drawn as it always was.
 export function Button({
   label,
+  icon,
   variant = 'default',
   size = 'default',
   danger,
@@ -24,6 +30,7 @@ export function Button({
   style,
 }: {
   label: string;
+  icon?: ComponentType<LucideProps>;
   variant?: 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
   size?: 'default' | 'sm';
   danger?: boolean;
@@ -62,7 +69,14 @@ export function Button({
         style,
       ]}
     >
-      <Text style={[size === 'sm' ? styles.textSmall : styles.text, { color }, link && styles.underline]}>{label}</Text>
+      {icon ? (
+        <View style={styles.withIcon}>
+          <Icon as={icon} size={size === 'sm' ? 16 : sizes.controlIcon} color={color} />
+          <Text style={[size === 'sm' ? styles.textSmall : styles.text, { color }, link && styles.underline]}>{label}</Text>
+        </View>
+      ) : (
+        <Text style={[size === 'sm' ? styles.textSmall : styles.text, { color }, link && styles.underline]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -73,6 +87,7 @@ const styles = StyleSheet.create({
   sm: { minHeight: 31, paddingVertical: 7, paddingHorizontal: 14 },
   link: { alignSelf: 'flex-start' },
   underline: { textDecorationLine: 'underline' },
+  withIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   full: { alignSelf: 'stretch' },
   disabled: { opacity: 0.5 },
   pressed: { opacity: 0.7 },
