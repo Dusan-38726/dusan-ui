@@ -26,7 +26,7 @@ there gets a name of its own, and is listed below so it is clear why.
 
 | Here | shadcn/ui |
 |---|---|
-| `Button` | Button. `variant`: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` (underlined text, as wide as its words). `size`: `default` (48pt, thumb size, not shadcn's mouse size) and `sm` (31pt) |
+| `Button` | Button. `variant`: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` (underlined text, as wide as its words). `icon` (a Lucide component, as in `DropdownMenuItem` and `Toast`) draws before the label, 8 from it, in the label's color (18pt, 16pt on `sm`). `size`: `default` (48pt, thumb size, not shadcn's mouse size) and `sm` (31pt) |
 | `DropdownMenu` (placement), `DropdownMenuContent`, `DropdownMenuItem` (`variant="destructive"`), `DropdownMenuSeparator` | Dropdown Menu |
 | `Theme` roles: `foreground`, `mutedForeground`, `primary` / `primaryForeground`, `secondary` / `secondaryForeground`, `destructive`, `popover`, `border`, `accent`, `separator` (a hairline inside a card), `menuSeparator` (the line between groups in a menu; optional) | the same names. A fill, and the text on it named after the fill (`...Foreground`) |
 | `Tabs` (`items`, `value`, `onValueChange`) | Tabs. The bottom bar: a floating glass pill, one choice per tab, tap only (no dragging) |

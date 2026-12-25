@@ -588,6 +588,9 @@ export default function App() {
                   <Button label="Save" variant="default" style={{ flex: 1 }} />
                 </View>
                 <Button variant="secondary" label="+ Add an instrument" full />
+                {/* an icon before the label, in the label's color: 18pt on a default button, 16pt on a small one */}
+                <Button variant="secondary" label="Add new list" icon={ListPlus} full />
+                <Button variant="secondary" label="Add" icon={Plus} size="sm" />
                 <View style={s.row}>
                   <GlassPill label="Save" />
                   <GlassPill label="Cancel" disabled />
