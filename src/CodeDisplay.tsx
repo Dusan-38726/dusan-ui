@@ -7,7 +7,9 @@ import { parts } from './tokens';
 // A short code shown large and spaced out so it can be read aloud or typed: an invite code, a join code,
 // a pairing code. Monospace, 22pt, with room between the letters. `code` is what to show, and
 // `placeholder` stands in while there is none (six dashes by default). `actions` is anything beside it,
-// such as a copy button and a new-code button, in a row with the same 12pt gap.
+// such as a copy button and a new-code button, in a row with the same 12pt gap. The code stays on ONE line: if
+// it and its actions do not fit, it shrinks (down to 80%) instead of wrapping, so a longer code beside two
+// icons, or a narrow phone, never breaks it in two.
 export function CodeDisplay({
   code,
   placeholder = '------',
@@ -24,12 +26,16 @@ export function CodeDisplay({
     <View style={[styles.row, style]}>
       <Text
         selectable
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
         accessibilityLabel={code ? `Code ${code.split('').join(' ')}` : 'No code yet'}
         style={{
           color: theme.foreground,
           fontSize: parts.codeDisplay.fontSize,
           letterSpacing: parts.codeDisplay.letterSpacing,
           fontFamily: 'monospace',
+          flexShrink: 1,
         }}
       >
         {code || placeholder}

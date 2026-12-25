@@ -62,7 +62,7 @@ component, so changing one changes every app.
   screen and slides up, in the card color, above the keyboard. Header: title and X (or your own `left`/`right`). Footer: a
   faint `Separator soft` above 16pt of padding. For work too big for a drawer.
 - **Code display** (`CodeDisplay`): a short code (invite, join, pairing) in monospace 22pt with 4pt between letters; six dashes
-  while there is none; `actions` beside it with a 12pt gap.
+  while there is none; `actions` beside it with a 12pt gap. One line always: it shrinks to 80% to fit beside its actions rather than wrap.
 - **Dialog** (`Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`): `card` fill,
   corner 24, padding 20, up to 420 wide and 20 in from the screen edges, title 18 semibold, description
   14 muted with line height 20, buttons 48pt and 12 apart with 20 above them. Two short choices sit in a
