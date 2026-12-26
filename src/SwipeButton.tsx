@@ -10,8 +10,8 @@ import { useTheme } from './theme';
 // tile, 64pt wide, with one white icon. Put it in a swipeable row's `renderRightActions` or `renderLeftActions`
 // and hand it that row's `progress` (0 when the row is shut, 1 when it is fully open): the button fades in as the
 // row slides. It is as tall as the row; give `size` for a square one centered on a shorter row.
-// `tone`: 'destructive' (red: delete), 'success' (green: confirm) or 'neutral' (gray: an action already done, so
-// the swipe now undoes it). `disabled` draws it gray and ignores taps. `side`: the edge it is revealed from,
+// `tone`: 'destructive' (red: delete), 'success' (green: confirm) or 'neutral' (gray: a plain action that is neither,
+// such as search or pin, or an action already done, so the swipe now undoes it). `disabled` draws it gray and ignores taps. `side`: the edge it is revealed from,
 // which says where the 8pt gap to the row goes. `label` words it for the screen reader ("Delete").
 export function SwipeButton({
   progress,
