@@ -22,7 +22,7 @@ export { SelectTrigger } from './SelectTrigger';
 export { Toast, type ToastProps } from './Toast';
 export { Toaster, toast, dismissToast, type ToastOptions } from './Toaster';
 export { ToggleGroup, type ToggleOption } from './ToggleGroup';
-export { Switch } from './Switch';
+export { Switch, switchColors } from './Switch';
 export { Stepper } from './Stepper';
 export { Item } from './Item';
 export { Slider, type SliderLevel } from './Slider';

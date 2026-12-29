@@ -39,9 +39,8 @@ export type Theme = {
   // the line around a text field, and the line around an outlined card (a card that is finished with)
   input: string;
   outline: string;
-  // a switch: the track when it is on, and when it is off (the web draws the switch; a phone draws Apple's own with these tracks)
+  // a switch: the track when it is on. The off look (track and thumb) is worked out from it: 50% darker on the dark theme, 50% lighter on the light one.
   switchOn: string;
-  switchOff: string;
   shadowOpacity: number;
 };
 
@@ -65,7 +64,6 @@ export const defaultTheme: Theme = {
   input: '#494949',
   outline: '#1d1d1d',
   switchOn: '#909090',
-  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -96,7 +94,6 @@ export const lightTheme: Theme = {
   input: '#cccccc',
   outline: '#cccccc',
   switchOn: '#000000',
-  switchOff: '#d1d1d6',
   shadowOpacity: 0.18,
 };
 

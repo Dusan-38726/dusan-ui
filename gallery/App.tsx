@@ -69,6 +69,7 @@ import {
   size,
   type Theme,
 } from '../src';
+import { lightTheme } from '../src/theme';
 import { mixerToday, proposed, setlistToday, why } from './themes';
 
 // The gallery: every component in the package, drawn by the real components with the values Setlist uses
@@ -914,6 +915,35 @@ export default function App() {
                 <Toast title="Can’t undo - changed by someone else" tone="warning" duration={600000} offset={112} />
                 <Toast title="Song added" description="Sweet Child O Mine" action={{ label: 'View', onPress: () => {} }} duration={600000} offset={168} />
                 <Toast title="Saved" description="Anyone on the band can see it" tone="success" duration={600000} offset={236} />
+              </View>
+            ),
+          },
+        ]}
+      />
+
+      <Section
+        title="Switch, on and off"
+        note="Off is 50% darker than on (dark theme) or 50% lighter (light theme), for both the track and the thumb, so the two states differ at a glance and not only by the side the thumb is on. Shown on the dark theme, and on the light theme with a white thumb that cannot get lighter."
+        columns={[
+          {
+            label: 'Dark: on, off',
+            theme: proposed,
+            surface: '#000',
+            render: () => (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Switch checked onCheckedChange={() => {}} />
+                <Switch checked={false} onCheckedChange={() => {}} />
+              </View>
+            ),
+          },
+          {
+            label: 'Light: on, off',
+            theme: lightTheme,
+            surface: '#ffffff',
+            render: () => (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Switch checked onCheckedChange={() => {}} />
+                <Switch checked={false} onCheckedChange={() => {}} />
               </View>
             ),
           },

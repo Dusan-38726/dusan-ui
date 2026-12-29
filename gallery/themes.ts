@@ -22,7 +22,6 @@ export const setlistToday: Theme = {
   input: '#494949',
   outline: '#1d1d1d',
   switchOn: '#909090',
-  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -46,7 +45,6 @@ export const mixerToday: Theme = {
   input: '#494949',
   outline: '#1d1d1d',
   switchOn: '#909090',
-  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -70,7 +68,6 @@ export const proposed: Theme = {
   input: '#494949',
   outline: '#1d1d1d',
   switchOn: '#909090',
-  switchOff: '#3a3a3a',
   shadowOpacity: 0.4,
 };
 
@@ -96,7 +93,6 @@ export const why: Record<Exclude<keyof Theme, never>, string> = {
   menuSeparator: 'The line between groups in a menu: brighter than a card divider, because the menu card is lighter. Optional.',
   input: "Setlist's outline around a text field.",
   outline: 'The line around an outlined card (a card that is finished with); the same grey as a filled card in the dark.',
-  switchOn: 'The track of a switch that is on.',
-  switchOff: 'The track of a switch that is off (drawn only on the web).',
+  switchOn: 'The track of a switch that is on. When it is off, the track and the thumb are 50% darker (dark theme) or 50% lighter (light theme) than when it is on.',
   shadowOpacity: 'Already the same. Keep.',
 };
