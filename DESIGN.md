@@ -105,8 +105,8 @@ component, so changing one changes every app.
   to the left shows the time. The app picks `position` and `offset`: the Mixer's slides in at the top over its top
   bar, Setlist's at the bottom above its tab bar. Light tints are guesses, not yet seen on a phone.
 - **Small controls (shadcn/ui names):** `ToggleGroup` (one choice out of a few: the Mixer's Mono | Stereo and
-  Setlist's Gig | Rehearsal | Other, Earning | Expense; `full` stretches it across a row), `Switch` (Apple's own on a
-  phone, drawn the same on the web; the on colour is the theme's `switchOn`; off, the track and the thumb are 50% darker on the dark theme and 50% lighter on the light one), `Stepper` (a number
+  Setlist's Gig | Rehearsal | Other, Earning | Expense; `full` stretches it across a row), `Switch` (drawn by the package, the same on a
+  phone and on the web, not Apple's own; the on colour is the theme's `switchOn`; off, the track and the thumb are 50% darker on the dark theme and 50% lighter on the light one), `Stepper` (a number
   with round minus and plus), `Item` (a 40pt full-pill list row: media or a short lead, title, description, actions).
 - **Outlined card:** its line is the theme's `outline` (the card's own grey in the dark, so it reads as a quiet edge).
 - **Slider (the look only):** `Slider` draws the fill box and never reacts to a touch: a 40pt pill, the name inside on

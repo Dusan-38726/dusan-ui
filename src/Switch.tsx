@@ -1,8 +1,10 @@
-import { Platform, Pressable, Switch as NativeSwitch, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Pressable, View } from 'react-native';
 import { useTheme } from './theme';
 
-// An on/off switch (shadcn/ui's Switch). On an iPhone it is Apple's own switch; on the web it is drawn to
-// look the same: a 51 x 31 pill with a round thumb and a soft shadow.
+// An on/off switch (shadcn/ui's Switch): a 51 x 31 pill with a round thumb and a soft shadow, drawn the same on a phone and on
+// the web. It is not Apple's own switch: that one draws its off state in the phone's own style and ignores the colors an app
+// gives it, which made on and off look alike in an app that is always dark.
 //
 // The two states differ in more than the side the thumb is on: when it is off, the track AND the thumb are 50% further
 // from the theme's `switchOn` color than when it is on. On the dark theme that is 50% darker (a #909090 track becomes
@@ -35,21 +37,23 @@ export function Switch({
 }) {
   const theme = useTheme();
   const c = switchColors(theme.scheme, theme.switchOn);
-  if (Platform.OS !== 'web') {
-    // both tracks and the thumb are set here: left to Apple, an off switch is drawn light or dark by the phone's own mode, which can look
-    // like the on track in an app that is always dark
-    return (
-      <NativeSwitch
-        value={checked}
-        onValueChange={onCheckedChange}
-        disabled={disabled}
-        trackColor={{ false: c.trackOff, true: c.trackOn }}
-        thumbColor={checked ? c.thumbOn : c.thumbOff}
-        ios_backgroundColor={c.trackOff}
-      />
-    );
-  }
-  const slide = { transitionProperty: 'transform, background-color', transitionDuration: '0.2s' } as object;
+  // 0 = off, 1 = on. The on layers fade in over the off ones, and the thumb slides: all of it opacity and movement, so it runs
+  // on the phone's own thread.
+  const progress = useRef(new Animated.Value(checked ? 1 : 0)).current;
+  useEffect(() => {
+    Animated.timing(progress, { toValue: checked ? 1 : 0, duration: 200, useNativeDriver: true }).start();
+  }, [checked, progress]);
+
+  const thumb = {
+    position: 'absolute' as const,
+    top: 2,
+    left: 2,
+    width: 27,
+    height: 27,
+    borderRadius: 14,
+    borderCurve: 'continuous' as const,
+    boxShadow: '0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.16), 0 3px 1px rgba(0,0,0,0.1)',
+  };
   return (
     <Pressable
       accessibilityRole="switch"
@@ -58,20 +62,11 @@ export function Switch({
       onPress={() => onCheckedChange?.(!checked)}
       style={{ opacity: disabled ? 0.5 : 1 }}
     >
-      <View style={[{ width: 51, height: 31, borderRadius: 16, borderCurve: 'continuous', padding: 2, backgroundColor: checked ? c.trackOn : c.trackOff }, slide]}>
-        <View
-          style={[
-            {
-              width: 27,
-              height: 27,
-              borderRadius: 14,
-              borderCurve: 'continuous',
-              backgroundColor: checked ? c.thumbOn : c.thumbOff,
-              transform: [{ translateX: checked ? 20 : 0 }],
-              boxShadow: '0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.16), 0 3px 1px rgba(0,0,0,0.1)',
-            },
-            slide,
-          ]}
+      <View style={{ width: 51, height: 31, borderRadius: 16, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: c.trackOff }}>
+        <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.trackOn, opacity: progress }} />
+        <Animated.View style={[thumb, { backgroundColor: c.thumbOff, transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }] }]} />
+        <Animated.View
+          style={[thumb, { backgroundColor: c.thumbOn, opacity: progress, transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }] }]}
         />
       </View>
     </Pressable>
