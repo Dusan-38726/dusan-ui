@@ -64,7 +64,7 @@ has a token. If an app needs something that is not here, add it here first.
 - `Icon`: a Lucide icon drawn at the shared 1pt line weight (`iconStroke`, `iconInk`)
 - `Glass`, `GLASS_CIRCLE`, `GlassButton`, `GlassPill`: frosted glass, the round glass button and the glass text button
 - `ThemeProvider`, `useTheme`, `defaultTheme`, `Theme`: the colors components read; each app gives its own
-- `Button`: a button that does something (variants default, secondary, outline, ghost, destructive, link; 48pt, or `sm` 31pt)
+- `Button`: a button that does something (variants default, secondary, outline, ghost, destructive, link; 48pt, `md` 40pt, or `sm` 31pt)
 - `FilterPill`, `FilterPillText`, `FilterPillLabel`: a filter, chip or dropdown pill, one size (31pt)
 - `NamePill`: the glass name pill with a chevron and an optional second line
 - `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`: the drop-down menu card and its rows

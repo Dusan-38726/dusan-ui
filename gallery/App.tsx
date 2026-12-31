@@ -552,6 +552,7 @@ export default function App() {
                 <Button label="Add fan" variant="default" full />
                 <Button label="Cancel" variant="outline" full />
                 <Button label="Use this address" variant="default" size="sm" />
+                <Button label="Share link" variant="outline" size="md" />
                 <Button label="Delete my account" variant="destructive" />
                 <Button label="Start from $0" variant="ghost" />
                 <Button label="Delete Event" variant="ghost" danger />
@@ -592,6 +593,12 @@ export default function App() {
                 {/* an icon before the label, in the label's color: 18pt on a default button, 16pt on a small one */}
                 <Button variant="secondary" label="Add new list" icon={ListPlus} full />
                 <Button variant="secondary" label="Add" icon={Plus} size="sm" />
+                {/* the medium size, 40pt: a button in a row beside a label */}
+                <View style={s.row}>
+                  <Button variant="outline" label="Google" size="md" />
+                  <Button variant="outline" label="Apple" size="md" />
+                  <Button variant="outline" label="Share link" size="md" />
+                </View>
                 <View style={s.row}>
                   <GlassPill label="Save" />
                   <GlassPill label="Cancel" disabled />
