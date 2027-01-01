@@ -76,7 +76,8 @@ has a token. If an app needs something that is not here, add it here first.
 - `FullScreenDialog`, `FullScreenDialogHeader`, `FullScreenDialogFooter`: a dialog that fills the screen and slides up, for work too big for a drawer
 - `CodeDisplay`: a short code (an invite code) shown large and spaced, with actions beside it
 - `Dialog`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `AlertDialog`: a dialog and a question with choices
-- `SectionHeading`: the centered gray heading above a group, with fading lines and an optional fold chevron
+- `FoldPill`: what folds a group in a list, a gray filter pill in the middle (name and a chevron) with a fading line each side; a screen reader hears it as expanded or folded
+- `SectionHeading`: the centered gray label above a group, with fading lines (a group that folds uses `FoldPill`)
 - `TabsList`: text tabs for the top of a screen, a pill that follows a pager's position
 - `ScreenHeader`: the floating top of a screen (left and right slots, a title, tabs under), fading into the content
 - `WheelPicker`: iPhone-style wheels (date, time, length), one or more columns, no extra library
