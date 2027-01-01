@@ -43,6 +43,7 @@ export { Collapsible } from './Collapsible';
 export { DropdownMenu, useMenuAnchor } from './Dropdown';
 export { placeMenu, type Anchor, type MenuPlacement } from './placeMenu';
 export { SectionHeading } from './SectionHeading';
+export { FoldPill } from './FoldPill';
 export { TabsList } from './TabsList';
 export { ScreenHeader } from './ScreenHeader';
 export { WheelPicker, type WheelColumn } from './WheelPicker';

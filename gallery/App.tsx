@@ -60,6 +60,7 @@ import {
   Switch,
   ScreenHeader,
   SectionHeading,
+  FoldPill,
   Tabs,
   TabsList,
   Toast,
@@ -145,6 +146,30 @@ function DrawerDemo() {
 
 // A calendar list with a heading you can fold, a strip of top tabs, a screen header over scrolling content, and
 // wheels you can spin.
+function FoldPillDemo() {
+  const [folded, setFolded] = useState<Record<string, boolean>>({});
+  const events = ['Friday at the Orbit', 'Rehearsal for Orbit', 'Birthday party'];
+  return (
+    <View style={{ gap: 0 }}>
+      {['Upcoming', 'History'].map((title, g) => (
+        <View key={title}>
+          <FoldPill title={title} first={g === 0} open={!folded[title]} onPress={() => setFolded({ ...folded, [title]: !folded[title] })} />
+          {folded[title] ? null : (
+            <View style={{ gap: 12 }}>
+              {events.slice(g, g + 2).map((e) => (
+                <Card key={e} size="sm" variant={g ? 'outline' : 'default'}>
+                  <CardTitle>{e}</CardTitle>
+                  <CardDescription>Sat 12 Dec, 8pm</CardDescription>
+                </Card>
+              ))}
+            </View>
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function SectionHeadingDemo() {
   const [folded, setFolded] = useState<Record<string, boolean>>({});
   const events = ['Friday at the Orbit', 'Rehearsal for Orbit', 'Birthday party'];
@@ -840,6 +865,12 @@ export default function App() {
         title="Section heading"
         note="The heading above a group in a list: small gray capitals, centered, with a line on each side that is solid next to the word and fades out toward the edges. With an onPress it has a chevron (down when folded, up when open) and folds the group; only the word and chevron are tappable. 16pt above and 16pt below."
         columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <SectionHeadingDemo /> }]}
+      />
+
+      <Section
+        title="Fold pill"
+        note="What folds a group in a list: a gray filter pill in the middle with the group's name and a chevron (up when open, down when folded), and a one-pixel line each side that is the pill's color next to it and fades out toward the edges. Only the pill is tappable. (A heading that does not fold is the section heading above.)"
+        columns={[{ label: 'Proposed (try it)', theme: proposed, surface: '#000', render: () => <FoldPillDemo /> }]}
       />
 
       <Section

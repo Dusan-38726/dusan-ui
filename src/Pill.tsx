@@ -10,6 +10,7 @@ import { useTheme } from './theme';
 // the text so it takes the right color.
 // It is one size: a 31pt pill with 14pt text. (The Mixer's 40pt rows are a different object, not a bigger pill.)
 // `full` stretches its content across its row, text left and anything after it (a chevron) at the right.
+// `expanded` is for a pill that opens or folds something (true when it is open): a screen reader says so. Leave it out for any other pill.
 const PillContext = createContext({ active: false });
 
 export function FilterPill({
@@ -18,6 +19,7 @@ export function FilterPill({
   active = false,
   disabled,
   full,
+  expanded,
   onPress,
   style,
   ref,
@@ -27,6 +29,7 @@ export function FilterPill({
   active?: boolean;
   disabled?: boolean;
   full?: boolean;
+  expanded?: boolean;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   ref?: Ref<ComponentRef<typeof Pressable>>;
@@ -39,7 +42,7 @@ export function FilterPill({
         onPress={onPress}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityState={{ disabled }}
+        accessibilityState={{ disabled, expanded }}
         style={({ pressed }) => [
           styles.pill,
           styles.compact,
