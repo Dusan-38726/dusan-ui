@@ -43,6 +43,7 @@ export function FilterPill({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityState={{ disabled, expanded }}
+        aria-expanded={expanded}
         style={({ pressed }) => [
           styles.pill,
           styles.compact,
