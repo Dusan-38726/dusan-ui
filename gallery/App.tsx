@@ -165,7 +165,7 @@ function SectionHeadingDemo() {
           )}
         </View>
       ))}
-      <Text style={{ color: '#a3a3a3', fontSize: 13, marginTop: 16 }}>A heading with no onPress is just the word and its lines.</Text>
+      <Text style={{ color: '#a3a3a3', fontSize: 13, marginTop: 16 }}>A heading with no onPress is just the word and its line; with one, tap anywhere along the row.</Text>
       <SectionHeading title="Rehearsals" />
     </View>
   );

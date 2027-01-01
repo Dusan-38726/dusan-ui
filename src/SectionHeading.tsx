@@ -4,12 +4,13 @@ import { rgbOf } from './color';
 import { Icon } from './Icon';
 import { useTheme } from './theme';
 
-// The heading above a group in a list: "UPCOMING" in small gray capitals, centered, with a line on each
-// side that is solid next to the word and fades to nothing at the far ends. Give `onPress` and the word gets a
-// chevron (down when `collapsed`, up when open) and is a button that folds the group; only the word and
-// chevron are tappable. `first` leaves no space above the first heading of a list; the space under a heading
-// equals the space above it (16pt). `style` is for a screen that needs other space (a margin, to set how far the
-// heading is from the rows above and below). The fade is a gradient; the web draws a plain line.
+// The heading above a group in a list: "UPCOMING" in small gray capitals at the left, and a line that starts
+// next to the word, is solid there and fades to nothing at the right edge. Give `onPress` and the word gets a
+// chevron (down when `collapsed`, up when open) and the whole row, the line included, is a button that folds the
+// group. `first` leaves no space above the first heading of a list; the space under a heading equals the space
+// above it (16pt). `style` is for a screen that needs other space (a margin, to set how far the heading is
+// from the rows above and below, or a left padding, to line the word up with the titles inside a card). The fade
+// is a gradient; the web draws a plain line.
 export function SectionHeading({
   title,
   collapsed = false,
@@ -25,27 +26,24 @@ export function SectionHeading({
 }) {
   const theme = useTheme();
   const rgb = rgbOf(theme.mutedForeground);
-  const toWord = `linear-gradient(to right, rgba(${rgb},0) 0%, rgba(${rgb},1) 100%)`;
   const fromWord = `linear-gradient(to right, rgba(${rgb},1) 0%, rgba(${rgb},0) 100%)`;
   const web = Platform.OS === 'web';
-  const word = (
+  const content = (
     <>
-      <Text style={[styles.text, { color: theme.mutedForeground }]}>{title}</Text>
-      {onPress ? <Icon as={collapsed ? ChevronDown : ChevronUp} size={14} color={theme.mutedForeground} /> : null}
+      <View style={styles.word}>
+        <Text style={[styles.text, { color: theme.mutedForeground }]}>{title}</Text>
+        {onPress ? <Icon as={collapsed ? ChevronDown : ChevronUp} size={14} color={theme.mutedForeground} /> : null}
+      </View>
+      <View style={[styles.rule, web ? { backgroundColor: theme.outline } : { experimental_backgroundImage: fromWord }]} />
     </>
   );
-  return (
-    <View style={[styles.row, first && styles.first, style]}>
-      <View style={[styles.rule, web ? { backgroundColor: theme.outline } : { experimental_backgroundImage: toWord }]} />
-      {onPress ? (
-        <Pressable style={styles.word} onPress={onPress} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: !collapsed }}>
-          {word}
-        </Pressable>
-      ) : (
-        <View style={styles.word}>{word}</View>
-      )}
-      <View style={[styles.rule, web ? { backgroundColor: theme.outline } : { experimental_backgroundImage: fromWord }]} />
-    </View>
+  const row = [styles.row, first && styles.first, style];
+  return onPress ? (
+    <Pressable style={row} onPress={onPress} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: !collapsed }}>
+      {content}
+    </Pressable>
+  ) : (
+    <View style={row}>{content}</View>
   );
 }
 
